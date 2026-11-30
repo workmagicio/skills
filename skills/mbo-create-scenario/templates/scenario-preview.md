@@ -7,7 +7,7 @@ Preview message template — fill in all fields including auto-applied defaults 
 | Level | {level} *(default)* or {explicit value} |
 | Sales platform | {platforms} |
 | Optimization period | {periodStartDate} → {periodEndDate} ({label}, {N} days) |
-| Reference period | {modelReferenceStartDate} → {modelReferenceEndDate} (prior {N} days, same length) |
+| Reference period | {modelReferenceStartDate} → {modelReferenceEndDate} ({N} days, your choice) |
 | Scenario type | {Outcome Maximization \| Target Achievement} |
 | Optimization goal | {goal} ({goalMethod}) *(default)* or {explicit} |
 | Total budget | {\$amount} (absolute) — baseline reference was {\$spendBase} |
