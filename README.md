@@ -48,6 +48,10 @@ Chat apps can't install GitHub skills — they get them through the MCP. CLI age
 - **[mbo-read-scenario](skills/mbo-read-scenario/SKILL.md)** — Interpret the results of an existing MBO scenario.
 - **[mbo-explain](skills/mbo-explain/SKILL.md)** — Explain why a saved MBO scenario recommends what it does, with every reason backed by a figure from its output.
 
+### Goals
+
+- **[goal-setup](skills/goal-setup/SKILL.md)** — Create or change a performance Goal one plain question at a time, including converting a lift test result or a target on another model into the tracked basis; previews every row before saving.
+
 ### AI Media Buyer
 
 - **[media-buyer-read](skills/media-buyer-read/SKILL.md)** — Explain the managed service to a brand owner: what was done on their ad accounts, whether it worked, and how far a causal claim may go.
@@ -208,7 +212,7 @@ file, or knowledge base can use them.
   the procedure to follow once selected.
 
 > **Routing tip:** every skill's frontmatter `description` is written as "what it does + when
-> to use / when not to." For tools without built-in skill selection, feed all 12 descriptions
+> to use / when not to." For tools without built-in skill selection, feed all 16 descriptions
 > to your router/model, choose the best match, then load that single skill's body.
 
 ---

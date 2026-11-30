@@ -11,13 +11,13 @@
 | User specifies tactic names ("Meta's video and prospecting") | Set level=tactic, filter to named tactics. |
 | Past optimization period | Reject. Tell user start must be in future. Propose next-week start. |
 | Optimization period beyond max supported horizon | Reject. Tell user the max + suggest shortening. |
-| Reference period exceeds MMM model window | Clamp to `[hyp.model_window.start → hyp.model_window.end]`. Tell user and offer the clamped period. |
-| Reference period length ≠ optimization period length | Default: re-propose to match. If user insists on a different length, tell them MBO prorates (e.g., 30d ref → 14d opt = baseline halved). Don't silently proceed without explaining. |
+| Reference period outside the allowed range | Tool rejects it. Repeat the allowed range and ask the user for new dates; don't move their dates yourself. |
+| Reference period shorter than optimization period | On create, the optimizer extends its start back to the plan length (not before the range start). Tell the user the dates that will be used. If the plan is longer than the whole range, the user must shorten the plan. |
 | Offline / un-integrated channel ("retail stores") | Reject. MBO only supports digital. Route to CSM. |
 | Mixed in-scope + out-of-scope | Handle in-scope half. Tell user the offline half needs CSM. Don't silently drop. |
 | Negative or zero budget | Reject. |
 | Constraint sum > total budget | Flag pre-create. Tell user where + by how much. Give 3 concrete options. **Never** silently adjust. |
-| Reference period contains known anomaly (BFCM, outage) | Surface in proposal. Suggest a clean alternative window. |
+| Reference period contains known anomaly (BFCM, outage) | Point it out; the user decides whether to keep it or pick other dates. Don't pick the dates for them. |
 | Goal unsupported by MBO ("maximize impression share") | Tell user the 12 supported goals. Suggest closest match. Don't substitute silently. |
 | User questions MMM model itself ("why is MMM wrong?") | Don't explain model internals. Route to CSM. |
 | Modify intent: rename only | Update name. Don't trigger forecast re-run. |
