@@ -5,10 +5,10 @@
 - **Flag a tactic as saturation-prone without giving the reason**
 - **Insist on locking a tactic the user explicitly said they want to scale** — surface the saturation signal as a caution, recommend manual max instead of full lock
 - **Fan out into a multi-question form** — one pivotal question per round
-- **Skip asking about reference period** — reference period MUST always be surfaced with explicit proposed dates + length match check
-- **Propose a reference period whose length doesn't match optimization period** without flagging to the user that MBO will prorate
-- **Auto-default reference period silently** (without surfacing dates to user)
-- **Propose a reference period that extends past `model_window.end`** — always clamp to `[model_window.start, model_window.end]`. If the immediately-prior same-length window falls outside, propose the same-length window ending at `model_window.end` instead. Suggesting "intuitive" dates (e.g., September as ref for October opt) without checking the model window is a critical failure.
+- **Skip asking about reference period** — the user must always choose it, after seeing the allowed range
+- **Propose or default specific reference dates** ("last 30 days", "the prior month", a clamped window) — the optimizer forbids it; give the range and advice, the user supplies the dates
+- **Show the no-dates range error to the user as a failure** — calling `budget-optimizer-reference-data` without dates is how the range is learned
+- **Leave the user's too-short window unexplained** — the optimizer extends it back to the plan length; say which dates will actually be used before the preview
 - **Default `outcome` to `totalSales` when tenant is a Halo customer** (Amazon / TikTok Shop integrated) — must default to `totalSalesHalo`
 - **Default a budget or target value to a number you invented** — only acceptable budget default is `budgetChangeType=percentage, budget=100` (keep flat) and only when user explicitly didn't say anything
 - **Mis-parse budget unit** ("\$100k" → 100 not 100000) — critical failure
