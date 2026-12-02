@@ -3,8 +3,8 @@ name: attribution-data-query
 description: Translate explicit data requests into Cube.dev SQL and return results. Default skill for query-type asks in the Attribution domain. No estimation, no fabrication, no proactive dashboards.
 category: attribution
 risk: R0
-version: 1.5.1
-last-updated: 2026-11-25
+version: 1.6.0
+last-updated: 2026-12-02
 
 references:
   - references/time-range-resolution.md
@@ -167,8 +167,9 @@ Ask `database-query-ask` about the warehouse's Cube.dev schema patterns. `databa
 - **Don't pad with a "save as dashboard?" prompt** — a report-shaped result just
   becomes the live artifact above; a simple one stays in chat
 - **No long analysis** — that's `attribution-anomaly-diagnosis`
+- **One scope per answer** — see rule 10 below; when one figure covers a subset (some campaigns, one platform), say so next to it
 
-## 7. CRITICAL rules (top 8 — full list in references/failure-modes.md)
+## 7. CRITICAL rules (top 10 — full list in references/failure-modes.md)
 
 1. **Always match the query to a verified SQL template in** `references/sql-examples.md` **BEFORE writing SQL** — do not write SQL from scratch. The 6 templates cover channel ROAS / Top-N campaigns / WoW comparison / creative headlines / actual store sales / spend by platform. If none fit, pause and ask CSM; do not improvise.
 2. **Never skip `database-query-ask` before SQL** — `database-query-run` requires the `ctx` it produces; will fail at execution
@@ -179,6 +180,7 @@ Ask `database-query-ask` about the warehouse's Cube.dev schema patterns. `databa
 7. **Never hard-code today's date** from training data or earlier in conversation — always re-fetch
 8. **Never expose DataSet technical names** (`channel_attribution` / `ads_attribution` etc.) to user
 9. **Never compare full month vs full month mid-period** — use MTD vs same-day prior MTD; misaligned windows make ~50% drops appear that aren't real
+10. **Keep one scope for every number in the same answer or message** — figures you put side by side, subtract or divide must share the same campaign / channel scope, window, attribution model, sales-platform scope and metric definition (e.g. never set spend for two retargeting campaigns beside total Meta spend). Before handing back, re-read your numbers against each query's filters; if two must differ in scope, label each scope next to the number, or re-query so they match
 
 ## 8. Edge cases & routing
 
