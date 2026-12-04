@@ -52,6 +52,16 @@ Complete catalog. The top 9 most-violated are inline in SKILL.md §9 CRITICAL; t
 
 ❌ **Re-raising the open ask** after the user has said there's nothing else
 
+## On thresholds
+
+❌ **Scaling a threshold instead of computing it** — taking a `perDay`, `minimum_daily_budget_required` or a number from earlier in the chat and multiplying it by √(D / N) or a CPA ratio. Every threshold not in `byLength` is computed from the raw row inputs (cpa, r, mdl, D = experimentDays) with the formula in references/output-templates.md
+❌ **Using the draft's `testLength` as D** — D is `experimentDays` (the length the design was solved at); N is the length you want
+❌ **A computed number that differs from `byLength` at 14 / 21 / 28 / D** (same method, same CPA) — the tool's number is right; quote it
+❌ **Quoting `byLength` after the method or a CPA changed** — it holds the tool's method and CPA; with the other method (a PTM design run as LTM) or a user's CPA, recompute every length, 14 / 21 / 28 included
+❌ **Rescaling a saved draft's threshold** — it is already at the draft's test length. A 25-day draft showed $10,494/day on its setup page; scaling that again by √(21 / 25) gave the CSM $9,619/day, and the chat then told them to quote the "21-day" figure to the partner
+❌ **Explaining a mismatch with the setup page by guessing** ("it may not have been re-saved") — the setup page is right; quote `feasibilityThreshold` and say so; if the figure being compared is older, compare the CPA first
+❌ **Reading `minimum_daily_budget_required` or `expected_daily_spend` from geoGroup / testChannel as the number to show**
+
 ## On the solve loop
 
 ❌ **Picking the lever for the user** and re-solving
@@ -61,7 +71,12 @@ Complete catalog. The top 9 most-violated are inline in SKILL.md §9 CRITICAL; t
 ❌ **Routing to DS without the handoff summary**
 ❌ **Calling cs-task-create without showing the preview and getting an explicit yes** — or in the same turn the preview is shown
 ❌ **Calling cs-task-create twice** for one hand-off, or retrying after a failure the user didn't ask to retry
-❌ **Passing `liftTestGroupId` when no draft exists** — a design that failed during creation has none
+❌ **Passing `liftTestGroupId` when no test exists** — a design that failed during creation has none
+❌ **Filing against an existing test without the 🧪 Test line on the preview** — or passing a `liftTestGroupId` other than the test named there
+❌ **Reusing the Task group without the bold 🔁 line in the design confirmation** — the default must be visible so the user can decline it
+❌ **Passing `larkGroupId` after the user declined the reuse** — "separate group" / "don't use that group" means create without it
+❌ **Showing the 🔁 line on a multi-cell test, or passing `larkGroupId` for one** — it gets no experiment group; both groups stay separate
+❌ **Making up a `larkGroupId`** — it comes only from cs-task-create's `taskGroup.id` in this conversation or a pasted `Task Group: id: …` line
 ❌ **Saying the task / group exists before the tool returns**, or inventing a group link the tool didn't return
 ❌ **Not saying which round you're on** from round 2 onward — the handoff should never be a surprise
 ❌ **Not offering proceed-as-is**, or re-litigating it after the user picks it
@@ -142,6 +157,13 @@ Complete catalog. The top 9 most-violated are inline in SKILL.md §9 CRITICAL; t
 ❌ **Re-running design silently after a user-requested change**
 ❌ **Partial updates** — platform changed but derived fields not refreshed
 ❌ **Making the user redo the whole flow from scratch**
+
+## On the data check
+
+❌ **Treating the data check as a gate** — asking whether to wait for the data, adding "or wait until it's fixed" to the design confirmation, holding the design back until the check returns, re-running or offering to re-run the design because of it, or warning again after the draft is created. It is a note shown once when the design failed, or when the user asks (SKILL.md Step 5, item 1); the flow is exactly as without it.
+❌ **Calling it on a design that came back** — Sufficient, Insufficient or breaking a constraint — when the user didn't ask; or calling it again when prepare wasn't re-run (an analyze-only lever, a re-poll). The other way round is wrong too: prepare re-run with changed inputs and the design failed again → check again; don't reuse the earlier result.
+❌ **Reading "yes" as picking an option** — a "yes" to "Shall I create the draft now?" creates the draft; it doesn't answer the data check's `options`.
+❌ **Rewriting its texts** — `statusLine` / `userMessage` / option labels are CS wording; shortening them, adding `fix.owner`, or listing `cause` / `value` changes what CS sees.
 
 ## On the final draft
 

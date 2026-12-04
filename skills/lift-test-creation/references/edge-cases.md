@@ -13,7 +13,7 @@
 |TikTok in the UK / France|Supported at **city level** (UK counties / unitary authorities, France departments) — automatic, PTM and LTM. Not supported in DE / AU / ES / SE.|
 |User picks an unsupported country ("Japan", "Brazil")|Error out, list the 8 supported countries (US / UK / CA / DE / FR / AU / ES / SE), ask which. **Don't hard-build, don't route to DS** — this is a product limit, not a modeling question.|
 |User-named tactic / campaign doesn't exist|Campaigns: after lift-test-impact-campaigns. Tactics: after tactic-list — impact-campaigns doesn't return tactics. Either way: "Couldn't find a tactic called 'X' — candidates are: …"|
-|User picked a sales channel that isn't lift-test ready (not in scan's `salesChannel`)|Say it isn't ready yet and point to the data-health / Settings page for the reason — the failing checks aren't visible to this skill. Offer to drop it. **Don't silently drop the channel.**|
+|User picked a sales channel that isn't lift-test ready (not in scan's `salesChannel`)|Say it isn't ready yet and point to the data-health / Settings page for the reason (if the user asks, the data check — SKILL.md Step 5 item 1 — names the reason; its text is shown as is). Offer to drop it. **Don't silently drop the channel.**|
 |Design fails to form a geo pair|Solve loop round 1 — structural reason + levers. **Never expose "holdoutPct"** — say "more geos on the holdout side".|
 |Design comes back Insufficient|Solve loop round 1 with quantified gap.|
 |Design violates a stated constraint|Treated as a failure, not a success. Solve loop with the trade-off stated.|
@@ -22,6 +22,9 @@
 |User edits the CS task preview (priority, wording, someone to add)|Show the updated preview and ask again — a changed preview needs a fresh yes.|
 |cs-task-create returns `duplicate`|The same problem is already with the team — say so; nothing new was filed. Don't file again.|
 |cs-task-create returns `groupError`|The task was filed but the Lark group wasn't — say so; the team still has it.|
+|cs-task-create returns `groupReused: true`|The task went into the test's experiment group (`chatName`); no new group was opened — say so.|
+|A CS Task group is in context (an earlier cs-task-create's `taskGroup`, or a pasted `Task Group: id: …` line) and a 2-cell design comes back|Reuse it by default: the bold 🔁 line before "Shall I create the draft now?" says so (output-templates.md, Step 5 — Task group). On the create confirmation pass `larkGroupId`, unless the user declined the reuse.|
+|Same, but the test is multi-cell|No 🔁 line, no `larkGroupId`. The Task group stays; each cell gets its own experiment group.|
 |cs-task-create fails|Tell the user it failed. Retry only if they ask.|
 |User states a start date in the past|Error out, ask what they meant. **Never hard-build.**|
 |User's stated start date overlaps a scheduled / executing / active test|Before design: pass it as prepare's `startTime` — only geos that test still holds on that date are excluded, per group. After design: on or after the date the design was generated for (prepare's `startTime`; any date if it had none) → pass it straight to lift-test-create (a later start only frees geos; no re-design needed); earlier than that → re-run prepare with the new date and regenerate, since create refuses a start before the design's date. A conflict needs the windows to overlap **and** a group-level clash (reference × reference is fine). If lift-test-create returns `geoConflict`, it saved nothing — name the conflicting tests and shared geos and offer: start after its `conflictEndTime`, or keep the date and re-run prepare with it to regenerate the design. When `conflictEndTime` is empty (a conflicting test has no end date), only the second option exists.|
