@@ -140,6 +140,19 @@ The same shape extends to 4- and 5-cell tests: one column per cell, shared facts
 
 **Close with the design confirmation.** End the reply with "Shall I create the draft now?" — once, after the last table (the test-period × feasibility-threshold table; or the first table when there's no period table). Then end the turn; don't call create. The user's "yes" — or their own pick ("use LTM", "make it 28 days") — is the confirmation; create then, in that turn, with no further question.
 
+## Step 5 — Task group in context (2-cell only)
+
+When a **CS Task group** is in the conversation and the design is **2-cell**, the test **reuses that group as its experiment group by default**. Say so on its own bold line, in the user's language, right before the design confirmation:
+
+> **🔁 This test will use Task group 【【CS Task】 Acme · [Lift Test] Meta 2-cell: no feasible design】 as its experiment group** — no new group; the test's people and bots are added to it and it is renamed for the test. Say "separate group" if you want the test to have its own.
+>
+> Shall I create the draft now?
+
+- **Where the Task group comes from** — only these two, never guessed: `taskGroup { id, name }` returned by a cs-task-create earlier in this conversation (not `groupReused`), or a `Task Group: id: oc_…, name: …` line the user pasted from a task card. Show the name in 【】 exactly as given.
+- **Multi-cell: don't ask, don't mention it.** A multi-cell test has no experiment group; the Task group and each cell's own experiment group stay separate. lift-test-create refuses `larkGroupId` on a multi-cell test.
+- **Same gate, not a new one.** It rides on "Shall I create the draft now?" — the user answers both in one reply.
+- **Default = reuse.** On the create confirmation (a "yes", or a pick like "use LTM"), pass `larkGroupId` = the Task group's id to lift-test-create — unless the user declined the reuse ("separate group", "don't use that group", "no" aimed at the group). Declined → create without it; the Task group stays as it is. Don't ask about it again.
+
 ## Step 5 — Design comparison (method not pinned)
 
 > Design's back. Here's the comparison:
@@ -157,14 +170,34 @@ The same shape extends to 4- and 5-cell tests: one column per cell, shared facts
 
 **Labeling note**: method-specific labels — "Holdout group" in the PTM column, "Exposed group" in the LTM column. Never reuse "Holdout group" for LTM. Never invent "Treatment group."
 
-**Which number is the threshold** — the Feasibility threshold row is each platform's `estimator.channel[i][j].minimum_daily_budget_required` (one line per platform and per cell; never add them up). Never use `expected_daily_spend` — it is a deprecated snapshot.
+**Which number is the threshold — and how to get any other one.** Every threshold comes from a tool's `feasibilityThreshold` (analyze: each design's; lift-test-get: the saved draft's). It gives:
 
-**Pass rule — one tolerance, everywhere.** A platform clears when the amount it is compared with — current daily spend (the product's Sufficient check, and PTM always), or the user's daily budget / total ÷ test period (LTM, references/constraints.md, Budget) — is **≥ 0.95 × the feasibility threshold** at that test period. Every ✓ / ✗, every "$X/day short", every "shortest length that fits" in this file uses it — never a bare amount ≥ threshold. Near the line, say so: "$3,000/day vs $3,153/day at 28 days → clears (within the 5% tolerance: 0.95 × $3,153 = $2,995)". A gap is quoted against 0.95 × threshold too.
+- `method`, `experimentDays` (= D, the length the design was solved at), and for a draft `testLength` (its own period — what the setup page shows);
+- `rows[]` — one per cell × platform, with the formula's inputs already matched: `cpa`, `dailySpend` (the platform's), `r`, `mdl` (the cell's);
+- `byLength` — the tool's own result at 14 / 21 / 28 and the design's / draft's own length (`perDay`, `sufficient`), **for this `method` and these `cpa`s only**. These are the numbers the product shows: quote them as they are while the method and CPA are unchanged, one line per platform and per cell (never add them up).
 
-**When the numbers aren't real** — read each platform's `estimator.channel` entry before writing ✓ / ✗:
+**Any other threshold — another length, a CPA the user gives, the other method, an earlier design — compute it with the formula on that row's inputs** (the same formula as `feasibilityThreshold.formula`; change only what the user changed). A changed method or CPA invalidates byLength at **every** length, 14 / 21 / 28 included — recompute them all:
 
-- `cpa` is null → the threshold couldn't be computed from a CPA. Write the threshold cell as "platform minimum — no CPA" and the spend row as "not checked", never ✓.
-- `ads_daily_reported_spend` is null → no spend in the last 7 days. Write "no recent spend — not checked", never ✓.
+|Method the test runs with|threshold(N) $/day|
+|---|---|
+|PTM|max(200 / r, cpa × mdl × (1 − r) / r) × √(D / N)|
+|LTM|max(200, cpa × mdl) × √(D / N)|
+
+- `cpa` null → only the first term (the platform minimum: 200 / r PTM, 200 LTM). `atFloor: true` → the minimum applies, so a CPA change doesn't move it unless the new CPA term exceeds it.
+- D = `experimentDays`, **never** the draft's `testLength`. Start from the raw inputs every time — **never take a threshold (a `perDay`, `minimum_daily_budget_required`, `expected_daily_spend`, a number from earlier in the chat) and scale it**: a saved draft's stored threshold is already at its own length, and scaling it again gave a client a wrong number.
+- Same method and CPA as the tool's, at 14 / 21 / 28 / D → byLength wins: if your result differs, quote the tool's.
+- `r` and `mdl` are internal — never show them, or the formula, to the user; show the resulting thresholds.
+- Shortest length that clears an amount A ($/day — current spend or a daily budget), per platform: N ≥ D × (0.95 × threshold(D) / A)², rounded **up**; the test's = the max over platforms; then confirm that N passes. N above 53 (60 − 7-day cooling) → no length fits.
+
+The Feasibility threshold row of the tables above = `rows[k].byLength[designDays].perDay`.
+
+**Pass rule — one tolerance, everywhere.** A platform clears when the amount it is compared with — current daily spend (the product's Sufficient check, and PTM always), or the user's daily budget / total ÷ test period (LTM, references/constraints.md, Budget) — is **≥ 0.95 × the feasibility threshold** at that test period. Every ✓ / ✗, every "$X/day short", every "shortest length that fits" in this file uses it — never a bare amount ≥ threshold. The tool's `sufficient` / `sufficientByLength` already apply it to current spend at the listed lengths. Near the line, say so: "$3,000/day vs $3,153/day at 28 days → clears (within the 5% tolerance: 0.95 × $3,153 = $2,995)". A gap is quoted against 0.95 × threshold too.
+
+**When the numbers aren't real** — read each `feasibilityThreshold.rows[k]` before writing ✓ / ✗ (`checked: false` = no CPA or no recent spend; the tool's `sufficient` is then only the product's optimistic default, never a ✓):
+
+- `cpa` is null → the threshold couldn't be computed from a CPA. Write the threshold cell as "platform minimum — no CPA" and the spend row as "not checked", never ✓. With a budget in play, the budget can only be compared with that platform minimum — say so in one line and ask for a CPA in the design confirmation question.
+- `dailySpend` is null → no spend in the last 7 days (the window the threshold check uses; scan's 28-day spend can still be non-zero). Write "no recent spend (last 7 days) — not checked", never ✓.
+- `allChecked: false` → the recommendation and the ★ rest on the product's optimistic default for the unchecked platform(s); say so in one line under the tables.
 - `threshold_at_floor: true` with a CPA → the threshold is the platform minimum, not CPA-driven. Add one line under the table, quoting the threshold amount as shown (no formula, no LTM / PTM distinction):
 
 > The feasibility threshold ($1,120/day) is the platform minimum, not a CPA-based figure — your CPA ($6.77) is low enough that the minimum applies.
@@ -178,19 +211,60 @@ A flagged CPA is a question, never a stop: real low CPAs exist. Ask once, in the
 
 > The CPA behind Google's threshold is $6.77 per order (last 30 days, attributed). Is that right? If yes, I'll create the draft; if not, tell me your CPA and I'll recompute the threshold first.
 
-A different CPA is recomputed by re-running lift-test-design-analyze with that platform's `platformSpend[].cpa` — no new design. Show the new tables, then the usual design confirmation. A user who confirms the flagged CPA has confirmed the design too; create directly.
+A different CPA → recompute that platform's threshold with the formula above, the new CPA in place of `cpa` (no re-run, no new design); to keep it: before the draft exists, pass it to analyze as `platformSpend[{ adPlatform, cellIndex, cpa }]` (the row's `cellIndex`) before creating; for a saved draft, set the shared `geoGroup.estimator.channel[i][j].cpa` and save with lift-test-create-or-update (user's yes first — references/create-update-params.md). Show the new tables, then the usual design confirmation. A user who confirms the flagged CPA has confirmed the design too; create directly.
+
+## Step 5 — Data check note
+
+Only when the design failed (SKILL.md Step 5, item 1), and only for `READY_WITH_WARNINGS`, `FIX_DATA_FIRST` or `ROUTE_TO_DS`, once per check — a failed round after prepare was re-run with changed inputs checks again. It goes right after the round-1 framing, before the levers; the framing and the levers don't change. Never on a design that came back (Sufficient, Insufficient or breaking a constraint) unless the user asked (below).
+
+`statusLine`, `userMessage`, option `label`s, `changes`, `stillOpen` and `nextStep` are written for CS by the data check — keep their wording and numbers, never shorten or reword them. They come back in the `locale` passed (SKILL.md Step 5 item 1): in Chinese or English, show them as returned, never translate them; in any other language, pass `en` and translate them faithfully. Each `userMessage` already names its owner; don't add `fix.owner`.
+
+`READY_WITH_WARNINGS` — the tier 2 `checks[]` entries:
+
+> **Data check:** {statusLine}
+> - {userMessage}
+>   Options: {label} (recommended) · {label}
+
+`FIX_DATA_FIRST` / `ROUTE_TO_DS` — the `blockers` (match `checks[].findingId`), then the tier 2 entries the same way:
+
+> **Data check:** {statusLine}
+> - {userMessage}
+>   Options: {label} (recommended) · {label}
+>
+> The design ran on the data as it is now.
+
+The `Options:` line only when the entry has `options`; mark the one with `recommended: true`. It is information, not a question — never ask the user to pick, never add "or wait for the data" to the closing question.
+
+A later failed round whose check says the same as the note last shown (same `overall`, same tier 1 / tier 2 `findingId`s) gets one line instead:
+
+> **Data check:** unchanged since the last round — {statusLine}
+
+**On request** (the user asked about the data, SKILL.md Step 5 item 1) — the same shape for every `overall`, `READY` included; with no `checks[]` at tier 1 or 2, the `statusLine` and `summary` alone:
+
+> **Data check:** {statusLine}
+> {summary}
+> - {userMessage}
+>   Options: {label} (recommended) · {label}
+
+Then continue where the flow was; if a design is on screen and no draft exists yet, the closing line is the usual "Shall I create the draft now?".
+
+**Re-check** (the user said the data was fixed, or picked an option in their own words) — quote as returned, leave out an empty line:
+
+> **Data check again:** {statusLine}
+> - Changed: {each `changes` entry}
+> - Still open: {each `stillOpen` entry}
+>
+> {nextStep}
+
+Then continue where the flow was (no draft yet and a design shown → "Shall I create the draft now?"). Never list `cause`, `value`, `basis` or `pipeline`.
 
 ## Step 5 — Test period × feasibility threshold (second table)
 
 Show this **in addition** to the design result / comparison table above — the first table keeps its native (~21-day) test period and feasibility threshold; this second table shows how the threshold moves with the test length so the user can pick the shortest sufficient length.
 
-Derive each period's threshold from the design's native one with the same formula the product uses — no re-run. The native threshold is analyze's `estimator.channel[i][j].minimum_daily_budget_required` (per platform); the native length D is `geo_group.estimator.experiment_days`:
+Read each period's threshold from analyze's `feasibilityThreshold`: `rows[k].byLength['14' | '21' | '28'].perDay` per platform, `sufficientByLength[N]` for whether every platform clears on current spend. A custom length → compute it with the formula above (Which number is the threshold).
 
-> threshold(N) = minimum_daily_budget_required × √(D / N)
->
->
-
-Rows: 14 / 21 / 28 days (D is usually 21 — read it). "Clears it?" = the pass rule above (current spend, or the user's budget when one is in play, ≥ threshold × 0.95), per platform; with several platforms, show one threshold per platform and a length clears only when every platform does.
+Rows: 14 / 21 / 28 days. "Clears it?" = the pass rule above (current spend, or the user's budget when one is in play, ≥ threshold × 0.95), per platform; with several platforms, show one threshold per platform and a length clears only when every platform does.
 
 > Test-length options — how the daily threshold moves with duration:
 >
@@ -202,7 +276,7 @@ Rows: 14 / 21 / 28 days (D is usually 21 — read it). "Clears it?" = the pass r
 |21 days|$1,250 / day|✗|
 |28 days|$1,080 / day|✗ — closest|
 
-> ★ Recommended = **the user's stated test length if they gave one** (say whether it clears; if it doesn't, name the shortest length that does as the alternative). Otherwise the **shortest length that clears**, chosen from **21 / 28 days** only. **14 days is shown for reference but is never the recommendation** (matches the product). If neither 21 nor 28 clears, a longer **custom length** lowers the threshold further — offer it, at the shortest length the pass rule allows: T = D × (0.95 × threshold_D ÷ amount)², never D × (threshold_D ÷ amount)² (which overstates it — 31 days instead of 28 for $3,000/day vs $3,641/day at 21). For a **total** budget a longer length never helps (references/constraints.md, Budget).
+> ★ Recommended = **the user's stated test length if they gave one** (say whether it clears; if it doesn't, name the shortest length that does as the alternative). Otherwise the **shortest length that clears**, chosen from **21 / 28 days** only. **14 days is shown for reference but is never the recommendation** (matches the product). If neither 21 nor 28 clears, a longer **custom length** lowers the threshold further — offer it, at the shortest length the pass rule allows — the shortest-length rule under Which number is the threshold, with its threshold from the formula. Nothing up to 53 days clears → say so. For a **total** budget a longer length never helps (references/constraints.md, Budget).
 >
 >
 
@@ -211,7 +285,7 @@ Rows: 14 / 21 / 28 days (D is usually 21 — read it). "Clears it?" = the pass r
 - A test length the user stated as a constraint is **pinned**: ★ sits on it regardless of whether a shorter length would also clear. Only without a stated length do you pick the shortest that clears.
 - 14 days is displayed but **never** the ★ recommendation — pick ★ from {21, 28, and a custom length if set}, shortest that clears.
 - Custom length = any integer 14–60 except {14, 21, 28}, with test period + cooling ≤ 60 days.
-- Threshold uses √(design length / N) — an estimate scaled from the single design, not a re-solve (same as the product UI).
+- 14 / 21 / 28 come straight from the tool's `byLength` while the method and CPA are the design's; any other length — or every length, once the method or a CPA changed — is computed with the formula from the design's row inputs (Which number is the threshold) — not a re-solve, and never a scaled `perDay`.
 - Never show MDL in this table.
 
 ## Step 6 — Solve loop, round 1
@@ -260,8 +334,10 @@ Rows: 14 / 21 / 28 days (D is usually 21 — read it). "Clears it?" = the pass r
 >
 >
 
-Then the CS task preview — ask once and end the turn:
+Then the CS task preview — ask once and end the turn. **The Test line goes first, bold** — the user must see which test the task is filed against:
 
+> **🧪 Test: none yet — a new Lark group will be opened for this task**
+>
 > I can file this as a task for Data Science and open a Lark group for it:
 >
 > | | |
@@ -276,11 +352,21 @@ Then the CS task preview — ask once and end the turn:
 >
 > Shall I file it?
 
+About an existing test (`liftTestGroupId` passed — solve-loop.md, Filing it), the Test line names it and, for a 2-cell test, the Lark group row changes — no new group, no default members, nothing in "Also add":
+
+> **🧪 Test: #1236 20260601 - Snapchat - 10% DTC Orders — the task goes into this test's experiment group; no new group**
+>
+> | Lark group | This test's experiment group (members unchanged) |
+
 The Description row carries the exact `description` you will pass to cs-task-create, word for word — the user is confirming what gets filed, so a pointer to "the summary above" is not enough.
 
 Default members come from solve-loop.md ("you" only when the user is a WorkMagic employee); the server adds them — don't put them in `inviteEmails`. Only names the user adds go there (WorkMagic emails only). After the user's yes, call cs-task-create, then:
 
 > Filed — Data Science has it. Ticket: [taskUrl, or ticket #todoId] · they'll follow up in the Lark group: [chatShareUrl]
+
+Posted into the test's experiment group (`groupReused: true`):
+
+> Filed — Data Science has it, in the test's experiment group 【[chatName]】 (no new group). Ticket: [taskUrl, or ticket #todoId]
 
 The ticket is `taskUrl` when the tool returns it; otherwise give the returned `todoId` as the ticket number — never build a link from it. Give each one only when its field came back (`todoId` and `chatShareUrl` are returned to WorkMagic employees only) — never invent one; drop a missing link and its label.
 
@@ -307,6 +393,10 @@ Then create, and reply in the same turn:
 Single cell:
 
 > Draft created: [draft link]
+
+Created with `larkGroupId` (the 🔁 default, not declined):
+
+> Draft created: [draft link] — Task group 【[name]】 is now its experiment group; no new group was created.
 
 > Start date isn't set — pick it when you schedule. One thing to know: your Google test runs through Apr 18, so starting after that keeps the two clean.
 

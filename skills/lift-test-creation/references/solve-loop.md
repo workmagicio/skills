@@ -10,6 +10,8 @@ The loop is entered from either failure mode:
 |**Design returned Insufficient** — expected daily spend > available spend (or > the user's budget ceiling)|"Design solved, but it won't have the power to detect a result" + the numbers|
 |**A stated constraint was violated by the returned design**|"The design came back, but it breaks [constraint]"|
 
+When the design failed, the data check runs first (SKILL.md Step 5, item 1); its note, if any, goes right after the round-1 framing, before the levers — as information; the framing and the levers stay the same. Each later round whose lever re-ran prepare (changed inputs) and whose design failed again checks again; the same result as last shown is one line (output-templates.md). Insufficient and constraint-violation rounds don't call it unless the user asks.
+
 ## Round structure
 
 Every round, in order:
@@ -26,21 +28,17 @@ Every round, in order:
 |---|---|---|
 |Raise daily spend to $X|Insufficient, no budget ceiling stated|No — re-check with lift-test-design-analyze|
 |Increase geo size (Minimum → 5% → 10% → 15% -> 20% -> 25% -> 30%)|Geo-size headroom remains|**Yes** — re-call prepare with only `scanResult.suggested.holdout_pct` changed (prepare has no holdout parameter)|
-|Extend test period to N weeks|Period not pinned, or user willing to break it — **daily budget or current spend only**; with a total budget a longer test needs more in total, so never offer it (references/constraints.md, Budget)|**No** — re-pick by formula: threshold(N) = `minimum_daily_budget_required` × √(D / N), D = `geo_group.estimator.experiment_days`; N in 14–60 days, test + cooling ≤ 60. The design engine takes no test length, so a re-solve would only return another D-day design and may swap the geo pair|
+|Extend test period to N weeks|Period not pinned, or user willing to break it — **daily budget or current spend only**; with a total budget a longer test needs more in total, so never offer it (references/constraints.md, Budget)|**No** — compute the threshold at N with the formula (references/output-templates.md, Which number is the threshold) from the design's `feasibilityThreshold.rows[]`; at 14 / 21 / 28 read `byLength`. The design engine takes no test length, so a re-solve would only return another D-day design and may swap the geo pair|
 |Relax a geo exclusion (name the specific geos and what they give back)|User-stated exclusions exist|**Yes**|
 |Reuse a concurrent test's geos, starting after its end date|Concurrent tests hold geos (`geoConstraints.occupancy`), and the user can wait — a draft the user asked to avoid is a user exclude and isn't released by waiting|**Yes** — re-call prepare with `startTime` after that test's end (`geoConstraints.occupancy.releaseTimeline` / `rangeEndTime`); geos still held on that date stay excluded (references/constraints.md)|
 |Revise the CPA assumption — **only if the user says their real CPA differs**|A CPA estimate is driving the threshold|No — re-check with lift-test-design-analyze|
 |Drop a cell (5→4, 4→3, 3→2)|numberOfCells ≥ 3|**Yes**|
-|Switch method (PTM ⇄ LTM)|The other method is viable at this spend|**No** — offer both and **let the user pick** (never default to either): **(A)** the other method's own design from the same analyze result — a different geo split, so show its group sizes and thresholds like any design; **(B)** keep the current design's geo split and run it with the other method (a PTM design may run as LTM and vice versa) — compute its threshold yourself (below). When the other method has no design, only B exists|
+|Switch method (PTM ⇄ LTM)|The other method is viable at this spend|**No** — offer both and **let the user pick** (never default to either): **(A)** the other method's own design from the same analyze result — a different geo split, so show its group sizes and thresholds like any design; **(B)** keep the current design's geo split and run it with the other method (a PTM design may run as LTM and vice versa) — compute its thresholds with the other method's formula on the same rows (below). When the other method has no design, only B exists|
 |Proceed as-is|Always|No — **exits the loop**|
 
-**Running a design with the other method (option B, or no design of that method).** Compute each platform's threshold yourself with the target method's formula — internal inputs, never shown: CPA = `estimator.channel[i][j].cpa`, MDL = `geo_group.control[i].minimum_detectable_lift`, r = `geo_group.control[i].orders`, D = `geo_group.estimator.experiment_days`, N = the chosen test length:
+**Running a design with the other method (option B, or no design of that method).** Compute each platform's threshold — at every length, 14 / 21 / 28 included (byLength is the design's own method) — with the **target** method's formula on the same design's `feasibilityThreshold.rows[]` (cpa, r, mdl, D = experimentDays) — references/output-templates.md, Which number is the threshold. A platform at the platform minimum — say so, as in Step 5.
 
-- LTM: threshold(N) = max(200, CPA × MDL) × √(D / N)
-- PTM: threshold(N) = max(200 / r, CPA × MDL × (1 − r) / r) × √(D / N)
-- No CPA → the max() is the platform minimum (200, or 200 / r for PTM) — say so, as in Step 5.
-
-Show the threshold per platform against current spend (Sufficient = spend ≥ threshold × 0.95), and state on its own line which design's geos are used and how it runs — e.g. "This is the PTM design's geo split (`<design id>`), run as LTM." — then get the user's yes before creating. Then pass the target `method` to create / create-or-update with that design's `geo_group` verbatim (never swap in the other method's `geo_group`) — the tool recomputes the stored per-cell thresholds with the same formula, and its summary reads `Geo-Pairing (LTM, using PTM design …)`.
+Show the threshold per platform against current spend (Sufficient = spend ≥ threshold × 0.95), and state on its own line which design's geos are used and how it runs — e.g. "This is the PTM design's geo split (12 DMAs, 8.35% of orders), run as LTM." (never print the design id — CRITICAL rule 7) — then get the user's yes before creating. Then pass the target `method` to create / create-or-update with that design's `geo_group` verbatim (never swap in the other method's `geo_group`) — the tool recomputes the stored per-cell thresholds with the same formula, and its summary reads `Geo-Pairing (LTM, using PTM design …)`.
 
 **③ The user picks.** Never pick for them. Never re-solve with a lever they didn't name. If they say "whatever you recommend", state a recommendation **and** what it costs, then still get a yes.
 
@@ -77,7 +75,14 @@ Tone: matter-of-fact, not apologetic. The user tried a reasonable thing that nee
 
 The hand-off is filed with **cs-task-create**: a CS task on the account CSM's work board plus a Lark group for it. It is a write the user must approve.
 
-**Default group members** — the server adds these automatically; show them in the preview so the user knows who will be in the group, and never pass them in `inviteEmails`:
+**Which group the task goes into** — decided by whether the hand-off is about a test that already exists:
+
+- **About an existing test** (a draft being edited or re-designed, or a test the user named) → pass its id as `liftTestGroupId`. A 2-cell test has an experiment group: the task is posted into it and **no new group is opened** — its members stay as they are, the default members below are not added. A multi-cell test has no experiment group, so a new CS Task group is opened as usual.
+- **No test yet** (the design failed during creation, an out-of-boundary ask) → omit `liftTestGroupId`; a new CS Task group is opened with the default members below.
+
+Say which one it is at the top of the preview, prominently (output-templates.md, Step 6 — DS hand-off): the user has to see which test the task is filed against before saying yes.
+
+**Default group members** (new CS Task group only) — the server adds these automatically; show them in the preview so the user knows who will be in the group, and never pass them in `inviteEmails`:
 
 - The account's CSM
 - The user, when they are a WorkMagic employee
@@ -89,15 +94,16 @@ Show these as teams, never as named people: the server decides who is in each te
 Steps:
 
 1. **Preview, then end the turn.** After the hand-off summary, show what will be filed and ask once — template in output-templates.md (Step 6 — DS hand-off):
+   - **Test** (first line, bold, 🧪) — the existing test it is filed against, `#<id> <name>`, or "no test yet"
    - Title — `[Lift Test] <scope> <cell shape>: no feasible design`, ≤ 512 chars. Leave the account name out: the group name is `【CS Task】 <account> · <title>`, cut at 60 characters, so repeating it pushes the problem off the end
    - Responsible team — Data Science
    - Priority — P0 (the Lift Test default) unless the user asks otherwise; pass `priority` only when they change it
    - Account — tenant name + id (the account the test is for)
    - Description — the five-part hand-off shape above, in plain business language
-   - Lark group — the default members above, plus any extra WorkMagic teammates the user named (they can add more)
+   - Lark group — existing 2-cell test: "this test's experiment group (members unchanged)"; otherwise the default members above, plus any extra WorkMagic teammates the user named (they can add more)
 2. **Call only on an explicit yes.** "Yes" / "file it" / "go ahead" is the approval. If the user edits anything (title, priority, wording, people to add), show the updated preview and ask again. If they decline, leave the summary in chat and stop — nothing is filed, and don't ask again.
-3. **Call once.** `cs-task-create` with `tenantId` (the same one used for scan / prepare), `category: "Lift Test"`, `title`, `description`; `priority` only if the user changed it; `inviteEmails` only for extra WorkMagic teammates the user named; `liftTestGroupId` only when an existing draft is being modified — a design that failed during creation has no draft, so omit it.
-4. **Relay the result as returned.** Created → the task is with the team, they'll follow up in the Lark group; share the ticket and `chatShareUrl` only when they came back — the ticket is `taskUrl` if returned, else the returned `todoId` as the ticket number (both are returned to WorkMagic employees only — never build or invent a link). `duplicate: true` → the same problem is already being handled; say so, nothing new was filed. `groupError` → the task was filed but the group wasn't; say so. A tool error → tell the user it failed; retry only if they ask.
+3. **Call once.** `cs-task-create` with `tenantId` (the same one used for scan / prepare), `category: "Lift Test"`, `title`, `description`; `priority` only if the user changed it; `inviteEmails` only for extra WorkMagic teammates the user named; `liftTestGroupId` = the existing test the hand-off is about (the one named on the preview's Test line) — omit it when there is no test yet; never pass a test the user didn't confirm on the preview.
+4. **Relay the result as returned.** `groupReused: true` → the task went into the test's experiment group (`chatName`), no new group was opened — say so. A new group → the result carries `taskGroup: { id, name }`; keep it — a 2-cell test created later in this conversation reuses it as its experiment group by default (output-templates.md, Step 5 — Task group). Created → the task is with the team, they'll follow up in the Lark group; share the ticket and `chatShareUrl` only when they came back — the ticket is `taskUrl` if returned, else the returned `todoId` as the ticket number (both are returned to WorkMagic employees only — never build or invent a link). `duplicate: true` → the same problem is already being handled; say so, nothing new was filed. `groupError` → the task was filed but the group wasn't; say so. A tool error → tell the user it failed; retry only if they ask.
 
 Never claim the task exists before the tool returns, and never promise what Data Science will do or when.
 

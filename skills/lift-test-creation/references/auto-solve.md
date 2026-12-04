@@ -52,11 +52,12 @@ Two axes, handled differently:
 0.25, 0.30} with a three-state binary search anchored at **21 days**. No formula —
 every geo size reported was actually designed + analyzed.
 
-- **Test period → one formula.** From the design's feasibility threshold — analyze's
-`estimator.channel[i][j].minimum_daily_budget_required`, per platform, at D =
-`geo_group.estimator.experiment_days` (21 for these probes, but read D) — extrapolate any
-other length by `required(T) = required_D × √(D/T)` (more days → lower threshold, both
-methods).
+- **Test period → the formula, no extra runs.** Each probe's analyze returns
+`feasibilityThreshold` — per platform `byLength` at 14 / 21 / 28 / D, and the raw inputs
+(`cpa`, `r`, `mdl`, `experimentDays` = D). threshold(T) = `byLength[T].perDay` when listed,
+else the formula on that row's inputs (references/output-templates.md, Which number is the
+threshold) — never a scaled `perDay`. Max test period 53 days (60 minus the 7-day cooling
+period).
 
 **Method:** explore **both PTM and LTM** unless the user pinned one — one design run
 returns both `ptmDesignId` + `ltmDesignId`, so both methods come from the same runs at
@@ -83,41 +84,42 @@ period being checked (21 in step 1), not as a fixed daily number.
           the 0.15 result. 0.05 fail → keep its result and fall into the binary with 0.15
           already in hand (reused, not re-run).
        ② Binary from 0.15's result, then:
-          PASS (budget ≥ 0.95×required_D, every platform) → record; seek smaller (hi=mid-1)
+          PASS (budget ≥ 0.95×byLength[21], every platform) → record; seek smaller (hi=mid-1)
           NO SOLUTION (design returns "no feasible geo pair", fast) → log the round as
                                                              "no solution"; too small; seek larger (lo=mid+1)
           TIMED OUT (design-result ends failed with no rows, ~5 min) → log the round as
                                                              "timed out"; move on to the next larger
                                                              size — do NOT stop the search
-          spend shortfall (required_D > budget/0.95, any platform)      → LTM: hi=mid-1 · PTM: lo=mid+1
+          spend shortfall (byLength[21] > budget/0.95, any platform)    → LTM: hi=mid-1 · PTM: lo=mid+1
           until lo>hi → smallest feasible geo size.
        Each probe waits for design-result's terminal state (success / failed; solves
        are P95 < 300s). Keep a ROUND LOG — one line per probe: geo size → passed /
        short by $X per day / no solution / timed out — and put it in the final answer.
-2. Test-period fit (formula, no extra runs), per method, at that geo size:
-   - TOTAL budget B → the daily budget is B/T, so the check is B ≥ 0.95 × required_D × √(D × T)
-       (every platform): a longer test needs MORE in total, so there is no T_need — check the
+2. Test-period fit (from that probe's feasibilityThreshold, no extra runs), per method, at that geo size:
+   - TOTAL budget B → the daily budget is B/T, so the check is B ≥ 0.95 × threshold(T) × T
+       (every platform): a longer test needs MORE in total, so there is no "shortest fitting length" — check the
        pinned period, else 21. Fits → take it. Doesn't → no longer period can fix it; only geo
        size (step 1) or more budget can. Report the implied daily B/T next to the total.
      The two branches below are for a DAILY budget (stated, or inferred from current spend):
-   - period pinned T0 → required = required_D·√(D/T0); pass iff budget ≥ 0.95×required (every platform).
-   - else smallest fitting length: T_need = D × (0.95 × required_D / budget)², the largest over platforms
-       Snap to the standard lengths first — they are what the product recommends:
-         T_need ≤ 21 → 21;  21 < T_need ≤ 28 → 28;
-         only above 28 use a custom length T = ⌈T_need⌉ (create then needs
-         geoGroup.test_length = T; the tool keeps estimator.custom_test_length in step).
-       T ≤ 35 → take it.  35 < T ≤ 60 → take ONLY if geo size is at a rail.
-       T > 60 → infeasible at this geo size.
+   - period pinned T0 → pass iff budget ≥ 0.95 × threshold(T0) (every platform).
+   - else the smallest fitting length, standard lengths first — they are what the product recommends:
+       m = max over platforms of ⌈D × (0.95 × byLength[D].perDay / budget)²⌉ (the shortest-length
+       rule), then confirm budget ≥ 0.95 × threshold(m) on every platform (if not, m+1):
+         m ≤ 21 → 21;  22 ≤ m ≤ 28 → 28;
+         m ≥ 29 → m, a custom length (create then needs geoGroup.test_length = m;
+         the tool keeps estimator.custom_test_length in step).
+       T ≤ 35 → take it.  35 < T ≤ 53 → take ONLY if geo size is at a rail.
+       m > 53 → nothing fits → infeasible at this geo size.
 3. EARLY STOP → single design. The moment a comfortable solution appears (geo size ≤20%
    AND period ≤35, passing every platform for the method), stop and take it. Don't chase
    a still-smaller geo size — ≤20% is good enough.
 4. Else (only geo size >20% or period >35 fits) → build a small geo-size ↔ period
-   TRADE-OFF list on the iso-budget curve (e.g. 20% / 40d · 25% / 33d · 30% / 28d), each
-   with its threshold + coverage, and **let the user pick** (still §9-3: the user chooses).
+   TRADE-OFF list (e.g. 20% / 40d · 25% / 33d · 30% / 28d) — each point = a probed geo size + the
+   probe's shortest fitting length m — each with its threshold(m) + coverage, and **let the user pick** (still §9-3: the user chooses).
    Total budget → the list varies geo size only, at the user's period (else 21): a longer
    period never trades against a total.
-5. Infeasible: even the rail geo size at 60 days won't fit (LTM 0.05/60, PTM 0.30/60; with a
-   total budget, at the user's period or 21 instead of 60) →
+5. Infeasible: even the rail geo size at 53 days won't fit (LTM 0.05/53, PTM 0.30/53; with a
+   total budget, at the user's period or 21 instead of 53) →
    say so explicitly; don't silently drop a method. → DS hand-off (CS task, user's yes first — solve-loop.md) or manual levers.
 ```
 
@@ -137,7 +139,7 @@ don't read a floor threshold as "the real need is below $200".
 
 ## CPA — one unified query (same basis the UI and analyze use)
 
-Resolve CPA per platform and pass it to `lift-test-design-analyze` via `platformSpend[].cpa`.
+Resolve CPA **per cell × platform** and pass it to `lift-test-design-analyze` via `platformSpend[]`: one entry per cell × platform, `{ adPlatform, cellIndex, cpa }` — `cellIndex` is the 0-based testChannel index (= `estimator.channel_index`, = `feasibilityThreshold.rows[k].cellIndex`) and is required; the same platform in two cells is two entries, each with that cell's own CPA.
 Priority: `database-query-run` → ask the user → stop. A CPA that fails the plausibility check (below $10 per conversion, or `threshold_at_floor` with a CPA — output-templates.md, Step 5) is confirmed with the user **before** the search starts; never search on an unconfirmed flagged CPA. Resolve it **up front** so the one CPA is
 explicit, user-overridable, and stays identical across every probe. Analyze's auto-CPA (when
 `platformSpend[].cpa` is omitted) now uses the **same basis as the UI** — 30-day, grain-aware,
@@ -149,7 +151,7 @@ bake in the **(All)-channels** sum (Shopify scalar + every other channel), and
 `attr_model_name` splits DDA vs iDDA. No raw ADB, no `element_at` / `json_overlaps`, no
 shopify-vs-multi-channel split.
 
-- **Scope = what the user selected, by testLevel** (query `dws_view_copilot_attr_ads_ad_level_daily_latest`, which carries all three dimensions; `GROUP BY ads_platform, attr_model_name`):
+- **One query per cell. Scope = that cell's own selection, by testLevel** — never the union of every cell's targets: cell 1 = Meta tactic A and cell 2 = Meta tactic B are two queries, A alone and B alone (the product UI queries per cell too). Query `dws_view_copilot_attr_ads_ad_level_daily_latest`, which carries all three dimensions; `GROUP BY ads_platform, attr_model_name`:
     - **platform** → the selected accounts: `account_id IN (...)`; if the user picked no account, the whole platform (no grain filter — `dws_view_copilot_attr_channel_level_daily_latest` also works then). **Platform level also adds the active-campaign filter** (see below); tactic / campaign levels do NOT.
     - **tactic** → the selected tactics: `tactic_name IN (...)`.
     - **campaign** → the selected campaigns: `campaign_id IN (...)`.
@@ -166,12 +168,35 @@ FROM dws_view_copilot_attr_ads_ad_level_daily_latest
 WHERE tenant_id = <tid>
   AND event_date >= '<window-start>' AND event_date <= '<window-end>'   -- trailing 30 days, inclusive
   AND attr_model_name IN ('data_driven', 'incrementality_adjusted')   -- DDA, iDDA
-  AND ads_platform = '<Meta|Google|…>' AND <grain filter>
+  AND ads_platform = '<warehouse name — table below, e.g. Applovin>' AND <grain filter>
 GROUP BY ads_platform, attr_model_name
 -- CLIENT-SIDE (Cube.dev has no NULLIF/CASE): pivot the two model rows, then
 --   cpo = ad_spend / all_orders ;  aov = all_sales / all_orders   (per model)
 --   CPA = min(cpo, 1.5 × aov)                     ← frontend caps CPA at 1.5×AOV
 ```
+
+**`ads_platform` takes the warehouse name, not the display name** — a display name returns no rows and no error (`'AppLovin'` → empty; it must be `'Applovin'`):
+
+|Platform id|`ads_platform`|
+|---|---|
+|facebookMarketing|Meta|
+|googleAds|Google|
+|tiktokMarketing|TikTok|
+|tiktokGMVMax|TikTokGMVMax|
+|pinterest|Pinterest|
+|snapchatMarketing|Snapchat|
+|reddit|Reddit|
+|amazonAds|AmazonAds|
+|applovin|Applovin|
+|openaiAds|OpenAI|
+|vibe|Vibe|
+|walmartConnectDisplay|WalmartDisplayAds|
+|mntn|MNTN|
+|roku|Roku|
+|universalAds|UniversalAds|
+|an imported platform (e.g. stackadapt)|its Data Scope display name (e.g. StackAdapt)|
+
+A query that returns no rows for a platform that has spend → check this name before concluding there is no CPA.
 
 - **iDDA vs DDA is TENANT-level.** If the tenant has ANY calibration row, use the **iDDA**
 cpo (`incrementality_adjusted`) for EVERY platform, else DDA. Not per-platform; the
