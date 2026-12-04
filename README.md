@@ -45,7 +45,8 @@ Chat apps can't install GitHub skills — they get them through the MCP. CLI age
 ### Budget Optimization
 
 - **[mbo-create-scenario](skills/mbo-create-scenario/SKILL.md)** — Turn a budget-allocation ask into a forward-looking MBO (Media Budget Optimizer) scenario; also handles modifications.
-- **[mbo-explain](skills/mbo-explain/SKILL.md)** — Explain or compare saved MBO scenarios (incl. reconciling against attribution, lift tests and actual spend), with every reason backed by a figure from the scenario output.
+- **[mbo-read-scenario](skills/mbo-read-scenario/SKILL.md)** — Interpret the results of an existing MBO scenario.
+- **[mbo-explain](skills/mbo-explain/SKILL.md)** — Explain why a saved MBO scenario recommends what it does, with every reason backed by a figure from its output.
 
 ### Goals
 
