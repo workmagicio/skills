@@ -18,9 +18,9 @@ One short paragraph max:
 
 Don't pad. End the turn.
 
-### Interpreting the plan (MANDATORY — same discipline as mbo-read-scenario)
+### Interpreting the plan (MANDATORY — same discipline as mbo-explain)
 
-The delivered summary is an **interpretation**, not just a data dump — so it must follow the same rules the read skill uses. Before writing the summary, run this check.
+The delivered summary is an **interpretation**, not just a data dump — so it must follow the same rules mbo-explain uses. Before writing the summary, run this check.
 
 **Goal-vs-projection sanity check.** Compare the projected total-outcome direction to the user's goal direction:
 

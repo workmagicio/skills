@@ -3,8 +3,8 @@ name: mbo-create-scenario
 description: Turn a forward-looking budget-allocation ask ("how should I split my budget next month", "how much should I spend on X in Q1") into a configured MBO scenario, after confirming that a plan for an upcoming period is what the user wants. Questions about past spend or results ("how much do I spend per order", "what did I spend last month") go to attribution-data-query instead. Also handles rename, edit and delete on existing scenarios.
 category: mbo
 risk: R1
-version: 1.2.0
-last-updated: 2026-11-30
+version: 1.2.1
+last-updated: 2026-12-04
 
 references:
   - references/inputs-detail.md
@@ -31,7 +31,7 @@ examples:
 
 Take a user's natural-language ask about media budget optimization ("how should I split \$500K across Meta and Google next month?") and turn it into a properly configured **MBO scenario** — collecting required settings, parsing budgets / goals / constraints from natural language, validating provisioning + scope, and creating the scenario via `budget-optimizer-create`. Also handles **modify** intents (rename, change inputs, delete) on existing scenarios.
 
-Different from `mbo-read-scenario` (interpret existing results) and from attribution skills (historical data / why questions). MBO is **forward-looking** — it produces a plan.
+Different from `mbo-explain` (explain or compare existing saved scenarios) and from attribution skills (historical data / why questions). MBO is **forward-looking** — it produces a plan.
 
 ## 2. When to trigger
 
@@ -63,8 +63,8 @@ Full per-field semantics, parsing rules and budget percentage math live in refer
 
 ### Step 0: Check the user can save a scenario
 
-- Saving a scenario needs a team role that can edit (anything other than **Viewer**). If you already know the user is a Viewer, say so up front and offer read-only help instead — reading existing scenarios (`mbo-read-scenario`) — rather than collecting inputs for a scenario they can't save.
-- If `budget-optimizer-create` (or update / delete) is rejected for permission, tell the user their role can't save scenarios and to ask a team admin to change it. Don't retry, don't change the inputs to get around it; offer `mbo-read-scenario`.
+- Saving a scenario needs a team role that can edit (anything other than **Viewer**). If you already know the user is a Viewer, say so up front and offer read-only help instead — explaining existing saved scenarios (`mbo-explain`) — rather than collecting inputs for a scenario they can't save.
+- If `budget-optimizer-create` (or update / delete) is rejected for permission, tell the user their role can't save scenarios and to ask a team admin to change it. Don't retry, don't change the inputs to get around it; offer `mbo-explain`.
 
 ### Step 1: Check that MBO is provisioned
 
@@ -91,7 +91,7 @@ Full per-field semantics, parsing rules and budget percentage math live in refer
    - "Existing scenario recommendations (you have 3 saved)"
    - "Build a new scenario for [period if user mentioned one]"
    - "Actual spend on the attribution dashboard"
-2. **If user picks "build new"** → continue this skill. If "existing recommendations" → route to `mbo-read-scenario`. If "actual spend" → route to `attribution-data-query`.
+2. **If user picks "build new"** → continue this skill. If "existing recommendations" → route to `mbo-explain`. If "actual spend" → route to `attribution-data-query`.
 
 ### Step 4: Consult database-query-ask (MANDATORY)
 
@@ -158,7 +158,7 @@ Use the template at templates/scenario-preview.md. Full preview format spec live
 
 ### Step 13: Deliver
 
-After Step 12 (create) succeeds, **wait \~1 minute** then auto-call `budget-optimizer-forecast` to fetch the completed scenario. Then summarize the result for the user (top 2-3 reallocations + expected delta vs baseline + any excluded channels). **The summary is an interpretation — run the goal-vs-projection sanity check and baseline / paid-media decomposition per references/deliver-flow.md before writing it** (same discipline as mbo-read-scenario).
+After Step 12 (create) succeeds, **wait \~1 minute** then auto-call `budget-optimizer-forecast` to fetch the completed scenario. Then summarize the result for the user (top 2-3 reallocations + expected delta vs baseline + any excluded channels). **The summary is an interpretation — run the goal-vs-projection sanity check and baseline / paid-media decomposition per references/deliver-flow.md before writing it** (same discipline as mbo-explain).
 
 Forecast `status` handling (ready / running / error) and the result-message wording live in references/deliver-flow.md.
 
@@ -215,7 +215,7 @@ Full failure-mode catalog (\~30 items) lives in references/failure-modes.md. Edg
 
 ## 9. Related skills
 
-- **Sibling**: `mbo-read-scenario` — interpret existing scenario results (also the read-only fallback for Viewers, Step 0)
+- **Sibling**: `mbo-explain` — explain or compare existing saved scenarios (also the read-only fallback for Viewers, Step 0)
 - **Sibling**: `attribution-data-query` — historical actuals (when user wanted "actual spend", cost per order or other past numbers instead of a plan)
 - **Sibling**: `attribution-edge-routing` — when MBO not provisioned
 - **Worked example**: examples/example-october-budget.md — October 2026 scenario with model_window.end=2026-06-13
