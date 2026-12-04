@@ -44,9 +44,9 @@ Spelling tolerance: "Goggle Ads", "Snapcaht" → silently corrected; surface the
 |---|---|
 |"starts June 1"|testStartTime = June 1 (validate: not in the past)|
 |A date without a year ("May 1", "6/15")|Current year (customer-local). If that lands in the past, it is a past date — handle it as the row below; never roll it to next year silently. Echo the full date (YYYY-MM-DD) back in Step 4|
-|"finish before July 15" / "ends by July 15"|**Deadline** — back-solve, leaving room for design-computed test period + cooling period|
+|"finish before July 15" / "ends by July 15"|**Deadline** — back-solve the start date, leaving room for the test period + cooling period. The threshold at that test period: `byLength` for 14 / 21 / 28, else the formula (references/output-templates.md, Which number is the threshold)|
 |"run for 4 weeks" / "4-week test"|testPeriod target = 28 days|
-|"as fast as possible"|Shortest viable test period (14d); flag the higher daily-budget requirement|
+|"as fast as possible"|Shortest viable test period — the shortest-length rule (references/output-templates.md, Which number is the threshold), 14 at best; flag the higher daily-budget requirement|
 |Past date ("yesterday", "June 1 2024")|**Error out** — don't hard-build. Ask what they meant.|
 |*(nothing said about timing)*|**Don't ask.** Leave testStartTime unset; say so in the reply that hands over the draft (Step 7 template).|
 
