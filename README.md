@@ -46,7 +46,7 @@ Chat apps can't install GitHub skills — they get them through the MCP. CLI age
 
 - **[mbo-create-scenario](skills/mbo-create-scenario/SKILL.md)** — Turn a budget-allocation ask into a forward-looking MBO (Media Budget Optimizer) scenario; also handles modifications.
 - **[mbo-read-scenario](skills/mbo-read-scenario/SKILL.md)** — Interpret the results of an existing MBO scenario.
-- **[mbo-explain](skills/mbo-explain/SKILL.md)** — Explain why a saved MBO scenario recommends what it does, with every reason backed by a figure from its output.
+- **[mbo-explain](skills/mbo-explain/SKILL.md)** — Internal (WorkMagic CS / Strategy): explain or compare saved MBO scenarios, with every reason backed by a figure from the scenario output. Shown only to employees on the MCP; not in Justin.
 
 ### Goals
 

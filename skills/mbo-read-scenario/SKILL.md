@@ -1,10 +1,10 @@
 ---
 name: mbo-read-scenario
-description: Interpret existing MBO scenario results — read one, compare two, or reconcile MBO against attribution, lift tests, or actual spend. Read-only; "how much should I spend" goes to mbo-create-scenario.
+description: Interpret existing MBO scenario results — read one, compare two, or reconcile MBO against attribution, lift tests, or actual spend. Read-only; "how much should I spend" goes to mbo-create-scenario. For the brand's own users; WorkMagic CS / Strategy staff explaining or reviewing a client's scenario use mbo-explain.
 category: mbo
 risk: R0
-version: 1.1.0
-last-updated: 2026-09-23
+version: 1.1.1
+last-updated: 2026-12-07
 
 references:
   - references/inputs-detail.md
