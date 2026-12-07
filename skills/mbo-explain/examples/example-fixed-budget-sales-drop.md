@@ -1,4 +1,4 @@
-# Worked example — fixed budget, sales drop
+# Example — fixed budget, sales drop
 
 **Scenario**: CSM pastes a link: the client asks why Optimized sales are lower than Reference at the same budget. Figures below are illustrative.
 
@@ -34,11 +34,12 @@ Reference is infeasible, so the equal-spend comparison isn't a like-for-like tes
 
 ## Step 8 — CS explanation (excerpt)
 
-At a fixed spend of $412.0k, the model projects $1.81M in total sales for November, versus $1.84M at reference spend. The Reference plan puts Google Brand at $96.0k, above the $80.0k maximum this scenario allows, so it isn't an available plan under these limits. Google Brand sits at its maximum; $16.0k moves to Meta Prospecting ($70.0k → $86.0k, +22.9%), where the next dollar is projected to return about 2.1x. Paid media accounts for $20.0k of the difference; the rest sits in the non-media baseline, which is estimated differently for the reference and optimized plans. Consider a second scenario with Google Brand's manual range widened to see how much that limit shapes the plan; the tradeoff is a larger move away from the settings the client chose.
+At a fixed spend of $412.0k, the model projects $1.81M in total sales for November, versus $1.84M at reference spend. The Reference plan puts Google Brand at $96.0k, above the $80.0k maximum this scenario allows, so it isn't an available plan under these limits. Google Brand sits at its maximum; $16.0k moves to Meta Prospecting ($70.0k → $86.0k, +22.9%), where the next dollar is projected to return about 2.1x. Paid media accounts for $20.0k of the difference; the rest sits in the baseline sales, which is estimated differently for the reference and optimized plans. Consider a second scenario with Google Brand's manual range widened to see how much that limit shapes the plan; the tradeoff is a larger move away from the settings the client chose.
 
 ## What this example demonstrates
 
-- **Trigger ≠ finding**: equal spend and lower sales prompted the check; the bound explained it.
+**Trigger ≠ finding**: equal spend and lower sales prompted the check; the bound explained it.
+
 - **Reference feasibility** tested before blaming the optimizer.
 - **Binding bound** cited only because the row sits at it; no "would have" amount.
 - **Paid compared, organic labelled**: the organic difference isn't treated as a finding.
