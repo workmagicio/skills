@@ -6,6 +6,9 @@ attribution analysis, media budget optimization, and growth diagnostics. Each sk
 a directory under [`skills/`](skills/) containing a `SKILL.md` with `name` + `description`
 frontmatter and the playbook body.
 
+This repository is generated from WorkMagic's private source repository and does not accept pull requests;
+please [open an issue](https://github.com/workmagicio/skills/issues) for bugs or requests.
+
 Skills are plain Markdown — model-agnostic. The sections below show how to load them into
 Claude, OpenAI, and other mainstream AI tools.
 
