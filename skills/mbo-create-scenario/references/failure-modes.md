@@ -5,9 +5,8 @@
 - **Flag a tactic as saturation-prone without giving the reason**
 - **Insist on locking a tactic the user explicitly said they want to scale** — surface the saturation signal as a caution, recommend manual max instead of full lock
 - **Fan out into a multi-question form** — one pivotal question per round
-- **Skip asking about reference period** — the user must always choose it, after seeing the allowed range
-- **Propose or default specific reference dates** ("last 30 days", "the prior month", a clamped window) — the optimizer forbids it; give the range and advice, the user supplies the dates
-- **Show the no-dates range error to the user as a failure** — calling `budget-optimizer-reference-data` without dates is how the range is learned
+- **Hide the reference period** — whether default or the user's choice, the preview shows the dates actually used (default ones marked *(default)*)
+- **Invent reference dates instead of using the default** ("last 30 days", "the prior month") — omit the dates so the tool applies the default, or pass the user's own dates
 - **Leave the user's too-short window unexplained** — the optimizer extends it back to the plan length; say which dates will actually be used before the preview
 - **Default `outcome` to `totalSales` when tenant is a Halo customer** (Amazon / TikTok Shop integrated) — must default to `totalSalesHalo`
 - **Default a budget or target value to a number you invented** — only acceptable budget default is `budgetChangeType=percentage, budget=100` (keep flat) and only when user explicitly didn't say anything
