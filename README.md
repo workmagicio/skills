@@ -29,6 +29,15 @@ Chat apps can't install GitHub skills — they get them through the MCP. CLI age
 
 ## Catalog
 
+### Getting Started
+
+- **[fact-reconciliation](skills/fact-reconciliation/SKILL.md)** — Check that orders, sales and spend match your own sources platform by platform, and confirm order, subscription and spend filters.
+- **[choose-model](skills/choose-model/SKILL.md)** — Pick the one attribution model you will use day to day, compared like for like with what you trust today; set iDDA calibration.
+- **[third-party-reconciliation](skills/third-party-reconciliation/SKILL.md)** — Explain step by step, with numbers, why Northbeam, Triple Whale or GA shows different numbers than WorkMagic.
+- **[onboarding-goal-setup](skills/onboarding-goal-setup/SKILL.md)** — Set goals in your daily model from business targets such as breaking even.
+- **[use-case-saved-view](skills/use-case-saved-view/SKILL.md)** — Get 4-6 saved views built around how you work, plus naming rules to break data down by product line and more.
+- **[legacy-report-migration](skills/legacy-report-migration/SKILL.md)** — Rebuild the Northbeam or Triple Whale reports you use every day as WorkMagic saved views.
+
 ### Understanding Incrementality
 
 - **[lift-test-creation](skills/lift-test-creation/SKILL.md)** — Turn a request into a well-configured geo lift test draft and create it in the platform.
@@ -215,7 +224,7 @@ file, or knowledge base can use them.
   the procedure to follow once selected.
 
 > **Routing tip:** every skill's frontmatter `description` is written as "what it does + when
-> to use / when not to." For tools without built-in skill selection, feed all 16 descriptions
+> to use / when not to." For tools without built-in skill selection, feed all 22 descriptions
 > to your router/model, choose the best match, then load that single skill's body.
 
 ---
