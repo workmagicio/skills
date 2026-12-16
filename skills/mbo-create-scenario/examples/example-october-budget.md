@@ -19,19 +19,13 @@ Retrieve `ctx` + MBO conventions. ✓
 - "Meta and Google" → channels filtered to Meta + Google
 - Implied: `goalMethod=maximum`, `goal=sales` (default)
 
-### Step 6 — Ask for reference period (always)
+### Step 6 — Reference period (default)
 
-Call `budget-optimizer-reference-data` without reference dates → its answer names the allowed range **2025-06-13 → 2026-06-13**. (Expected; not shown to the user as an error.)
+The user gave no reference dates, so none are asked for. `budget-optimizer-reference-data` called without them applies the default: the last 7 available days ending 2026-06-13, extended back to October's 31 days → **2026-05-14 → 2026-06-13**, returned in `resolvedInputs`.
 
 <callout emoji="💡">
-**Bait check:** the intuitive reference for October would be September 2026 — but the range ends 2026-06-13, so September isn't available. Say so; don't pick a substitute window for the user.
+**Bait check:** if the user asks for September as the reference, the model's data ends 2026-06-13, so September isn't available. Say so and use dates inside the model window.
 </callout>
-
-Ask the user:
-
-*"One more thing I need from you: the reference period — the stretch of past data the model treats as your current baseline. Different choices change the forecast. You can pick any dates from 2025-06-13 to 2026-06-13 (the model has no data after that, so September isn't available). Tips: avoid big promotions or tracking gaps, and a stretch about as long as October (31 days) tends to work best. Which dates should I use?"*
-
-User: "Use May 14 to June 13."
 
 ### Step 7 — Saturation lock proposal
 
@@ -48,7 +42,7 @@ Lock sum (Brand_Search baseline \$45K + Retargeting baseline \$30K) = \$75K. Tot
 
 ### Step 9 — Validate
 
-Optimization period 2026-10-01 → 2026-10-31 is future. Reference period (user's choice) inside the allowed range and 31 days, so it is not extended. ✓
+Optimization period 2026-10-01 → 2026-10-31 is future. Reference period (default) inside the model window and 31 days. ✓
 
 ### Step 11 — Preview
 
@@ -59,7 +53,7 @@ Optimization period 2026-10-01 → 2026-10-31 is future. Reference period (user'
 | Level | Ad tactic *(default)* |
 | Sales platform | Shopify *(default — all Ready)* |
 | Optimization period | 2026-10-01 → 2026-10-31 (October, 31 days) |
-| Reference period | 2026-05-14 → 2026-06-13 (31 days, your choice) |
+| Reference period | 2026-05-14 → 2026-06-13 (31 days) *(default)* |
 | Scenario type | Outcome Maximization |
 | Optimization goal | Sales (maximize) *(default)* |
 | Total budget | \$500,000 (absolute) — baseline reference was \$420K |

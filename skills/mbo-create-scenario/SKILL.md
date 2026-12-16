@@ -3,8 +3,8 @@ name: mbo-create-scenario
 description: Turn a forward-looking budget-allocation ask ("how should I split my budget next month", "how much should I spend on X in Q1") into a configured MBO scenario, after confirming that a plan for an upcoming period is what the user wants. Questions about past spend or results ("how much do I spend per order", "what did I spend last month") go to attribution-data-query instead. Also handles rename, edit and delete on existing scenarios.
 category: mbo
 risk: R1
-version: 1.2.0
-last-updated: 2026-11-30
+version: 1.3.0
+last-updated: 2026-12-15
 
 references:
   - references/inputs-detail.md
@@ -49,7 +49,7 @@ Top-level summary of each setting (required vs default):
 | `channels` | Has default | All available under outcome + level |
 | `sales_platform` | Has default | All Ready platforms (combined) |
 | `optimization_period` | Required | Next ISO week (Mon → Sun) |
-| `reference_period` | **Required (the user chooses)** | No default — show the allowed range, the user picks the dates |
+| `reference_period` | Has default | Last 7 available days of model data, extended back to the plan length (same as the UI) |
 | `goalMethod` | Has default | `maximum` |
 | `optimization goal` | Has default | `sales` |
 | `budget` + `budgetChangeType` | Conditional (when `goalMethod=maximum`) | `percentage=100` (keep flat) |
@@ -57,7 +57,7 @@ Top-level summary of each setting (required vs default):
 | `budget_constraints` | Has default | None (model runs free) |
 | `perChannelBudgetChecked` | Has default | `false` |
 
-Full per-field semantics, parsing rules and budget percentage math live in references/inputs-detail.md. How to get the allowed range and help the user choose the reference period lives in references/reference-period-rules.md.
+Full per-field semantics, parsing rules and budget percentage math live in references/inputs-detail.md. How the default reference period is set, and how to help a user who wants different dates, lives in references/reference-period-rules.md.
 
 ## 4. SOP
 
@@ -109,9 +109,8 @@ Lead with the most pivotal missing field. Order:
 
 1. **Scenario type + budget/target** (if not implied) — inseparable
 2. **Optimization period** (if no time window) — apply default "next week" if user just says "build a scenario"
-3. **Reference period (ALWAYS ask, even if user said nothing)** — the user chooses the dates; show the allowed range and the choosing advice per reference-period-rules.md, never propose specific dates
-4. **Sales platform** (only if multiple Ready and user didn't specify)
-5. **Optimization goal** (only if maximize/target intent is implied but metric is unclear; if user said nothing, default to sales/maximum and surface)
+3. **Sales platform** (only if multiple Ready and user didn't specify)
+4. **Optimization goal** (only if maximize/target intent is implied but metric is unclear; if user said nothing, default to sales/maximum and surface)
 
 **If user said something wrong / inconsistent → push back and tell them what's wrong; don't silently coerce.**
 
@@ -135,11 +134,11 @@ If user voiced any budget constraints ("Meta at least \$30K", "TikTok flat", "Pi
 
 ### Step 9: Validate against MBO scope
 
-Before showing preview, check for out-of-scope inputs — the reject / push-back table (past period, over-long horizon, reference period outside the allowed range, reference period shorter than the plan, non-existent channel, negative budget, questions about the model itself) lives in references/edge-cases.md.
+Before showing preview, check for out-of-scope inputs — the reject / push-back table (past period, over-long horizon, reference period outside the model window, reference period shorter than the plan, non-existent channel, negative budget, questions about the model itself) lives in references/edge-cases.md.
 
 ### Step 10: Get reference period baseline budget
 
-- `budget-optimizer-reference-data` with the reference period the user chose (Step 6) — Ready platforms, recent spend, baseline performance, available channels/tactics, **baseline spend (`spendBase`) for the parsed period** (needed to give user a sensible budget anchor).
+- `budget-optimizer-reference-data` with the user's reference dates if they gave any, else without them (the tool applies the default window and returns it in `resolvedInputs`) — Ready platforms, recent spend, baseline performance, available channels/tactics, **baseline spend (`spendBase`) for the parsed period** (needed to give user a sensible budget anchor).
 - For **target scenarios** (`goalMethod=target`): also capture the **baseline value of the target metric** over the reference period (e.g., baseline ROAS = 2.8x when user targets 4x). Show in preview so user knows the starting point.
 
 ### Step 11: Show preview + confirm (skill-level UX)
@@ -168,7 +167,7 @@ Forecast `status` handling (ready / running / error) and the result-message word
 |-|-|-|-|
 | `database-query-ask` | Required (first) | R0 | MBO conventions, goal-method combinations, `ctx` timestamp for SQL |
 | `budget-optimizer-list` | Required | R0 | Provisioning check (Step 1) + locate scenarios for modify intent |
-| `budget-optimizer-reference-data` | Required | R0 | Called without reference dates → returns the allowed reference range (Step 6); with the user's dates → Ready platforms + baseline spend + Halo eligibility (Step 10) |
+| `budget-optimizer-reference-data` | Required | R0 | Ready platforms + baseline spend + Halo eligibility (Step 10); without reference dates it applies the default window and returns it in `resolvedInputs` |
 | `tenant-list` | Optional | R0 | Verify sales platform setup if needed |
 | `lift-test-list` | Optional | R0 | Reference if user asks "is this channel calibrated"; not used for eligibility (backend-gated) |
 | `database-query-run` | Optional | R0 | Check reference window for anomalies |
@@ -180,7 +179,7 @@ Forecast `status` handling (ready / running / error) and the result-message word
 
 Three turns max:
 
-1. **Disambiguation / clarification** — only if needed; ambiguous "show me my budget" gets 2-4 options; missing required field gets one question (the reference-period question, with the allowed range, counts as the pivotal question)
+1. **Disambiguation / clarification** — only if needed; ambiguous "show me my budget" gets 2-4 options; missing required field gets one question
 2. **Preview + confirm** — table of all settings (resolved + defaulted, with *(default)* annotations) + confirm/modify/cancel; warn run takes a few minutes
 3. **Result** — MBO link + 1-2 sentence brief reading (top reallocation + expected lift)
 
@@ -189,7 +188,6 @@ Three turns max:
 - Raw JSON of the `budget-optimizer-create` payload
 - Multi-question forms ("which level? which sales platform? which period? which type? which goal? which budget?")
 - Asking about budget constraints when user didn't mention them (default = none)
-- Silently defaulting or proposing reference dates — the user always picks the reference period from the allowed range
 - Internal terminology (`attr_model_name`, table names, model IDs)
 - Tool names exposed to user ("do you want list or forecast?")
 - Scenario IDs in conversation (use scenario names)
@@ -197,7 +195,7 @@ Three turns max:
 ## 7. CRITICAL rules (top 8)
 
 1. **Always preview before create.** Every `budget-optimizer-create` call must be preceded by Step 11 preview-and-confirm in the same turn.
-2. **Reference period: the user chooses it.** Show the allowed range (from `budget-optimizer-reference-data` / `budget-optimizer-create` called without dates), explain what it is and how to choose, never propose or default specific dates. See reference-period-rules.md.
+2. **Reference period: use the default unless the user gives dates.** Show the dates actually used in the preview, marked *(default)*, so the user can change them. See reference-period-rules.md.
 3. **Budget percentage semantics are % of baseline, NOT delta.**`budget=100` = keep flat. `budget=120` = +20%. `budget=80` = −20%. Mis-parsing is critical.
 4. **Mis-parse budget unit = critical failure.** "\$100k" is 100000, not 100.
 5. **Never silently adjust constraint numbers to make scenario fit.** Conflict → 3 concrete options + ask user.

@@ -11,8 +11,8 @@
 | User specifies tactic names ("Meta's video and prospecting") | Set level=tactic, filter to named tactics. |
 | Past optimization period | Reject. Tell user start must be in future. Propose next-week start. |
 | Optimization period beyond max supported horizon | Reject. Tell user the max + suggest shortening. |
-| Reference period outside the allowed range | Tool rejects it. Repeat the allowed range and ask the user for new dates; don't move their dates yourself. |
-| Reference period shorter than optimization period | On create, the optimizer extends its start back to the plan length (not before the range start). Tell the user the dates that will be used. If the plan is longer than the whole range, the user must shorten the plan. |
+| Reference period outside the model window | Tool rejects it and names the window. Tell the user and ask for new dates; don't move their dates yourself. |
+| Reference period shorter than optimization period | On create, the optimizer extends its start back to the plan length (not before the window start). Tell the user the dates that will be used. If the plan is longer than the whole model window, the user must shorten the plan. |
 | Offline / un-integrated channel ("retail stores") | Reject. MBO only supports digital. Route to CSM. |
 | Mixed in-scope + out-of-scope | Handle in-scope half. Tell user the offline half needs CSM. Don't silently drop. |
 | Negative or zero budget | Reject. |
