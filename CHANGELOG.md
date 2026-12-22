@@ -2,6 +2,11 @@
 
 Customer-facing changes to WorkMagic Public Skills, newest first.
 
+## 1.0.20261222021228 (2026-12-22)
+
+- Google lift tests are now available in Spain, by province. Google can't share a test with Meta or Reddit in Spain; they run as separate tests.
+- TikTok lift tests are now available in Germany at district (Kreis) level.
+
 ## 1.0.20261215072700 (2026-12-15)
 
 - MBO scenario creation now uses the same default reference period as the app (the last 7 days of available data, extended to the length of the plan) instead of asking you to pick one. The dates used are shown in the preview, and you can change them.
