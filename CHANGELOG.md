@@ -2,6 +2,10 @@
 
 Customer-facing changes to WorkMagic Public Skills, newest first.
 
+## 1.0.20261222063818 (2026-12-22)
+
+- attribution-data-query: stop retrying a field the data engine reports as "cannot be resolved" after two failures, and query each table separately instead of joining tables.
+
 ## 1.0.20261222063724 (2026-12-22)
 
 - lift-test-creation: point conceptual PTM / LTM questions to `database-query-ask` (the current name of the data knowledge tool).

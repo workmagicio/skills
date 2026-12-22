@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "WorkMagic agent skills — attribution, incrementality / lift testing, and media budget optimization.",
-    "version": "1.0.20261222063724"
+    "version": "1.0.20261222063818"
   },
   "plugins": [
     {
       "name": "workmagic-skills",
       "source": "./",
       "description": "Attribution analysis, incrementality / lift testing, and media budget optimization skills for operating WorkMagic.",
-      "version": "1.0.20261222063724"
+      "version": "1.0.20261222063818"
     }
   ]
 }

@@ -3,8 +3,8 @@ name: attribution-data-query
 description: Translate explicit data requests into Cube.dev SQL and return results. Default skill for query-type asks in the Attribution domain. No estimation, no fabrication, no proactive dashboards.
 category: attribution
 risk: R0
-version: 1.6.0
-last-updated: 2026-12-02
+version: 1.6.1
+last-updated: 2026-12-22
 
 references:
   - references/time-range-resolution.md
