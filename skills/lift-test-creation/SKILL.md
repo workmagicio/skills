@@ -3,7 +3,7 @@ name: lift-test-creation
 description: Turn a natural-language request — a scope or just a cell count, plus any constraints — into an executable lift test draft; and review an existing draft or scheduled test before launch (can it run, is the spend / budget enough, what another length or CPA would need, what could stop it).
 category: lift-test
 risk: R0
-version: 2.5.18
+version: 2.5.19
 last-updated: 2026-12-22
 references:
 - references/input-parsing.md
@@ -55,7 +55,7 @@ Default creation skill in the Lift Test domain.
 |Query results / progress of an existing lift test that has started (active / completed)|lift-test-readout|
 |Compare multiple completed tests|lift-test-readout|
 |"Why did my test fail / come back inconclusive?"|lift-test-diagnosis|
-|Conceptual questions about PTM vs. LTM / wanting documentation|knowledge-base-ask|
+|Conceptual questions about PTM vs. LTM / wanting documentation|database-query-ask|
 |**Test built on a non-standard metric** (custom SQL, imported feed, bespoke definition)|**Data Science (DS)** — see §3|
 |**Creative test** ("compare these two creatives / this ad vs. that ad")|**Data Science (DS)** — see §3|
 

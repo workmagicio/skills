@@ -2,6 +2,10 @@
 
 Customer-facing changes to WorkMagic Public Skills, newest first.
 
+## 1.0.20261222063724 (2026-12-22)
+
+- lift-test-creation: point conceptual PTM / LTM questions to `database-query-ask` (the current name of the data knowledge tool).
+
 ## 1.0.20261222021228 (2026-12-22)
 
 - Google lift tests are now available in Spain, by province. Google can't share a test with Meta or Reddit in Spain; they run as separate tests.
