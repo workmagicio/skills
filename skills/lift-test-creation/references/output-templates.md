@@ -130,7 +130,7 @@ The same shape extends to 4- and 5-cell tests: one column per cell, shared facts
 
 **Label the geo row by method** — "Holdout group" for PTM, "Exposed group" for LTM. The reference group is a matched set the design chooses — not the rest of the country: give its size (geo count and % of orders, from `display_groups.reference`; fallback `geo_group.test`), never its member list.
 
-**City level (TikTok, UK / France)**: the geos are counties / unitary authorities (UK) or departments (France) — call them that once in the table ("Holdout group: 18 counties — Devon, Oxfordshire, …"), so nobody reads "Devon" as a town.
+**City level (TikTok, UK / France / Germany)**: the geos are counties / unitary authorities (UK), departments (France) or Kreise (Germany) — call them that once in the table ("Holdout group: 18 counties — Devon, Oxfordshire, …"), so nobody reads "Devon" as a town.
 
 **Long geo lists**: at postcode level the list can run to hundreds. Show the top 10 by order volume and "+ N more", and note the full list is on the draft.
 

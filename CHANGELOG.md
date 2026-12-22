@@ -2,6 +2,13 @@
 
 Customer-facing changes to WorkMagic Public Skills, newest first.
 
+## 1.0.20261222071611 (2026-12-22)
+
+- Google lift tests are now available in Spain, by province. Google can't share a test with Meta or Reddit in Spain; they run as separate tests.
+- TikTok lift tests are now available in Germany at district (Kreis) level.
+- lift-test-creation: point conceptual PTM / LTM questions to `database-query-ask` (the current name of the data knowledge tool).
+- attribution-data-query: stop retrying a field the data engine reports as "cannot be resolved" after two failures, and query each table separately instead of joining tables.
+
 ## 1.0.20261216062629 (2026-12-16)
 
 - MBO scenario creation now uses the same default reference period as the app (the last 7 days of available data, extended to the length of the plan) instead of asking you to pick one. The dates used are shown in the preview, and you can change them.
