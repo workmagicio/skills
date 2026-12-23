@@ -2,6 +2,10 @@
 
 Customer-facing changes to WorkMagic Public Skills, newest first.
 
+## 1.0.20261223082026 (2026-12-23)
+
+- Added data-intake: how Justin walks your team through getting data into WorkMagic, from confirming the goal to fixing a file (available in Justin).
+
 ## 1.0.20261222063818 (2026-12-22)
 
 - attribution-data-query: stop retrying a field the data engine reports as "cannot be resolved" after two failures, and query each table separately instead of joining tables.
