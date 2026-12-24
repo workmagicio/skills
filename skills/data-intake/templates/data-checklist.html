@@ -151,8 +151,8 @@ const prog=total?`<div class="prog" role="img" aria-label="${got.length} of ${to
 return `<header class="band"><div class="in"><div class="who"><b>WorkMagic for ${esc(page.customer)}</b><span>Status as of ${en(page.as_of)}</span></div><h1>${title}</h1><p>${esc(s.goal)}</p>${prog}</div></header>`},
 hold:s=>band(`<div class="hold"><h2>${esc(s.title)}</h2><p>${esc(s.detail)}</p><p><b>${{us:"We're on it. Nothing needed from you for this.",you:'This one is with your team.'}[s.waiting_on]}</b></p></div>`),
 ask:s=>{const c=s.items.filter(it=>it.kind==='connect');return band(`<h2>${s.items.some(it=>it.state!=='ok')?'What we need from you':"Thanks, that's connected"}</h2>`+cards(c)+s.items.filter(it=>it.kind!=='connect').map(askItem).join(''))},
-measure:s=>{const part=(title,top,list)=>list.length?`<h3 style="margin-top:${top}px">${title}</h3><ul class="rows">${list.map(it=>`<li><div><b>${esc(it.name)}</b><p>${esc(it.detail)}</p></div></li>`).join('')}</ul>`:'';
-return band(`<h2>What your data can measure so far</h2>${part('Ready',20,s.ready)}${part('Not yet',36,s.waiting)}<p>This is about the data only. We confirm the final setup with you in the test design.</p>`)},
+measure:s=>{const part=(title,list,gap)=>list.length?`<h2${gap}>${title}</h2><ul class="rows">${list.map(it=>`<li><div><b>${esc(it.name)}</b><p>${esc(it.detail)}</p></div></li>`).join('')}</ul>`:'';
+return band(part('What we can measure now',s.ready,'')+part("What we can't measure yet",s.waiting,s.ready.length?' style="margin-top:48px"':'')+"<p>We'll agree on the final test plan with you before anything starts.</p>")},
 later:s=>band(`<h2>Coming up</h2><p>No need to send these yet. We'll let you know when to start.</p><ul class="later">${s.items.map(it=>`<li><b>${esc(it.name)}</b><br>${esc(it.detail)}</li>`).join('')}</ul>`),
 received:(s,page)=>band(`<h2>Already received</h2>${page.checked?'<p>Dates and connections were checked when you opened this page.</p>':''}<ul class="donelist">${s.items.map(it=>{
 let state=it.via==='connected'?'Connected, updates on its own':'File received';if(it.on)state+=` (${en(it.on)})`;
