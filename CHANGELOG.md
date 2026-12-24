@@ -2,6 +2,11 @@
 
 Customer-facing changes to WorkMagic Public Skills, newest first.
 
+## 1.0.20261224115744 (2026-12-24)
+
+- data-intake: Justin can now publish a data checklist page for your team. It shows what we have received, what is still open and what happens next.
+- data-intake: The checklist page checks data dates and account connections when you open it, and lets you connect an account without leaving the page.
+
 ## 1.0.20261223082026 (2026-12-23)
 
 - Added data-intake: how Justin walks your team through getting data into WorkMagic, from confirming the goal to fixing a file (available in Justin).

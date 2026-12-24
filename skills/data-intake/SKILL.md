@@ -3,9 +3,22 @@ name: data-intake
 description: "Talk a team through getting their data into WorkMagic: confirm the goal and channels, ask for connections or files, answer their replies, explain file fixes. Not for cleaning files, reading results or designing tests."
 category: onboarding
 requires: bt-artifact-manage
-risk: R0
-version: 0.1.0
-last-updated: 2026-12-23
+risk: R1
+version: 0.2.0
+last-updated: 2026-12-24
+
+references:
+- references/checklist-page.md
+
+templates:
+- templates/data-checklist.html
+
+examples:
+- examples/example-A-friday.md
+- examples/example-B-connected.md
+- examples/example-C-checklist-page.md
+- examples/example-D-page-access.md
+- examples/example-E-pasted-page-data.md
 ---
 
 # Data intake
@@ -25,6 +38,7 @@ The context from WorkMagic holds the goal, the items, and what this round is for
 - **First message**: whether this team has heard from you before.
 - **Other open items**: whether anything outside this round is still waiting on the customer.
 - **Backed facts**: anything you may state as decided, such as a date or an answer.
+- **Page data**: on some rounds, one line that fills the team's checklist page.
 
 Talk about the items in the context. Something you know from elsewhere that is not in the context goes
 in your report, not in the message.
@@ -38,6 +52,16 @@ report it.
 2. For a connection, check its status with the WorkMagic tools. The platform's status decides whether
    it is connected.
 3. If this round's purpose is already met, report that and send nothing.
+
+## The checklist page
+
+When the context has page data, publish or refresh the page before you write, following
+[the data checklist page](references/checklist-page.md). Then put its link in the message and say in a few
+words what it shows. The page holds the full detail, so the message can be shorter, but it still says what
+the customer needs to do. The page shows the team's data, so it stays behind sign-in: never create a public
+link for it.
+
+When the context has no page data, leave any existing page as it is.
 
 ## The message
 
