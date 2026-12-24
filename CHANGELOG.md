@@ -2,6 +2,11 @@
 
 Customer-facing changes to WorkMagic Public Skills, newest first.
 
+## 1.0.20261224152755 (2026-12-24)
+
+- New skill `data-needs-check`: ask whether your data is enough for your test, what is still missing, and what can wait. The answer compares what we asked you for with what is in your account today.
+- `data-intake`: questions you raise between rounds are now answered from what was already asked for.
+
 ## 1.0.20261224131340 (2026-12-24)
 
 - data-intake 0.2.3: Clearer wording on the data checklist page for what we can measure now and what we can't measure yet.

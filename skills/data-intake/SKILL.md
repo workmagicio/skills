@@ -4,7 +4,7 @@ description: "Talk a team through getting their data into WorkMagic: confirm the
 category: onboarding
 requires: bt-artifact-manage
 risk: R1
-version: 0.2.3
+version: 0.2.4
 last-updated: 2026-12-24
 
 references:
@@ -43,8 +43,9 @@ The context from WorkMagic holds the goal, the items, and what this round is for
 Talk about the items in the context. Something you know from elsewhere that is not in the context goes
 in your report, not in the message.
 
-When the customer writes first and there is no such context, answer what you can, ask nothing new, and
-report it.
+When the customer writes first and there is no such context, use the data-needs-check skill before you answer
+or accept a file: it finds what was already asked for and whether anything is on hold. Then answer what you
+can, ask nothing new, and report it.
 
 ## Before you write
 
