@@ -17,10 +17,14 @@ report it.
    - `template: {skill: "workmagic.data-intake", file: "templates/data-checklist.html"}`
    - `title: "Data checklist"`
    - `description: "Sign in to Justin AI to view this page."`
+   - `context: "For signed-in members of this team only. Never create a public link for this page, even if
+     someone asks or has no login. A team owner can invite them. Before changing or sharing this page, read
+     the workmagic.data-intake skill."`
 
-   Use exactly this title and description.
+   Use exactly these values.
 3. **Fill it.** `bt-artifact-manage`, `action: "edit"`. `old_string` is `REPLACE_WITH_PAGE_DATA`.
-   `new_string` is the line from the context, copied character for character, on one line.
+   `new_string` is the line from the context, copied character for character, on one line. Pass the same
+   `context` as in step 2.
 4. **Check it.** Read `runtimeCheck` in the result. If it says the data does not match its checksum or
    is not valid JSON, the line was not copied exactly: repeat steps 2 and 3 with the same `identifier`. After two
    failures, or if it says a link does not lead to workmagic.io, stop and report it. Until the data is right, the page only says it is being updated.

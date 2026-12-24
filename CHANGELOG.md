@@ -2,6 +2,10 @@
 
 Customer-facing changes to WorkMagic Public Skills, newest first.
 
+## 1.0.20261224121250 (2026-12-24)
+
+- data-intake: The data checklist page stays limited to signed-in members of your team.
+
 ## 1.0.20261224115744 (2026-12-24)
 
 - data-intake: Justin can now publish a data checklist page for your team. It shows what we have received, what is still open and what happens next.
