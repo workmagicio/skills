@@ -62,7 +62,10 @@ footer p{margin:0}footer.band{padding-bottom:76px}
 :root{--good:light-dark(#0b6b4f,#6fd9b4);--wait:light-dark(#8a5200,#f0b357);--stop:light-dark(#b3261e,#ff9d94);--bar:light-dark(#6a3fe0,#9b7dff);--win:light-dark(#5c2fdc1f,#b39bff2b)}
 .hold{border:1.5px solid var(--wait);border-radius:12px;padding:20px 22px}.hold h2{font-size:21px}.hold p:last-child{margin:0}
 .later{list-style:none;margin:14px 0 0;padding:0}.later li{border-top:1px solid var(--line);padding:12px 0}.later b{font-weight:600}
+.rows{list-style:none;margin:14px 0 0;padding:0}.rows li{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:4px 24px}
+.rows b{font-weight:600}.rows p{margin:2px 0 0}.rows .meta{font-size:14px;color:var(--mute)}
 @media print{header{background:none;color:#000}header p,.three p,.three span{color:#000}.acts{display:none}}
+@media(max-width:700px){.rows li{grid-template-columns:minmax(0,1fr)}}
 .cards{--c:light-dark(#fff,#1b1433);--b:light-dark(#d9d9d9,#40365f);display:flex;flex-wrap:wrap;gap:24px;margin:16px 0 34px}
 .card{width:303px;max-width:100%;padding:24px;border:1px solid var(--b);border-radius:16px;background:var(--c);display:grid;gap:20px;color:light-dark(rgba(0,0,0,.88),rgba(255,255,255,.88))}
 .card .top{display:flex;gap:16px;height:78px}
@@ -148,6 +151,8 @@ const prog=total?`<div class="prog" role="img" aria-label="${got.length} of ${to
 return `<header class="band"><div class="in"><div class="who"><b>WorkMagic for ${esc(page.customer)}</b><span>Status as of ${en(page.as_of)}</span></div><h1>${title}</h1><p>${esc(s.goal)}</p>${prog}</div></header>`},
 hold:s=>band(`<div class="hold"><h2>${esc(s.title)}</h2><p>${esc(s.detail)}</p><p><b>${{us:"We're on it. Nothing needed from you for this.",you:'This one is with your team.'}[s.waiting_on]}</b></p></div>`),
 ask:s=>{const c=s.items.filter(it=>it.kind==='connect');return band(`<h2>${s.items.some(it=>it.state!=='ok')?'What we need from you':"Thanks, that's connected"}</h2>`+cards(c)+s.items.filter(it=>it.kind!=='connect').map(askItem).join(''))},
+measure:s=>{const part=(title,top,list)=>list.length?`<h3 style="margin-top:${top}px">${title}</h3><ul class="rows">${list.map(it=>`<li><div><b>${esc(it.name)}</b><p>${esc(it.detail)}</p></div></li>`).join('')}</ul>`:'';
+return band(`<h2>What your data can measure so far</h2>${part('Ready',20,s.ready)}${part('Not yet',36,s.waiting)}<p>This is about the data only. We confirm the final setup with you in the test design.</p>`)},
 later:s=>band(`<h2>Coming up</h2><p>No need to send these yet. We'll let you know when to start.</p><ul class="later">${s.items.map(it=>`<li><b>${esc(it.name)}</b><br>${esc(it.detail)}</li>`).join('')}</ul>`),
 received:(s,page)=>band(`<h2>Already received</h2>${page.checked?'<p>Dates and connections were checked when you opened this page.</p>':''}<ul class="donelist">${s.items.map(it=>{
 let state=it.via==='connected'?'Connected, updates on its own':'File received';if(it.on)state+=` (${en(it.on)})`;

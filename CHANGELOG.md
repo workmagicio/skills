@@ -2,6 +2,10 @@
 
 Customer-facing changes to WorkMagic Public Skills, newest first.
 
+## 1.0.20261224125341 (2026-12-24)
+
+- data-intake 0.2.2: The data checklist page can now show what your data can measure so far, and what isn't ready yet.
+
 ## 1.0.20261224121250 (2026-12-24)
 
 - data-intake: The data checklist page stays limited to signed-in members of your team.
