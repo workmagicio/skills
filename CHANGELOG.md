@@ -2,6 +2,10 @@
 
 Customer-facing changes to WorkMagic Public Skills, newest first.
 
+## 1.0.20261224045709 (2026-12-24)
+
+- Added data-intake: how Justin walks your team through getting data into WorkMagic, from confirming the goal to fixing a file (available in Justin).
+
 ## 1.0.20261222071611 (2026-12-22)
 
 - Google lift tests are now available in Spain, by province. Google can't share a test with Meta or Reddit in Spain; they run as separate tests.

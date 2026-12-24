@@ -31,6 +31,7 @@ Chat apps can't install GitHub skills — they get them through the MCP. CLI age
 
 ### Getting Started
 
+- **[data-intake](skills/data-intake/SKILL.md)** — Walk your team through getting data into WorkMagic: what to connect, what to send, and what to do when something is missing.
 - **[fact-reconciliation](skills/fact-reconciliation/SKILL.md)** — Check that orders, sales and spend match your own sources platform by platform, and confirm order, subscription and spend filters.
 - **[choose-model](skills/choose-model/SKILL.md)** — Pick the one attribution model you will use day to day, compared like for like with what you trust today; set iDDA calibration.
 - **[third-party-reconciliation](skills/third-party-reconciliation/SKILL.md)** — Explain step by step, with numbers, why Northbeam, Triple Whale or GA shows different numbers than WorkMagic.
@@ -224,7 +225,7 @@ file, or knowledge base can use them.
   the procedure to follow once selected.
 
 > **Routing tip:** every skill's frontmatter `description` is written as "what it does + when
-> to use / when not to." For tools without built-in skill selection, feed all 22 descriptions
+> to use / when not to." For tools without built-in skill selection, feed all 23 descriptions
 > to your router/model, choose the best match, then load that single skill's body.
 
 ---
