@@ -4,7 +4,7 @@ description: "Load first, before checking any data, when a customer asks what yo
 category: onboarding
 requires: bt-workitem-manage|bt-artifact-list
 risk: R0
-version: 0.1.0
+version: 0.1.1
 last-updated: 2026-12-24
 
 examples:
@@ -15,6 +15,7 @@ examples:
 - examples/example-E-list-is-out-of-date.md
 - examples/example-F-on-hold.md
 - examples/example-G-two-requests.md
+- examples/example-H-wrong-detail.md
 ---
 
 # Data needs check
@@ -71,6 +72,18 @@ In `ask`, `start` and `end` are the dates to cover, and `kind` is what to do:
 - `ad_spend`: a file by day.
 - `question`: ask it. `fix`: say what to fix.
 
+## Check what is already in
+
+This is for files the list asks for. Dates count as in only when that data has the detail the list asks for.
+A daily total per channel shows that sales exist, and not how they are located, so it can't settle this.
+Before you tell a customer to leave out any dates:
+
+1. Look up how the uploaded rows for that channel are located: by ZIP code, city, DMA, state or region.
+2. A detail the list accepts: those dates are in. Ask for the rest of the range. Store sales need ZIP code.
+   Website sales can be by ZIP code, city or DMA. When the item's `detail` names something else, go by that.
+3. A detail the list doesn't accept, or you can't tell: ask for the full range from the list. Say why in a few
+   words, such as "what we have for those days is by region, and we need it by ZIP code".
+
 ## Answer from it
 
 If there is a `hold`, read its `detail` first:
@@ -84,9 +97,9 @@ Find what they asked about and answer from the row that fits:
 
 | Where it is | The account shows | Your answer |
 |---|---|---|
-| Needed now | All of it | We have it. Nothing more needed on it for now |
-| Needed now | Part of it | Only the part still missing |
-| Needed now | None of it | What to send or connect, with its dates and detail |
+| Needed now | All of it, with the detail asked for | We have it. Nothing more needed on it for now |
+| Needed now | Part of it, with the detail asked for | Only the part still missing |
+| Needed now | None of it, or not with that detail | What to send or connect, with its full dates and detail |
 | Needed now, optional | Not all of it | It isn't required. If it doesn't arrive before we design the test, it won't be in the results |
 | Not needed yet | Anything | No need for now, and what its `detail` says |
 | Received only | The dates it lists | We have it, and nothing more is asked for on it for now |
@@ -102,8 +115,8 @@ Find what they asked about and answer from the row that fits:
 
 What is needed hasn't been decided yet, so there is nothing to call enough, missing or behind. Whether a
 request or a checklist exists is our own process; what matters to the customer is that our team still has to
-confirm the requirements. Leave out that you looked for either. Send these three parts and nothing else,
-also when they push for a yes, a no or a rough guess:
+confirm the requirements. Leave out that you looked for either, and leave out how the data is broken down.
+Send these three parts and nothing else, also when they push for a yes, a no or a rough guess:
 
 > Our team still needs to confirm what your test requires, so I can't say yet whether this is everything.
 >

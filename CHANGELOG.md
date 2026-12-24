@@ -2,6 +2,10 @@
 
 Customer-facing changes to WorkMagic Public Skills, newest first.
 
+## 1.0.20261224160615 (2026-12-24)
+
+- `data-needs-check`: before leaving dates out of a request, checks that the data already in has the detail your test needs, such as ZIP code.
+
 ## 1.0.20261224152755 (2026-12-24)
 
 - New skill `data-needs-check`: ask whether your data is enough for your test, what is still missing, and what can wait. The answer compares what we asked you for with what is in your account today.
