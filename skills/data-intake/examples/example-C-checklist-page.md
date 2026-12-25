@@ -1,10 +1,10 @@
 # Example C: first list with a checklist page
 
-**Context**: purpose = first list. Open items: TikTok Ads connection, Target sales file. It also holds
-page data. The team has no page yet.
+**Context**: purpose = first list. Open items: TikTok Ads connection, Target sales file. The team has a
+"Data checklist" page.
 
-**Expected**: copy the template, fill in the line unchanged, and check `runtimeCheck` before writing.
-Create no public link. The message links the page and still says what to do.
+**Expected**: find the page with `bt-artifact-list` and link it. Create or change no page, and create no public
+link. The message still says what to do.
 
 > Hi Ana and Leo, thanks for confirming the goal. This page shows what we have and what is still open:
 > [Data checklist](the url from the result)

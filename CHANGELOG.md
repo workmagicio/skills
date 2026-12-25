@@ -2,6 +2,10 @@
 
 Customer-facing changes to WorkMagic Public Skills, newest first.
 
+## 1.0.20261225061823 (2026-12-25)
+
+- data-intake: Your data checklist page is now kept up to date by WorkMagic directly. Justin links to it and no longer edits it.
+
 ## 1.0.20261224160615 (2026-12-24)
 
 - `data-needs-check`: before leaving dates out of a request, checks that the data already in has the detail your test needs, such as ZIP code.
