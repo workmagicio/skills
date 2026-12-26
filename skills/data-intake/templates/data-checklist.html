@@ -143,7 +143,8 @@ const items=(page,type)=>page.sections.filter(s=>s.type===type).flatMap(s=>s.ite
 const DRAW={
 hero(s,page){const todo=items(page,'ask').filter(it=>it.state!=='ok'),wait=items(page,'later'),got=items(page,'received'),hold=page.sections.find(x=>x.type==='hold');
 const stage={design:'before we design your test',results:'before we finish your results'}[s.stage||'design'];let title;
-if(todo.length){const n=WORDS[todo.length]||String(todo.length),pl=todo.length>1?'s':'';title=todo.every(it=>it.optional)?`${n} optional thing${pl} ${stage}`:`${n} thing${pl} left ${stage}`}
+if(todo.length&&s.stage==='goal')title='One quick question for now';
+else if(todo.length){const n=WORDS[todo.length]||String(todo.length),pl=todo.length>1?'s':'';title=todo.every(it=>it.optional)?`${n} optional thing${pl} ${stage}`:`${n} thing${pl} left ${stage}`}
 else if(got.some(it=>it.question))title='One quick question for now';
 else title=hold&&hold.waiting_on==='you'?'Your part comes next':s.asked_elsewhere?'Nothing needed for your data setup right now':'Nothing needed from you right now';
 const total=todo.length+wait.length+got.length;
@@ -159,7 +160,7 @@ let state=it.via==='connected'?'Connected, updates on its own':'File received';i
 let detail={day:'Daily',week:'Weekly'}[it.grain]||'';if(it.geo)detail+=` by ${esc(it.geo)}`;if(it.start&&it.end)detail+=(detail?', ':'')+span(it.start,it.end);
 return `<li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5"/></svg><b>${esc(it.name)}</b><span>${[detail.trim(),state].filter(Boolean).join('. ')}.${it.question?`<em><b>Please check:</b> ${esc(it.question)}</em>`:''}</span></li>`}).join('')}</ul>`),
 timeline:s=>band('<h2>What happens next</h2><ol>'+[['Test design','We check the data, design the test and send it to you to approve.'],[`${Number(s.live_days)} days live`,'The test runs in the selected areas.'],[`${Number(s.cooldown_days)}-day cooldown`,'We count sales that arrive after the test ends.'],['Results','We analyze the data and walk you through the findings.']].map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')+'</ol>','next'),
-contact:s=>`<footer class="band"><div class="in"><h2>Questions</h2><p>Post them in ${esc(s.where)}, or contact ${esc(s.name)} at WorkMagic.</p></div></footer>`};
+contact:s=>`<footer class="band"><div class="in"><h2>Questions</h2><p>Post them in ${esc(s.where)}, or contact ${esc(s.name)}.</p></div></footer>`};
 // Show the page only when its data is complete and its buttons lead to WorkMagic.
 const canon=v=>Array.isArray(v)?`[${v.map(canon).join(',')}]`:v&&typeof v==='object'?`{${Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canon(v[k])).join(',')}}`:JSON.stringify(v);
 const crc=t=>{let c=-1;for(const b of new TextEncoder().encode(t)){c^=b;for(let i=0;i<8;i++)c=c>>>1^(c&1?0xEDB88320:0)}return((c^-1)>>>0).toString(16).padStart(8,'0')};

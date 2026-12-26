@@ -2,6 +2,11 @@
 
 Customer-facing changes to WorkMagic Public Skills, newest first.
 
+## 1.0.20261226085326 (2026-12-26)
+
+- The data checklist page now shows a clear title when WorkMagic has one question about what you want to learn.
+- The contact line at the bottom of the data checklist page reads more naturally.
+
 ## 1.0.20261225061823 (2026-12-25)
 
 - data-intake: Your data checklist page is now kept up to date by WorkMagic directly. Justin links to it and no longer edits it.
