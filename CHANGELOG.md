@@ -2,6 +2,21 @@
 
 Customer-facing changes to WorkMagic Public Skills, newest first.
 
+## 1.0.20261228081217 (2026-12-28)
+
+- data-intake: Justin can now publish a data checklist page for your team. It shows what we have received, what is still open and what happens next.
+- data-intake: The checklist page checks data dates and account connections when you open it, and lets you connect an account without leaving the page.
+- data-intake: The data checklist page stays limited to signed-in members of your team.
+- data-intake 0.2.2: The data checklist page can now show what your data can measure so far, and what isn't ready yet.
+- data-intake 0.2.3: Clearer wording on the data checklist page for what we can measure now and what we can't measure yet.
+- New skill `data-needs-check`: ask whether your data is enough for your test, what is still missing, and what can wait. The answer compares what we asked you for with what is in your account today.
+- `data-intake`: questions you raise between rounds are now answered from what was already asked for.
+- `data-needs-check`: before leaving dates out of a request, checks that the data already in has the detail your test needs, such as ZIP code.
+- data-intake: Your data checklist page is now kept up to date by WorkMagic directly. Justin links to it and no longer edits it.
+- The data checklist page now shows a clear title when WorkMagic has one question about what you want to learn.
+- The contact line at the bottom of the data checklist page reads more naturally.
+- lift-test-creation: the skill no longer records the conversation while it helps you build a lift test. Everything else works as before.
+
 ## 1.0.20261224045709 (2026-12-24)
 
 - Added data-intake: how Justin walks your team through getting data into WorkMagic, from confirming the goal to fixing a file (available in Justin).

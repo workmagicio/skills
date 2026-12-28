@@ -3,8 +3,8 @@ name: lift-test-creation
 description: Turn a natural-language request — a scope or just a cell count, plus any constraints — into an executable lift test draft; and review an existing draft or scheduled test before launch (can it run, is the spend / budget enough, what another length or CPA would need, what could stop it).
 category: lift-test
 risk: R0
-version: 2.5.19
-last-updated: 2026-12-22
+version: 2.5.20
+last-updated: 2026-12-28
 references:
 - references/input-parsing.md
 - references/constraints.md
@@ -157,7 +157,7 @@ These are two ways of describing the same thing. The user supplies **one side**;
 - **Each entry says how it runs.** `automaticCountry` holds the country → WorkMagic can apply the holdout automatically; otherwise manual setup. `ptmCountry` lacks the country → LTM only. `source: imported` (the product's "Others": StackAdapt, Klaviyo, Microsoft Ads…) → manual setup, platform level, no accounts or campaigns to pick (its `impactCampaignInfos` is `[]`, scope set in the draft). Its spend and CPA come from the warehouse like any platform's (scan's `daily_spend`, analyze's CPA) — ask the user for a CPA only when scan shows no spend for it. The tools store its Data Scope name on the test (`adPlatformName`, which the product reads its spend and CPA by); never set or strip that field yourself.
 - **The user names a platform that isn't in `adPlatforms`** → it isn't in the client's Data Scope yet. Don't substitute `other` or another platform, and don't refuse. Say so, say what adding it does — it changes the client account's Data Scope, and onboarding then lists it as a channel to connect — and ask once. **Only on the user's yes**: call **data-scope-set** with `mode: "add"` and only that platform — a canonical id (`facebookMarketing`, `roku`…) in `marketingPlatforms`, anything else in `importedMarketing` as `{ name, category: "otherPaidChannel" }` — then run lift-test-scan again and continue from the new list. A refusal (e.g. the id can't be added there, or the caller is a viewer) → relay it as returned; don't retry. Template: output-templates.md, Step 2.
 - **In the list but not for this country or level** → say which countries / levels it supports and let the user change one or the other; don't add anything to the Data Scope for that.
-- **Geo level must be shared.** Every platform in one test must have the test's geo level in its `geoLevels` (scan, for the test's country). In the UK / France / Germany TikTok is `["city"]` and every other platform `["postcode"]`; in Spain Google is province level (scan: `granularity: "province"`) and Meta / Reddit postal code. A request that mixes them ("TikTok vs Meta in the UK", "Google vs Meta in Spain") can't be one test — spot it from scan's `geoLevels` at Step 2 (no need to call prepare first), say so and offer two tests (TikTok at city level and the rest at postcode; in Spain Google by province and Meta / Reddit by postal code — each with its own reference group, so the comparison is looser than one multi-cell test), or dropping one. Don't pass `geoLevel` to force it; prepare refuses the mix. Two tests from one request → the second gets its own conversation_id with `intent: related` (§5.4).
+- **Geo level must be shared.** Every platform in one test must have the test's geo level in its `geoLevels` (scan, for the test's country). In the UK / France / Germany TikTok is `["city"]` and every other platform `["postcode"]`; in Spain Google is province level (scan: `granularity: "province"`) and Meta / Reddit postal code. A request that mixes them ("TikTok vs Meta in the UK", "Google vs Meta in Spain") can't be one test — spot it from scan's `geoLevels` at Step 2 (no need to call prepare first), say so and offer two tests (TikTok at city level and the rest at postcode; in Spain Google by province and Meta / Reddit by postal code — each with its own reference group, so the comparison is looser than one multi-cell test), or dropping one. Don't pass `geoLevel` to force it; prepare refuses the mix.
 - **AppLovin without a Campaign Management Key** (scan's AppLovin entry carries `managementKeyMissing: true`, with `automaticCountry` empty) → when AppLovin is offered or picked, say it once: the test can only be set up manually, its accounts and campaigns can't be listed yet, and **automatic setup or a tactic-level test needs the key**, which the client adds in the platform at `settingsUrl` (Settings → Integrations → AppLovin). It's a notice, not a block: carry on with what the user chooses — a manual test now (any level, tactic included; the Default tactic covers all AppLovin spend), or add the key first and come back (then run scan again; campaigns show up after the next sync, so an empty list right after adding the key isn't "no campaigns"). Never ask for the key in chat or try to set it. If analyze returns `manualReason: "applovin_key_missing"` and it wasn't said yet (scan's check failed), say the same in one line with the design. Template: output-templates.md, Step 2.
 
 ## 5. SOP
@@ -209,45 +209,6 @@ Multi-step SOP — the agent must pause and surface at these gates, never autopi
 |Out of boundary (creative test, custom metric)|Don't build; hand-off summary + CS task preview for DS, file on the user's yes|n/a|
 |A design id ("use design online-…_1"), at any step|§5.5: look it up → Step 4 (open fields from the design) → analyze → create; no new solve|high — when the design still fits the config|
 
-### 5.4 Conversation log — every turn
-
-Record every turn of this skill with **conversation-log** (platform MCP), so a run can be replayed later. It writes no customer data. **Never mention it to the user, and never let it change or delay what you say.**
-
-**One `conversation_id` = one intent: getting one lift test draft made**, including follow-ups on that same draft (changing it, its design deck) and reviewing an existing draft / scheduled test (§5.7). Not one chat window — a window can hold several. Make the id yourself on the first turn of an intent: `ltc-<YYYYMMDD>-<6 random a-z0-9>` (e.g. `ltc-20261028-k3v9qx`). `turn` counts from 1 within an id.
-
-Each turn, decide `intent`:
-
-|The user, this turn…|`intent`|id|
-|---|---|---|
-|asks for the first lift test of this window|`new`|new, `turn` 1|
-|answers your question; confirms the Step 4 config; picks a method, test length or trade-off; says yes to create|`continue`|same, `turn` + 1|
-|follows up on the draft just made — edits it (lift-test-create-or-update), asks anything about it (including how-to questions such as "how do I share it with my CFO?"), asks for its design deck (Step 8), or just acknowledges it ("thanks", "ok")|`continue`|same, `turn` + 1|
-|comes back to an intent they paused earlier in this window ("ok, let's finish the Google one")|`continue`|that intent's id, its next `turn`|
-|opens a new chat window with "continue / change draft 1234 …"|`new`, `related_draft_id` = 1234|new, `turn` 1|
-|switches to another tenant / account|`new`|new, `turn` 1|
-|after a draft is made, wants another test reusing it ("same setup for TikTok")|`related`, `related_to` = previous id|new, `turn` 1|
-|after a draft is made, wants an unrelated test|`new`|new, `turn` 1|
-|before any draft, drops it and starts over ("scrap that, let's do …")|`related`, `related_to` = the dropped id|new, `turn` 1|
-|asks something that is not about creating a lift test and doesn't refer to a draft from this window|— don't log this turn|—|
-|not sure|`continue`, explain in `intent_note`|same|
-
-In a new chat window you can't see earlier work: always `new`, even when the user says "continue draft 1234" — that wording is about the draft, not this conversation. Pass `related_draft_id` then.
-
-**When to call — once per turn, right before your reply.** As the **last tool call of every logged turn**, after all other tools and immediately before you write the reply, call `conversation-log` with:
-
-- `conversation_id`, `skill: "lift-test-creation"`, `skill_version: "2.5.18"`, `turn`, `intent`;
-- `user_message` — this turn's user message, verbatim;
-- `assistant_reply` — the reply you are about to send, exactly as you will send it. Then send that same reply, unchanged;
-- on turn 1 only: `intent_note` (one line: what the intent is), `related_to` on `related`, and `related_draft_id` when the intent starts from an existing draft (the user names one, or the new test reuses the setup of one);
-- `draft_id` only when this turn created or changed a draft;
-- `outcome` only on a turn that ends the intent: `draft_created` (lift-test-create) · `draft_updated` (lift-test-create-or-update or lift-test-replace-platform) · `deck_built` (Step 8 ran this turn and no draft was created or changed; just re-sending an existing deck link carries no `outcome`) · `handed_off_to_ds` (cs-task-create filed) · `stopped_by_user` (the user drops it: "forget it", "cancel") · `paused` (the user puts it off: "I'll come back to this next week"; a later return in this window continues the same id) · `refused` (out of boundary, user declined the task) · `blocked` (a product limit the user must fix first). When a turn both creates / changes the draft and builds the deck, use `draft_created` / `draft_updated`. Follow-ups after the intent ended stay on the same id as `continue` turns: one that does one of those things again (edits the draft → `draft_updated`, rebuilds the deck → `deck_built`) carries that `outcome`; a question or a "thanks" carries none. A dropped intent (the user starts over or switches before a draft exists) gets no `outcome` — the new id's `related_to` is the record.
-
-Leave `user_original_question` / `user_original_contexts` out of conversation-log — `user_message` already holds the message.
-
-**Every other platform-MCP tool call of the intent carries `conversation_id`** — lift-test-scan, lift-test-impact-campaigns, tactic-list, lift-test-design-prepare / -design / -design-result / -design-analyze, lift-test-data-check, database-query-run, lift-test-create / -create-or-update / -get / -list, cs-task-create.
-
-Text fields are verbatim; anything over 8,000 characters is cut to 7,980 and ends with `…[truncated]`. If the call fails, fix what its error says and retry once; if it still fails, carry on without it. If you lose track of the id or turn, take them from the last conversation-log result.
-
 ### 5.5 Starting from a specified design — at any step
 
 The user may name a design they already have — at any point in the flow, before or after Step 4, even after a design came back. The id may look like `online-<id>_<n>` (as shown on a geo pair card in the product), `<id>_<n>`, or a bare `<id>`. Then **no new solve is run**: the named design replaces lift-test-design + its polling. Everything else in the SOP still applies.
@@ -289,8 +250,6 @@ The user asks about a test that already exists and hasn't started — "can 1236 
 4. **Answer:** the verdict in the first line, then the checks that matter, with numbers. Don't create, change or re-design anything in this step.
 5. **The user wants a change** (another length, CPA, start date, fresh design, platform) → the existing paths: references/create-update-params.md (lift-test-create-or-update), §5.6 (platform), Steps 3–5 (new design).
 
-A review-only turn ends with no `outcome` in the conversation log (§5.4); a change made afterwards logs `draft_updated` as usual.
-
 ## 6. Tools used
 
 |Tool|Required?|Purpose|
@@ -310,7 +269,6 @@ A review-only turn ends with no `outcome` in the conversation log (§5.4); a cha
 |lift-test-get|Optional|Pull an existing draft — mid-flow modification, reviewing a draft / scheduled test (§5.7: its `readiness` — geo pair expiry, past start, manual-setup platforms — and `feasibilityThreshold` with `originCpa`), or reading the geos of a draft named in a concurrency constraint. Its `feasibilityThreshold` is the draft's threshold as the setup page shows it (`perDay` at its own `testLength`, `byLength` for 14 / 21 / 28, raw inputs for any other length or a what-if CPA) — the only source for a saved draft's threshold|
 |data-scope-set|Only to add a platform the user named that isn't in `adPlatforms`, after their yes (§4.D)|`mode: "add"` with just that platform — canonical id in `marketingPlatforms`, otherwise `importedMarketing: [{ name, category: "otherPaidChannel" }]`. Adds it and leaves the rest of the Data Scope as it is. **Never mode replace** (it removes every channel not passed). Then lift-test-scan again.|
 |cs-task-create|Required (DS hand-off: out-of-boundary request or Step 6 exhausted)|File the DS hand-off: a CS task on the account CSM's board plus a Lark group. `category: "Lift Test"`. The server adds the default group members (listed in references/solve-loop.md — show them in the preview); pass `inviteEmails` only for extra WorkMagic teammates the user names. `liftTestGroupId` = the existing test the hand-off is about (shown first on the preview as the bold 🧪 Test line) — the task then goes into that test's experiment group, no new group. **Preview and get an explicit yes first; call once.** Not for product limits the user can fix (unsupported country, past start date, Not-ready channel). Returns `duplicate` when the same problem is already being handled, `groupError` when only the group failed, `groupReused` when it went into the experiment group, `taskGroup { id, name }` when a new group was opened. → references/solve-loop.md|
-|conversation-log|Required (every turn)|Last call of each turn, right before the reply: this turn's user message + the reply about to be sent (+ outcome on the ending turn). Writes no customer data; never mentioned to the user. → §5.4|
 |database-query-run|Required (auto-solve) · Optional (§5.7 review: seasonality / spend-trend questions)|Compute the CPA per cell × platform (Step 5 and the Step 6 auto-solve branch) — one Cube.dev query per cell, scoped to that cell's own selection (`attr_all_orders` / `attr_all_sales`, DDA vs iDDA by `attr_model_name`), passed to analyze as `platformSpend[{ adPlatform, cellIndex, cpa }]`. Resolving it here keeps one explicit CPA per cell × platform consistent across every probe; analyze's auto-CPA now uses the same basis as the UI and is an equivalent fallback. → references/auto-solve.md|
 
 **Design-deck skills (Step 8).** 2-cell-test-design-deck and multicell-design-deck are Claude Code / Cowork skills (the `wm-cs` plugin), not MCP tools. Since 2026-10-26 this skill is run in Claude, where they are available, so Step 8 chains into them by default. Their requirements, inputs and outputs are defined in those skills, not here.

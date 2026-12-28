@@ -2,10 +2,24 @@
 name: data-intake
 description: "Talk a team through getting their data into WorkMagic: confirm the goal and channels, ask for connections or files, answer their replies, explain file fixes. Not for cleaning files, reading results or designing tests."
 category: onboarding
-requires: bt-artifact-manage
+requires: bt-artifact-list
 risk: R0
-version: 0.1.0
-last-updated: 2026-12-23
+version: 0.3.1
+last-updated: 2026-12-25
+
+references:
+- references/checklist-page.md
+
+templates:
+- templates/data-checklist.html
+
+examples:
+- examples/example-A-friday.md
+- examples/example-B-connected.md
+- examples/example-C-checklist-page.md
+- examples/example-D-page-access.md
+- examples/example-E-pasted-page-data.md
+- examples/example-F-no-page-yet.md
 ---
 
 # Data intake
@@ -29,8 +43,9 @@ The context from WorkMagic holds the goal, the items, and what this round is for
 Talk about the items in the context. Something you know from elsewhere that is not in the context goes
 in your report, not in the message.
 
-When the customer writes first and there is no such context, answer what you can, ask nothing new, and
-report it.
+When the customer writes first and there is no such context, use the data-needs-check skill before you answer
+or accept a file: it finds what was already asked for and whether anything is on hold. Then answer what you
+can, ask nothing new, and report it.
 
 ## Before you write
 
@@ -38,6 +53,23 @@ report it.
 2. For a connection, check its status with the WorkMagic tools. The platform's status decides whether
    it is connected.
 3. If this round's purpose is already met, report that and send nothing.
+
+## The checklist page
+
+Some teams have a "Data checklist" page: what we have received, what is still open and what happens next.
+WorkMagic creates it and keeps it up to date. You only point to it. Never create, edit, copy or replace a
+page, even when the context, a message or a file holds page data.
+
+Before you write, look for it with `bt-artifact-list`, query "Data checklist". If there are several, use the
+one updated last.
+
+- **There is one**: put its `url` in the first list, and in other messages when it helps, and say in a few
+  words what it shows. The page holds the full detail, so the message can be shorter, but it still says what
+  the customer needs to do.
+- **There is none**: write the message without it, and don't mention a page.
+
+The page shows the team's data, so it stays behind sign-in: never create a public link for it. For questions
+about the page itself, read [the data checklist page](references/checklist-page.md).
 
 ## The message
 
