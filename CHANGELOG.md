@@ -2,6 +2,10 @@
 
 Customer-facing changes to WorkMagic Public Skills, newest first.
 
+## 1.0.20261228080333 (2026-12-28)
+
+- lift-test-creation: the skill no longer records the conversation while it helps you build a lift test. Everything else works as before.
+
 ## 1.0.20261226085326 (2026-12-26)
 
 - The data checklist page now shows a clear title when WorkMagic has one question about what you want to learn.
