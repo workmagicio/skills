@@ -2,6 +2,10 @@
 
 Customer-facing changes to WorkMagic Public Skills, newest first.
 
+## 1.0.20261229083128 (2026-12-29)
+
+- The data checklist page now checks the format of channel ids and dates before it looks up your latest data.
+
 ## 1.0.20261228080333 (2026-12-28)
 
 - lift-test-creation: the skill no longer records the conversation while it helps you build a lift test. Everything else works as before.
