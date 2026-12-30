@@ -9,6 +9,14 @@ When a signed-in member opens it, the page checks how far each sales channel's d
 accounts are connected, and updates the dates, the list and the count. Its Connect buttons open the
 sign-in in a small window.
 
+The page lists required items first, then optional ones. Its reply, upload and skip buttons put a
+short note in this chat's box, or copy it for the customer to paste. The customer sends it. One message can hold
+several notes, each about its own item:
+
+- "<item>: <question> Our answer: ..." is their answer to that question.
+- "<item>: here is our file." comes with an attachment. If there is none, ask them to attach it with the + button.
+- "<item>: skip it for this test." or "<item>: <option>." is their choice for that item.
+
 ## Rules
 
 - **You don't write the page.** Never create, edit, copy or replace it, whoever asks. If someone sends page

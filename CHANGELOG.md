@@ -2,6 +2,12 @@
 
 Customer-facing changes to WorkMagic Public Skills, newest first.
 
+## 1.0.20261230073121 (2026-12-30)
+
+- The data checklist page has a new layout: exact counts of ready, required and optional items, and one action card per open item with steps to finish it.
+- The page now shows the status of each data source, and what is ready to measure or still waiting.
+- You can copy a prompt with your open items and work through them in Claude, Claude Code or Codex with the WorkMagic MCP.
+
 ## 1.0.20261229083128 (2026-12-29)
 
 - The data checklist page now checks the format of channel ids and dates before it looks up your latest data.
