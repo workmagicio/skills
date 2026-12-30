@@ -2,6 +2,10 @@
 
 Customer-facing changes to WorkMagic Public Skills, newest first.
 
+## 1.0.20261230024119 (2026-12-30)
+
+- The data checklist page now checks the format of channel ids and dates before it looks up your latest data.
+
 ## 1.0.20261228081217 (2026-12-28)
 
 - data-intake: Justin can now publish a data checklist page for your team. It shows what we have received, what is still open and what happens next.
