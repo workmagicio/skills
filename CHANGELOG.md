@@ -2,6 +2,12 @@
 
 Customer-facing changes to WorkMagic Public Skills, newest first.
 
+## 1.0.20261230140550 (2026-12-30)
+
+- When one required item is left, the data checklist page opens on it, and you can answer with one click.
+- Optional items are folded until you open them, and setup steps such as an API key update are no longer counted as data sources.
+- The page shows when it was last updated, and can carry extra steps, tables and notes for your team.
+
 ## 1.0.20261230122823 (2026-12-30)
 
 - The data checklist page has a new layout: exact counts of ready, required and optional items, and one action card per open item with steps to finish it.

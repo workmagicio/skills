@@ -46,9 +46,17 @@ p{margin:0;max-width:68ch}
 .btn .i{width:15px;height:15px}
 @media(pointer:coarse){.btn{min-height:44px}}
 
+.agent{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:clamp(32px,4.5cqw,52px)}
+.agent .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:center}
+.agent b{font-weight:600}.agent p{font-size:15px;color:var(--mute)}
+.agent .go{display:flex;flex-wrap:wrap;gap:8px}
+.agent .or{font-size:14px;color:var(--mute);display:block;margin-top:8px}
 .lnk{background:none;border:0;padding:0;color:var(--violet);text-decoration:underline;text-underline-offset:3px;font-size:inherit}
-.pick button{border:1px solid var(--line);background:none;border-radius:6px;padding:5px 13px;min-height:36px;font-size:14px}
-.pick [aria-pressed=true]{border-color:var(--violet);color:var(--violet);background:var(--tint)}
+.setup{border-top:1px solid var(--line);margin-top:16px;padding-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.tabs button,.pick button{border:1px solid var(--line);background:none;border-radius:6px;padding:5px 13px;min-height:36px;font-size:14px}
+.tabs [aria-pressed=true],.pick [aria-pressed=true]{border-color:var(--violet);color:var(--violet);background:var(--tint)}
+.code{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:8px;padding:6px 6px 6px 12px;margin-top:8px}
 code{font:13px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 
 .card{border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:20px;scroll-margin-top:20px}
@@ -81,6 +89,37 @@ summary{padding:12px 18px;font-size:15px;font-weight:600;cursor:pointer;border-r
 .gap i+i{border-radius:0 5px 5px 0;background:none;border:1.5px dashed var(--warn)}
 .gap span:last-child{color:var(--warn);font-weight:500}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.card .body{margin-bottom:4px}
+.pick.big button{min-height:44px;padding:9px 18px;font-size:15px;font-weight:600;border-color:var(--btn);background:var(--btn);color:#fff}
+.pick.big button:hover{filter:brightness(1.1)}
+.pick.big:has([aria-pressed=true]) button{background:none;color:var(--violet);border-color:var(--line)}
+.pick.big [aria-pressed=true]{border-color:var(--violet)!important;background:var(--tint)!important}
+.then{background:var(--soft);border-radius:10px;padding:14px 18px;margin:-4px 0 12px;display:grid;gap:12px;justify-items:start;font-size:15px}
+.aid{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;margin-top:12px;font-size:14px;color:var(--mute)}
+.aid .how{background:none;border-radius:0}.aid .how[open]{flex:1 1 100%}
+.aid summary{padding:4px 0;font-size:14px;font-weight:500;color:var(--mute)}.aid .guide{padding:6px 0 4px;color:var(--ink)}
+.aid .btn.lnk{display:inline;border:0;background:none;color:var(--violet);padding:4px 0;min-height:0;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.extra{font-size:15px;color:var(--mute);display:grid;gap:12px;margin-top:4px}
+.fold{margin-top:20px;border:1px solid var(--line);background:none;border-radius:16px}
+.fold>summary{padding:16px 24px;font-weight:400;border-radius:16px}.fold>summary b{font-weight:600}.fold>summary span{color:var(--mute)}
+.fold>.card{margin:0 16px 16px}
+:root[data-look=blue]{--violet:light-dark(#1d4ed8,#93b4ff);--btn:light-dark(#1d4ed8,#2f5fe0);--head:light-dark(#1d4ed8,#14265c);--soft:light-dark(#f3f7ff,#131c36);--tint:light-dark(#e6eeff,#1c2a52)}
+:root[data-look=green]{--violet:light-dark(#0b6b4f,#7bdcb8);--btn:light-dark(#0b6b4f,#12805f);--head:light-dark(#0b6b4f,#0b3a2c);--soft:light-dark(#f2faf6,#10231c);--tint:light-dark(#e0f4ec,#173428)}
+:root[data-look=slate]{--violet:light-dark(#334155,#b6c2d4);--btn:light-dark(#334155,#4a5a72);--head:light-dark(#273244,#1a2230);--soft:light-dark(#f5f7fa,#171d28);--tint:light-dark(#e8edf4,#232c3b)}
+.part{padding-block:clamp(16px,2.4cqw,28px)}.own>.part:first-child{padding-top:clamp(28px,4cqw,48px)}.part.tint{padding-block:clamp(28px,4cqw,48px)}
+.part>.in>section>p+p,.steps p+p,.tiles p+p{margin-top:8px}.part h2+p:not(.lead){margin-top:10px}
+.steps{list-style:none;counter-reset:s;margin:16px 0 0;padding:0;display:grid;gap:16px}.steps li{counter-increment:s;padding-left:44px;position:relative;min-height:30px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--tint);color:var(--violet);font-weight:600;display:grid;place-items:center;font-size:14px}
+.steps b,.tiles b,.checks b{font-weight:600}.steps p,.tiles p,.checks p{color:var(--mute);font-size:15px}
+.tbl{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:10px}.tbl table{border-collapse:collapse;width:100%;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:10px 14px;vertical-align:top;min-width:90px;overflow-wrap:anywhere}.tbl th{background:var(--soft);font-weight:600}.tbl td{border-top:1px solid var(--line)}
+.callout{border:1.5px solid var(--violet);background:var(--soft);border-radius:12px;padding:18px 22px}.callout h2{font-size:20px}.callout.warn{border-color:var(--warn);background:var(--warnbg)}.callout.good{border-color:var(--good)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:16px}.tiles>div{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.stats{display:flex;flex-wrap:wrap;gap:16px 44px;margin-top:16px}.stats b{display:block;font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.01em}.stats span{color:var(--mute);font-size:15px}
+.checks{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}.checks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}.checks .i{color:var(--mute);margin-top:3px}.checks .done .i{color:var(--good)}
+.fold.part{padding:0;margin:0}.fold.part>div{padding:4px 24px 22px}.acts>.hint{flex:1 1 100%;margin-top:0}
+.hero.slim{padding-block:clamp(20px,2.6cqw,30px)}
+.slim .who{margin-bottom:clamp(14px,2cqw,22px)}.slim h1{font-size:clamp(28px,4cqw,38px);max-width:none;margin-bottom:8px}.slim .prog{margin:18px 0 10px}
 .card.done{background:var(--soft);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:16px 24px}
 .none{border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:20px;display:flex;gap:12px}
 .none .i{color:var(--good);margin-top:3px}
@@ -97,10 +136,10 @@ summary{padding:12px 18px;font-size:15px;font-weight:600;cursor:pointer;border-r
 .src b{font-weight:600}.src .st{align-self:start}.src .st .i{position:relative;top:1px}.src p{color:var(--mute);font-size:15px}
 .foot{max-width:none;font-size:15px;color:var(--mute);border-top:1px solid var(--line);padding:18px 0 40px}
 @container(max-width:760px){
-.ifs,.three{grid-template-columns:minmax(0,1fr)}
+.agent .bar,.setup,.ifs,.three{grid-template-columns:minmax(0,1fr)}
 .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
 .src li{grid-template-columns:minmax(0,1fr) auto}.src p{grid-column:1/3}}
-@container(max-width:520px){.card{padding:18px}.card .hd h3{width:100%}.card .hd .st{margin-left:0;width:100%}
+@container(max-width:520px){.card{padding:18px}.fold>summary{padding:14px 18px}.fold>.card{margin:0 8px 8px}.pick.big button{flex:1 1 100%}.card .hd h3{width:100%}.card .hd .st{margin-left:0;width:100%}
 .acts .btn{flex:1 1 100%}.spec{grid-template-columns:minmax(0,1fr);gap:0}.spec dd{margin-bottom:8px}}
 @media(max-width:720px){.wide{display:none}}
 .hint{color:var(--good);font-size:14px;font-weight:500;margin-top:10px}.hint:empty{display:none}
@@ -108,7 +147,7 @@ summary{padding:12px 18px;font-size:15px;font-weight:600;cursor:pointer;border-r
 .next{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;color:var(--mute);font-size:15px}
 .next li{border-top:3px solid var(--btn);padding-top:12px}.next b{display:block;color:var(--ink)}
 @container(max-width:760px){.next{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media print{.acts{display:none}.hero{background:none;color:#000}.hero p{color:#000}}
+@media print{.acts,.agent{display:none}.hero{background:none;color:#000}.hero p{color:#000}}
 </style>
 <style id="self-serve-styles">
 /* Self-serve report. The host owns the toolbar and the conversation. */
@@ -250,6 +289,9 @@ const parts=v=>{const [y,m,d]=v.split('-').map(Number);return{y,m,d}};
 const en=(v,short)=>{const p=parts(v);return `${short?MONTHS[p.m-1].slice(0,3):MONTHS[p.m-1]} ${p.d}, ${p.y}`};
 const span=(a,b)=>`${parts(a).y===parts(b).y?en(a,1).split(',')[0]:en(a,1)} to ${en(b,1)}`;
 const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+// The MCP tools for this checklist are not ready yet. Set to true to show the MCP banner and the copy-prompt buttons.
+const AGENT=false;
+const MCP='https://mcp.workmagic.io/mcp';
 const GUIDE='https://help.workmagic.io/en/articles/15505916-imported-online-store-marketplace-retail-integration';
 const SHEET='https://docs.google.com/spreadsheets/d/1m2i6dJPYkxCtGfg_8UglrurXc_y1qqZYXrT2Wf_vDBA/copy';
 const CHECK='https://data-check.workmagic.io/';
@@ -266,7 +308,8 @@ const items=(page,type)=>page.sections.filter(s=>s.type===type).flatMap(s=>s.ite
 const one=(page,type)=>page.sections.find(s=>s.type===type);
 
 // What the page shows is worked out once, here, so the title, the bar, the cards and the source list agree.
-// An ask item may also carry: why, status, options, check, branches, file, permission, have, missing. A waiting item may carry on: 'us' or 'you'.
+// An ask item may also carry: why, status, options, check, tip, branches, file, permission, have, missing, and step for something to set up rather than data to give (it names the step and is not counted as a data source).
+// A branch whose `if` is one of the options opens under the buttons once that option is picked; it may carry file, the label of its upload button. A waiting item may carry on: 'us' or 'you'.
 const FILES={website_sales:1,store_sales:1,ad_spend:1};
 const core=v=>v.toLowerCase().replace(/\([^)]*\)/g,' ').replace(/\b(in-store|store|website|sales|orders|spend|data)\b/g,' ').replace(/\s+/g,' ').trim();
 const about=(ask,name)=>{const c=core(name);return ask.trim().toLowerCase()===name.trim().toLowerCase()||!!c&&(core(ask)===c||` ${ask.toLowerCase().replace(/[^a-z0-9.]+/g,' ')} `.includes(` ${c} `))};
@@ -274,7 +317,7 @@ const model=page=>{const hero=one(page,'hero')||{goal:''},got=items(page,'receiv
 const asks=[...items(page,'ask'),...got.filter(r=>r.question).map(r=>({kind:'question',name:r.name,question:r.question}))].map(it=>{
 const type=FILES[it.kind]?'upload':it.kind,i=later.findIndex(l=>core(l.name)===core(it.name));
 return{...it,type,need:it.optional?'Optional':'Required',key:`${it.kind}-${it.name}`.toLowerCase().replace(/[^a-z0-9]+/g,'-'),then:i<0?null:later.splice(i,1)[0],on:got.filter(r=>it.kind!=='connect'&&about(it.name,r.name))}});
-const used={};for(const a of asks){const n=used[a.key]=(used[a.key]||0)+1;if(n>1)a.key+=`-${n}`}
+const used=new Set();for(const a of asks){const k=a.key;for(let n=2;used.has(a.key);n++)a.key=`${k}-${n}`;used.add(a.key)}
 asks.sort((a,b)=>!!a.optional-!!b.optional);
 const todo=asks.filter(a=>a.state!=='ok');
 const rows=got.map(r=>{const q=todo.find(a=>a.on.includes(r));
@@ -287,39 +330,71 @@ else if(a.type==='upload')rows.push({name:a.name,st:'off',label:'Not received',n
 else if(a.type==='fix')rows.push({name:a.name,st:'warn',label:'Needs attention',note:'Your file needs a fix.'});
 else if(a.then)rows.push({name:a.then.name,st:'off',label:'Not received',note:'Waiting on your answer.'})}
 for(const l of later)rows.push({name:l.name,st:'off',label:'Not needed yet',note:l.detail});
-return{page,hero,asks,todo,rows,ready:rows.filter(r=>r.st==='good').length,must:todo.filter(a=>!a.optional).length,nice:todo.filter(a=>a.optional).length}};
+return{page,hero,asks,todo,rows,ready:rows.filter(r=>r.st==='good').length,must:todo.filter(a=>!a.optional).length,nice:todo.filter(a=>a.optional).length,niceData:todo.filter(a=>a.optional&&!a.step).length}};
 
 // Words for the customer's own AI tool.
 const TYPE={connect:'Connect Account',question:'Answer Question',upload:'Upload Data',fix:'Fix Issue'};
-const typeOf=a=>a.type==='question'&&(a.check||a.branches)?'Confirm Scope':TYPE[a.type];
-const status=a=>a.type==='connect'?{wait:'Connecting',bad:'Reconnection needed',ok:'Connected'}[a.state]||'Not connected':a.status||(a.seen?'Checking your file':{question:a.on.length?'Connected · Needs your answer':'Waiting on your answer',upload:'Waiting on file',fix:'Needs an update'}[a.type]);
+const typeOf=a=>a.step?a.step:a.type==='question'&&(a.check||a.branches)?'Confirm Scope':TYPE[a.type];
+const status=a=>a.type==='connect'?{wait:'Connecting',bad:'Reconnection needed',ok:'Connected'}[a.state]||'Not connected':a.status||(a.step?'Not done yet':a.seen?'Checking your file':{question:a.on.length?'Connected · Needs your answer':'Waiting on your answer',upload:'Waiting on file',fix:'Needs an update'}[a.type]);
 const COLUMNS={website_sales:[['Date',''],['ZIP code','Shipping ZIP'],['Orders',''],['Sales','']],
 store_sales:[['Date','date_code'],['ZIP code','geo_code'],['Sales revenue','sales'],['Channel','sales_platform']],
 ad_spend:[['Date',''],['Platform',''],['Campaign',''],['Spend','']]};
 const HEADERS={website_sales:'Date,ZIP code,Orders,Sales',store_sales:'date_type,date_code,geo_type,geo_code,sales_platform,sales_platform_type,country_code,orders,sales',ad_spend:'Date,Platform,Campaign ID,Campaign,Spend'};
+const brief=a=>({connect:()=>'Connect this account in WorkMagic, under Settings.',question:()=>a.question,
+upload:()=>`Send data for ${span(a.start,a.end)}. Columns: ${HEADERS[a.kind].replaceAll(',',', ')}.${a.kind==='store_sales'?` Template: ${SHEET}`:''}`,
+fix:()=>(a.problems||[]).join(' ')}[a.type]());
+const prompt=(m,list)=>`Help me finish the WorkMagic data checklist for ${m.page.customer}.
+
+Goal: ${m.hero.goal}
+Status as of ${en(m.page.as_of)}.
+
+${list.length?'Open items:\n'+list.map((a,i)=>`${i+1}. [${a.need}] ${a.name} (${typeOf(a)}). Status: ${status(a)}.\n   ${brief(a)}`).join('\n'):'There are no open items on our side.'}
+
+Use the WorkMagic MCP server (${MCP}):
+1. Check my WorkMagic account and tell me which items are still open.
+2. Guide me through them one at a time, required items first.
+3. Before I send a file, check its columns, dates and ZIP codes, and list anything to fix.
+Ask me before you upload or change anything. If you can't check something, say so.`;
+
 // What the viewer opened or picked. It survives a refresh of the data.
-const ui={shut:new Set(),hint:{},pick:{}};
+const ui={setup:false,tool:'Claude',shut:new Set(),open:new Set(),hint:{},pick:{}};
 const STAGE={design:'before we design your test',results:'before we finish your results'};
-const heroView=m=>{const {hero,page,todo,must,nice,ready}=m,hold=one(page,'hold');
-const title=hero.stage==='goal'&&todo.length?'One quick question for now':must?`${plural(must,'action')} needed from you`:nice?`${plural(nice,'optional action')} for you`
+// With one required item left, the top of the page is short so that its card is in view at once.
+const soloOf=m=>m.must===1&&m.hero.stage!=='goal'?m.todo.find(a=>!a.optional):null;
+// First sentence of the goal. A short word before the period, as in "Dr." or "Inc.", does not end it.
+const goalOf=t=>{const x=/^.*?[\w)]{4,}\.(?=\s+[A-Z])/.exec(t);return x?[x[0],t.slice(x[0].length).trim()]:[t,'']};
+// The rest of the goal, for the readiness part: the short top of the page has the first sentence only. Where that part is not on the page, the top keeps the whole goal.
+const restOf=m=>{const l=m.page.design?.layout;return soloOf(m)&&one(m.page,'measure')&&(!l?.length||l.includes('readiness'))?goalOf(m.hero.goal)[1]:''};
+// When the page itself last changed, in the reader's own time; the date of its data where that is not known.
+const updated=p=>{const t=p.updated&&new Date(p.updated);return t&&!isNaN(t)?`Last updated ${t.toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})}`:`Updated ${en(p.as_of)}`};
+const heroView=m=>{const {hero,page,todo,must,nice,niceData,ready}=m,hold=one(page,'hold'),solo=soloOf(m);
+const title=hero.stage==='goal'&&todo.length?'One quick question for now':solo?{question:`One quick question ${hold||hero.stage==='results'?'for you':STAGE.design}`,connect:'One account to connect',upload:'One file to send us',fix:'One file to update'}[solo.type]:must?`${plural(must,'action')} needed from you`:nice?`${plural(nice,'optional action')} for you`
 :hold&&hold.waiting_on==='you'?'Your part comes next':hero.asked_elsewhere?'Nothing needed for your data setup right now':'Nothing needed from you right now';
-const bar=[['ready',ready,'Ready'],['required',must,'Required'],['optional',nice,'Optional']].filter(x=>x[1]);
-return `<header class="band hero"><div class="in"><div class="who"><b>WorkMagic for ${esc(page.customer)}</b><span>Updated ${en(page.as_of)}</span></div><h1>${title}</h1><p>${esc(hero.goal)}</p>${bar.length?`<div class="prog" aria-hidden="true">${bar.map(([k,n])=>`<i class="${k}"></i>`.repeat(n)).join('')}</div><div class="key">${bar.map(([k,n,t])=>`<span class="${k}"><i></i>${n} ${t}</span>`).join('')}</div>`:''}</div></header>`};
+const bar=[['ready',ready,'Ready'],['required',must,'Required'],['optional',niceData,'Optional']].filter(x=>x[1]);
+return `<header class="band hero${(page.design?.hero?page.design.hero==='slim':solo)?' slim':''}"><div class="in"><div class="who"><b>WorkMagic for ${esc(page.customer)}</b><span>${updated(page)}</span></div><h1>${esc(page.design?.title||title)}</h1><p>${esc(restOf(m)?goalOf(hero.goal)[0]:hero.goal)}</p>${bar.length?`<div class="prog" aria-hidden="true">${bar.map(([k,n])=>`<i class="${k}"></i>`.repeat(n)).join('')}</div><div class="key">${bar.map(([k,n,t])=>`<span class="${k}"><i></i>${n} ${t}</span>`).join('')}</div>`:''}</div></header>`};
+
+const TOOLS={Claude:['Open Settings > Connectors, click Add custom connector, paste this address, then sign in to WorkMagic.',MCP],
+'Claude Code':['Run this in your terminal, then type /mcp in Claude Code to sign in.',`claude mcp add --transport http workmagic ${MCP}`],
+Codex:['Run this in your terminal, then sign in to WorkMagic.',`codex mcp add workmagic --url ${MCP}`]};
+const agentView=m=>{const p=prompt(m,m.todo);return `<section class="agent"><div class="bar"><div><b>Finish faster with your AI Agent</b><p>Connect WorkMagic MCP in Claude, Claude Code, or Codex, then paste our prompt. Your AI can walk you through each open item and help check your files before you send them.</p></div>
+<div><div class="go"><button type="button" class="btn" id="setup" data-act="setup" aria-expanded="${ui.setup}">Connect WorkMagic MCP</button>${copy('alt',icon('copy')+'Copy prompt',p,'prompt')}</div><span class="or">Or use Ask Justin AI<span class="wide"> on the right</span></span></div></div>
+${ui.setup?`<div class="setup"><div><h4>Step 1. Add WorkMagic to your AI tool</h4><div class="tabs">${Object.keys(TOOLS).map(t=>`<button type="button" id="tool-${t.replace(' ','')}" data-act="tool" data-arg="${t}" aria-pressed="${t===ui.tool}">${t}</button>`).join('')}</div><p>${esc(TOOLS[ui.tool][0])}</p><div class="code"><code>${esc(TOOLS[ui.tool][1])}</code>${copy('txt','Copy',TOOLS[ui.tool][1],'copy-tool')}</div></div>
+<div><h4>Step 2. Paste the prompt</h4><p>Copy the prompt and paste it into a new chat. It already includes ${m.todo.length?`your ${plural(m.todo.length,'open item')}`:'your current status'} and your goal.</p><div class="acts">${copy('alt',icon('copy')+'Copy prompt',p,'prompt2')}</div></div></div>`:''}</section>`};
 
 // A button puts a note in the chat beside the page, for the customer to send. Where that chat takes no notes, it is copied instead.
 const say=(a,cls,label,text,hint,id='say')=>`<button type="button" class="btn ${cls}" id="${id}-${a.key}" data-act="say" data-arg="${a.key}" data-text="${esc(text)}" data-hint="${hint}">${label}</button>`;
 const reply=(a,cls)=>say(a,cls,'Reply in Justin AI',`${a.name}: ${a.question||''}\nOur answer: `,'answer');
 const attach=(a,cls,label)=>say(a,cls,label,`${a.name}: here is our file.`,'file','file');
 // On a phone the chat covers the page, so it is not on the right.
-const HINT={sentanswer:'Added to Ask Justin AI<span class="wide"> on the right</span>. Add your answer and press send.',sentfile:'In Ask Justin AI<span class="wide"> on the right</span>, check your file is attached, then press send.',sentchoice:'Added to Ask Justin AI<span class="wide"> on the right</span>. Press send to confirm.',answer:'Copied. Paste it into Ask Justin AI<span class="wide"> on the right</span> and add your answer.',file:'Copied a short note. In Ask Justin AI<span class="wide"> on the right</span>, click +, attach your file and paste the note.',choice:'Copied. Paste it into Ask Justin AI<span class="wide"> on the right</span> to tell us.',blocked:'Your browser blocked copying. Type your answer in Ask Justin AI<span class="wide"> on the right</span>.'};
+const HINT={sentanswer:'Added to Ask Justin AI<span class="wide"> on the right</span>. Add your answer and press send.',sentfile:'In Ask Justin AI<span class="wide"> on the right</span>, check your file is attached, then press send.',sentchoice:'Added to Ask Justin AI<span class="wide"> on the right</span>. Press send to confirm.',answer:'Copied. Paste it into Ask Justin AI<span class="wide"> on the right</span> and add your answer.',file:'Copied a short note. In Ask Justin AI<span class="wide"> on the right</span>, click +, attach your file and paste the note.',sentdone:'Added to Ask Justin AI<span class="wide"> on the right</span>. Press send and you\'re done.',senthelp:'Added to Ask Justin AI<span class="wide"> on the right</span>. Press send to ask.',done:'Copied. Paste it into Ask Justin AI<span class="wide"> on the right</span>, send it, and you\'re done.',help:'Copied. Paste it into Ask Justin AI<span class="wide"> on the right</span> to ask.',choice:'Copied. Paste it into Ask Justin AI<span class="wide"> on the right</span> to tell us.',blocked:'Your browser blocked copying. Type your answer in Ask Justin AI<span class="wide"> on the right</span>.'};
 const cells=list=>`<div class="cols">${list.map(([c,t])=>`<div><b>${c}</b>${t?`<small>Template column: <code>${t}</code></small>`:''}</div>`).join('')}</div>`;
 const reason=(a,m)=>a.why||(a.optional?`Nice to have. If we don't have it ${STAGE[m.hero.stage]||STAGE.design}, ${a.name} won't be in the results.`:{connect:'You need admin access to this account. This page updates once it is connected.',fix:'We need these changes before we can use your file.'}[a.type]||'');
 const BODY={
 connect:a=>{const st=a.state,go=(cls,t)=>`<a class="btn ${cls}" href="${esc(a.link)}" target="_blank" rel="noopener" data-connect="${esc(a.connection||'')}">${t}</a>`;
 return{name:'How to connect',guide:`${a.permission?`<dl class="spec"><dt>Required permission</dt><dd><b>${esc(a.permission)}</b></dd></dl>`:''}<ol><li>Click ${st==='bad'?'Reconnect':'Connect in Settings'} below to open WorkMagic.</li><li>Use a login that can see every account you want connected.</li><li>Follow the steps shown there for ${esc(a.name)}.</li></ol>${guideOf(a)?`<p>${link('',guideOf(a),'View the setup guide')}</p>`:''}${st==='off'&&a.lost?'<p>The window closed before it was connected. You can try again.</p>':a.missed&&st==='wait'?'<p>Not connected yet. Finish in the small window.</p>':''}`,
 acts:st==='wait'?go('alt','Open window')+'<button class="btn txt" type="button" data-check>Check again</button>':go('',st==='bad'?'Reconnect in Settings →':'Connect in Settings →')}},
-question:a=>({before:`<p class="ask">${esc(a.question)}</p>`,name:a.check||a.branches?'How to answer':'If the answer is yes',
-guide:(a.check?`<div><h4>How to check</h4><div class="path">${a.check.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`:'')+(a.branches?`<div class="ifs">${a.branches.map(b=>`<div><h4>${esc(b.if)}</h4><p>${esc(b.then)}</p></div>`).join('')}</div>`:'')+(a.then?`<p>${esc(a.then.detail)}</p>`:''),
+question:a=>({before:`<p class="ask">${esc(a.question)}</p>`,name:a.check||a.branches||a.tip?'How to answer':'If the answer is yes',
+guide:(a.check?`<div><h4>How to check</h4><div class="path">${a.check.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`:'')+(a.tip?`<p>${esc(a.tip)}</p>`:'')+(a.branches?`<div class="ifs">${a.branches.map(b=>`<div><h4>${esc(b.if)}</h4><p>${esc(b.then)}</p></div>`).join('')}</div>`:'')+(a.then?`<p>${esc(a.then.detail)}</p>`:''),
 acts:reply(a,'')+(a.file?attach(a,'alt',esc(a.file)):'')}),
 upload:a=>({before:a.seen?`<p class="ask">We've received data through ${en(a.seen)}. We're checking it now.</p>`:'',name:'What to send',
 guide:`<dl class="spec"><dt>Date range</dt><dd>${span(a.start,a.end)}</dd><dt>How often</dt><dd>${a.kind==='store_sales'?'Daily, or weekly rows dated by the first day of the week':'Daily rows'}</dd>${a.kind==='ad_spend'?'':`<dt>Location</dt><dd>5-digit ZIP code${a.kind==='website_sales'?'. City or DMA also works':''}</dd>`}</dl><div><h4>Required columns</h4>${cells(COLUMNS[a.kind])}</div>${a.kind==='store_sales'?`<p>The template has a few more fields, such as units sold. ${link('',GUIDE,'Read the format guide')} or ${link('',CHECK,'check your file before sending')}.</p>`:a.kind==='website_sales'?'<p>Please leave out names, emails and street addresses.</p>':''}`,
@@ -329,23 +404,71 @@ return{before:gap?`<div class="gap"><i></i><i></i><span>Received: ${span(...a.ha
 guide:`<ol>${(a.problems||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ol><p>${gap?'Use the same template as your last update. No need to resend your full history.':"If your report doesn't have this, just tell us. No need to work around it."}</p>`,acts:attach(a,'','Upload updated file')+reply(a,'alt')}}};
 const cardView=(a,m)=>{if(a.state==='ok')return `<article class="card done"><h3>${esc(a.name)}</h3>${tone('good','Connected')}</article>`;
 const b=BODY[a.type](a),w=reason(a,m),on=ui.pick[a.key];
-const pick=a.options?`<div class="pick" role="group" aria-label="${esc(a.name)}">${[...a.options,...(a.optional?['Skip']:[])].map((o,i)=>`<button type="button" id="pick-${a.key}-${i}" data-act="say" data-arg="${a.key}" data-pick="${esc(o)}" data-text="${esc(`${a.name}: ${o==='Skip'?'skip it for this test.':o+'.'}`)}" data-hint="choice" aria-pressed="${on===o}">${esc(o)}</button>`).join('')}</div>`:'';
-return `<article class="card" id="card-${a.key}"><div class="hd"><h3>${esc(a.name)}</h3><span class="tag">${icon(a.type)}${typeOf(a)}</span><span class="tag ${a.optional?'':'req'}">${a.need}</span>${tone(a.type==='connect'&&a.state!=='bad'||a.type==='upload'?'off':'warn',status(a))}</div>
-${w?`<p class="why">${esc(w)}</p>`:''}${b.before||''}${pick}${b.guide?`<details data-id="${a.key}" ${ui.shut.has(a.key)?'':'open'}><summary>${b.name}</summary><div class="guide">${b.guide}</div></details>`:''}
-<div class="acts">${b.acts}${a.optional&&!a.options?say(a,'txt','Skip for now',`${a.name}: skip it for this test.`,'choice','skip'):''}${a.forward?copy('txt','Copy note for a teammate',a.forward,'fwd-'+a.key):''}</div>
-<p class="hint" role="status">${ui.hint[a.key]?HINT[ui.hint[a.key]]:''}</p></article>`};
-const asksView=m=>`<section><h2>What we need from you</h2>${m.todo.length>1?`<p class="lead">${m.must&&m.nice?'Required items come first. ':''}You can do them in any order.</p>`:''}${m.asks.length?m.asks.map(a=>cardView(a,m)).join(''):`<div class="none">${icon('good')}<p>${m.hero.asked_elsewhere||one(m.page,'hold')?"Nothing to send here for now. We'll post here if that changes.":"We have what we need for now. We'll post here if that changes."}</p></div>`}</section>`;
+const quick=a.type==='question'&&!!a.options,then=quick&&(a.branches||[]).find(x=>x.if===on),later=(a.branches||[]).filter(x=>!(a.options||[]).includes(x.if));
+const note=o=>quick&&(a.branches||[]).some(x=>x.if===o&&x.file)?'choice':'done';
+const pick=quick?`<div class="pick${a.optional?'':' big'}" role="group" aria-label="${esc(a.name)}">${a.options.map((o,i)=>`<button type="button" id="pick-${a.key}-${i}" data-act="say" data-arg="${a.key}" data-pick="${esc(o)}" data-text="${esc(`${a.name}: ${o}.`)}" data-hint="${note(o)}" aria-pressed="${on===o}">${esc(o)}</button>`).join('')}</div>`:'';
+const next=then?`<div class="then"><p>${esc(then.then)}</p>${then.file?attach(a,'alt',esc(then.file)):''}</div>`:'';
+const hint=`<p class="hint" role="status">${ui.hint[a.key]?HINT[ui.hint[a.key]]:''}</p>`;
+const skip=a.optional?say(a,'txt','Skip for now',`${a.name}: skip it for ${a.step?'now':'this test'}.`,'choice','skip'):'';
+const more=a.forward?copy('txt','Copy note for a teammate',a.forward,'fwd-'+a.key):'';
+const extra=(later.length?`<div class="ifs">${later.map(x=>`<div><h4>${esc(x.if)}</h4><p>${esc(x.then)}</p></div>`).join('')}</div>`:'')+(a.then?`<p>${esc(a.then.detail)}</p>`:'')+(a.tip&&!a.check?`<p>${esc(a.tip)}</p>`:'');
+const help=a.check?`<details class="how" data-fold="how-${a.key}" ${ui.open.has('how-'+a.key)?'open':''}><summary>How to check in ${esc(a.check[0])}</summary><div class="guide"><div class="path">${a.check.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${a.tip?`<p>${esc(a.tip)}</p>`:''}</div></details>`:'';
+const ask=quick&&!a.optional?`<span class="ask-ai">Not sure? ${say(a,'lnk','Ask Justin AI',`${a.name}: we're not sure how to answer "${a.question}" Can you help us check?`,'help','help')}</span>`:'';
+const foot=quick?`${next}${hint}${help||ask?`<div class="aid">${help}${ask}</div>`:''}${extra?`<div class="extra">${extra}</div>`:''}${skip||more?`<div class="acts">${skip}${more}</div>`:''}`
+:a.step?`${a.tip?`<p>${esc(a.tip)}</p>`:''}<div class="acts">${say(a,'alt',"Tell us it's done",`${a.name}: this is done.`,'done')}${skip}${more}</div>${hint}`
+:`${b.guide?`<details data-id="${a.key}" ${ui.shut.has(a.key)?'':'open'}><summary>${b.name}</summary><div class="guide">${b.guide}</div></details>`:''}
+<div class="acts">${b.acts}${skip}${AGENT?copy('txt',icon('copy')+'Copy AI prompt',prompt(m,[a]),'prompt-'+a.key):''}${more}</div>
+${hint}`;
+return `<article class="card" id="card-${a.key}"><div class="hd"><h3>${esc(a.name)}</h3><span class="tag">${icon(a.type)}${esc(typeOf(a))}</span><span class="tag ${a.optional?'':'req'}">${a.need}</span>${tone(a.optional||a.type==='connect'&&a.state!=='bad'||a.type==='upload'?'off':'warn',status(a))}</div>
+${w?`<p class="why">${esc(w)}</p>`:''}${a.step?`<p class="body">${esc(a.question)}</p>`:b.before||''}${pick}${foot}</article>`};
+// Optional items stay folded while something is required, so that one does not wait for the others.
+const foldView=(list,m)=>{const names=list.map(a=>esc(a.step||(a.then?a.then.name:a.name))).join(' · ');
+return `<details class="fold" data-fold="optional" ${ui.open.has('optional')?'open':''}><summary><b>${plural(list.length,'optional item')}</b> — ${m.hero.stage==='results'||one(m.page,'hold')?'you can skip '+(list.length>1?'these':'this'):"won't delay your test design"} <span>(${names})</span></summary>${list.map(a=>cardView(a,m)).join('')}</details>`};
+const asksView=m=>{const fold=m.must&&m.nice,first=fold?m.asks.filter(a=>!a.optional||a.state==='ok'):m.asks,rest=fold?m.todo.filter(a=>a.optional):[];
+return `<section><h2>What we need from you</h2>${(fold?m.must:m.todo.length)>1?'<p class="lead">You can do them in any order.</p>':''}${m.asks.length?first.map(a=>cardView(a,m)).join('')+(rest.length?foldView(rest,m):''):`<div class="none">${icon('good')}<p>${m.hero.asked_elsewhere||one(m.page,'hold')?"Nothing to send here for now. We'll post here if that changes.":"We have what we need for now. We'll post here if that changes."}</p></div>`}</section>`};
 
 const holdView=s=>`<section class="hold"><h2>${esc(s.title)}</h2><p>${esc(s.detail)}</p><p><b>${s.waiting_on==='us'?"We're on it. Nothing needed from you for this.":'This one is with your team.'}</b></p></section>`;
 const readyView=m=>{const s=one(m.page,'measure');if(!s)return'';const hold=one(m.page,'hold'),us=[],you=[];
 for(const w of s.waiting)(w.on?w.on==='you':/^waiting on you\b/i.test(w.detail)||!/^waiting on us\b/i.test(w.detail)&&hold&&hold.waiting_on==='you'?1:0)?you.push(w):us.push(w);
 const strip=t=>{const x=t.replace(/^waiting on (us|you)\b[^.]*\.\s*/i,'');return x.charAt(0).toUpperCase()+x.slice(1)};
 const col=(cls,title,sub,list,none='Nothing right now.')=>`<div>${tone(cls,title)}<p class="sub">${sub}</p><ul>${list.length?list.map(x=>`<li><b>${esc(x.name)}</b><span>${esc(strip(x.detail))}</span></li>`).join(''):`<li><span>${none}</span></li>`}</ul></div>`;
-return `<section class="band tint"><div class="in"><h2>Measurement readiness</h2><div class="three">${col('good','Ready to measure','We have the data for this.',s.ready,'Nothing yet.')}${col('us','Waiting on WorkMagic','No action needed from you.',us)}${col('warn','Waiting on you',"What's still open on your side.",you)}</div></div></section>`};
+return `<section class="band tint"><div class="in"><h2>Measurement readiness</h2>${restOf(m)?`<p class="lead">${esc(restOf(m))}</p>`:''}<div class="three">${col('good','Ready to measure','We have the data for this.',s.ready,'Nothing yet.')}${col('us','Waiting on WorkMagic','No action needed from you.',us)}${col('warn','Waiting on you',"What's still open on your side.",you)}</div></div></section>`};
 const timeView=s=>`<section class="band"><div class="in"><h2>What happens next</h2><ol class="next">${[['Test design','We check the data, design the test and send it to you to approve.'],[`${Number(s.live_days)} days live`,'The test runs in the selected areas.'],[`${Number(s.cooldown_days)}-day cooldown`,'We count sales that arrive after the test ends.'],['Results','We analyze the data and walk you through the findings.']].map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ol></div></section>`;
 const sourceView=m=>{const c=one(m.page,'contact');return `<section class="band"><div class="in">${m.rows.length?`<h2>Data sources status</h2>${m.page.checked?'<p class="lead">Dates and connections were checked when you opened this page.</p>':''}<ul class="src">${m.rows.map(r=>`<li><b>${esc(r.name)}</b>${tone(r.st,r.label)}<p>${esc(r.note)}</p></li>`).join('')}</ul>`:''}${c?`<p class="foot">Questions? Post them in ${esc(c.where)}, or contact ${esc(c.name)}.</p>`:''}</div></section>`};
+// One customer's own arrangement of the page, in page.design. Everything in it is optional:
+// title, hero: 'slim' or 'full', look: a color set, layout: the parts to show in their order (a part of the page, or the id
+// of a block), fold: the parts that start closed, blocks: {id: block}. Text is only ever shown as text. What this
+// version of the page does not know is left out.
+const LOOKS=['violet','blue','green','slate'];
+const BUTTON={link:(b,k,c)=>OURS.test(b.url||'')?link(`btn ${c}`,b.url,esc(b.label)):'',
+reply:(b,k,c)=>say({key:k},c,esc(b.label),b.text||b.label,'answer'),
+attach:(b,k,c)=>say({key:k},c,esc(b.label),b.text||'Here is our file.','file','file'),
+copy:(b,k,c)=>copy(c,esc(b.label),b.text||'','copy-'+k)};
+const buttonsOf=(x,id)=>{const list=(x.buttons||[]).map((b,i)=>{const k=`${id}-${i}`;return (BUTTON[b.action]||(()=>''))(b,k,i?'alt':'')+(ui.hint[k]?`<p class="hint" role="status">${HINT[ui.hint[k]]}</p>`:'')}).join('');return list?`<div class="acts">${list}</div>`:''};
+const paras=t=>String(t||'').split(/\n{2,}|\n/).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('');
+const BLOCK={text:x=>paras(x.text),
+steps:x=>`<ol class="steps">${(x.items||[]).map(i=>`<li><b>${esc(i.title)}</b>${paras(i.text)}</li>`).join('')}</ol>`,
+table:x=>`<div class="tbl"><table><thead><tr>${(x.columns||[]).map(c=>`<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${(x.rows||[]).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,
+callout:x=>paras(x.text),
+cards:(x,id)=>`<div class="tiles">${(x.items||[]).map((i,n)=>`<div><b>${esc(i.title)}</b>${paras(i.text)}${buttonsOf(i,`${id}_${n}`)}</div>`).join('')}</div>`,
+stats:x=>`<div class="stats">${(x.items||[]).map(i=>`<div><b>${esc(i.value)}</b><span>${esc(i.label)}</span></div>`).join('')}</div>`,
+checks:x=>`<ul class="checks">${(x.items||[]).map(i=>`<li class="${i.done?'done':''}">${icon(i.done?'good':'off')}<div><b>${esc(i.title)}</b>${paras(i.text)}</div></li>`).join('')}</ul>`};
+const blockView=(x,id)=>{const draw=x&&BLOCK[x.type];if(!draw)return'';const body=draw(x,'b-'+id)+buttonsOf(x,'b-'+id);
+return x.type==='callout'?`<section class="callout ${['good','warn'].includes(x.tone)?x.tone:'info'}">${x.title?`<h2>${esc(x.title)}</h2>`:''}${body}</section>`:`<section>${x.title?`<h2>${esc(x.title)}</h2>`:''}${x.intro?`<p class="lead">${esc(x.intro)}</p>`:''}${body}</section>`};
+const layoutView=m=>{const p=m.page,d=p.design,hold=one(p,'hold'),time=one(p,'timeline'),c=one(p,'contact'),blocks=d.blocks||{},folded=new Set(d.fold||[]);
+const inner=h=>h.replace(/^<section class="band[^"]*"><div class="in">/,'').replace(/<\/div><\/section>$/,'');
+const parts={hold:()=>hold?holdView(hold):'',asks:()=>asksView(m),readiness:()=>inner(readyView(m)),sources:()=>m.rows.length?inner(sourceView({...m,page:{...p,sections:p.sections.filter(s=>s.type!=='contact')}})):'',timeline:()=>time?inner(timeView(time)):''};
+const order=[...new Set(d.layout)].filter(k=>Object.hasOwn(parts,k)||Object.hasOwn(blocks,k));
+// What the customer has to do, and a stop, are never lost to a layout.
+if(!order.includes('asks')&&m.todo.length)order.unshift('asks');if(!order.includes('hold')&&hold)order.unshift('hold');
+const shown=order.map(k=>{const own=Object.hasOwn(blocks,k),html=own?blockView(blocks[k],k):parts[k]();if(!html)return'';
+const name=own?blocks[k].title:{readiness:'Measurement readiness',sources:'Data sources status',timeline:'What happens next'}[k];
+const body=folded.has(k)&&name?`<details class="fold part" data-fold="part-${esc(k)}" ${ui.open.has('part-'+k)?'open':''}><summary><b>${esc(name)}</b></summary><div>${html}</div></details>`:html;
+return `<div class="band part${k==='readiness'&&!folded.has(k)||own&&blocks[k].shade?' tint':''}"><div class="in">${body}</div></div>`}).join('');
+return `${heroView(m)}<main class="own">${shown}${c?`<div class="band part"><div class="in"><p class="foot">Questions? Post them in ${esc(c.where)}, or contact ${esc(c.name)}.</p></div></div>`:''}</main>`};
 const view=p=>{if(p.selfServe?.layout==='self_serve_v2')return selfServeView(p);const m=model(p),hold=one(p,'hold'),time=one(p,'timeline');
-return `${heroView(m)}<main><div class="band"><div class="in">${hold?holdView(hold):''}${asksView(m)}</div></div>${readyView(m)}${sourceView(m)}${time?timeView(time):''}</main>`};
+if(p.design?.layout?.length)return layoutView(m);
+return `${heroView(m)}<main><div class="band"><div class="in">${AGENT?agentView(m):''}${hold?holdView(hold):''}${asksView(m)}</div></div>${readyView(m)}${sourceView(m)}${time?timeView(time):''}</main>`};
 // Show the page only when its data is complete, its buttons lead to WorkMagic and its query fields are plain.
 const canon=v=>Array.isArray(v)?`[${v.map(canon).join(',')}]`:v&&typeof v==='object'?`{${Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canon(v[k])).join(',')}}`:JSON.stringify(v);
 const crc=t=>{let c=-1;for(const b of new TextEncoder().encode(t)){c^=b;for(let i=0;i<8;i++)c=c>>>1^(c&1?0xEDB88320:0)}return((c^-1)>>>0).toString(16).padStart(8,'0')};
@@ -356,9 +479,9 @@ const fits=(v,shape)=>!v||typeof v==='string'&&shape.test(v);
 const raw=$('page-data').textContent.trim();
 const filled=raw.startsWith('{');
 let page=null,why='';
-if(filled)try{const d=JSON.parse(raw);if(items(d.page,'ask').some(it=>it.link&&!OURS.test(it.link)))why='A link on the page does not lead to workmagic.io.';else if(!fits(d.page.as_of,DAY)||[...items(d.page,'received'),...items(d.page,'ask')].some(it=>!fits(it.platform,PLATFORM)||!fits(it.start,DAY)))why='A platform or date in the page data has the wrong format.';else if(crc(canon(d.page))===d.sum)page=d.page;else why='Page data does not match its checksum. Copy the data block again, character for character.'}catch(e){why='Page data is not valid JSON. Copy the data block again, character for character.'}
+if(filled)try{const d=JSON.parse(raw);if(items(d.page,'ask').some(it=>it.link&&!OURS.test(it.link)))why='A link on the page does not lead to workmagic.io.';else if(!fits(d.page.updated,/^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/))why='The time in the page data has the wrong format.';else if(!fits(d.page.as_of,DAY)||[...items(d.page,'received'),...items(d.page,'ask')].some(it=>!fits(it.platform,PLATFORM)||!fits(it.start,DAY)))why='A platform or date in the page data has the wrong format.';else if(crc(canon(d.page))===d.sum)page=d.page;else why='Page data does not match its checksum. Copy the data block again, character for character.'}catch(e){why='Page data is not valid JSON. Copy the data block again, character for character.'}
 const day=86400000,iso=t=>new Date(t).toISOString().slice(0,10),at=v=>Date.parse(v+'T00:00:00Z');
-const show=p=>{document.title=`${p.customer} data checklist`;$('page').innerHTML=view(p)};
+const show=p=>{const look=p.design?.look,root=document.documentElement;if(root){if(LOOKS.includes(look))root.dataset.look=look;else delete root.dataset.look}document.title=`${p.customer} data checklist`;$('page').innerHTML=view(p)};
 // Refresh dates and connections from the team's own account.
 const ask=async(tool,input)=>{const r=await window.agents.query(tool,input);return typeof r==='string'?JSON.parse(r):r};
 const lastDates=async(live,keys,from)=>{const r=await ask('wm-database-query-run',{tenantId:live.tenant,ctx:page.as_of+'T00:00:00Z',sql:`SELECT sales_platform, MAX(event_date) AS last_date FROM dws_view_copilot_sales_channel_daily_latest WHERE event_date >= '${from}' AND sales_platform IN (${keys.map(k=>`'${k}'`).join(', ')}) GROUP BY sales_platform`});
@@ -405,13 +528,14 @@ const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.css
 document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok};
 const fill=async(text,attach,slot)=>{try{await window.agents.draft({text,attach,slot});return true}catch(e){return false}};
 const again=()=>{last='';draw()};
-const ACT={async say(b){const {arg,text,hint,pick}=b.dataset;const ok=await fill(text,hint==='file',`${arg}:${hint}`)?'sent'+hint:await put(text)?hint:'blocked';ui.hint[arg]=ok;if(pick)ui.pick[arg]=pick;if(!ok.startsWith('sent'))b.focus({preventScroll:true});again()}};
+const ACT={setup(){ui.setup=!ui.setup;again()},tool(b){ui.tool=b.dataset.arg;again()},
+async say(b){const {arg,text,hint,pick}=b.dataset;const ok=await fill(text,hint==='file',`${arg}:${['done','help'].includes(hint)?'choice':hint}`)?'sent'+hint:await put(text)?hint:'blocked';ui.hint[arg]=ok;if(pick)ui.pick[arg]=pick;else if(hint==='help'||hint==='choice')delete ui.pick[arg];if(!ok.startsWith('sent'))b.focus({preventScroll:true});again()}};
 const names=new WeakMap();
 document.addEventListener('click',async ev=>{const b=ev.target.closest('button[data-copy],button[data-act]');if(!b||!page)return;
 if(b.dataset.act)return ACT[b.dataset.act](b);
 if(!names.has(b))names.set(b,b.innerHTML);
 b.textContent=await put(b.dataset.copy)?'Copied':'Copy blocked by browser';setTimeout(()=>{b.innerHTML=names.get(b)},2200)});
-$('page').addEventListener('toggle',ev=>{const id=ev.target.dataset.id;if(id)ev.target.open?ui.shut.delete(id):ui.shut.add(id)},true);
+$('page').addEventListener('toggle',ev=>{const id=ev.target.dataset.id,fold=ev.target.dataset.fold;if(fold)ev.target.open?ui.open.add(fold):ui.open.delete(fold);if(id)ev.target.open?ui.shut.delete(id):ui.shut.add(id)},true);
 // Self-serve v2 uses the very same approved questions, files and connection flow.
 // Figures here are display values supplied by the trusted reporting job.
 const reportUI={group:'all',expanded:false,details:new Set()};
