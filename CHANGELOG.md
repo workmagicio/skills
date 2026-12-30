@@ -2,6 +2,10 @@
 
 Customer-facing changes to WorkMagic Public Skills, newest first.
 
+## 1.0.20261230115310 (2026-12-30)
+
+- Self-serve data checklists can now show spend trends, differences in reporting coverage and next steps. You can draft a reply in Ask Justin AI and review it before sending.
+
 ## 1.0.20261230082453 (2026-12-30)
 
 - The checklist page no longer shifts when you answer a second item, and its hints read correctly on a phone.

@@ -118,6 +118,131 @@ summary{padding:12px 18px;font-size:15px;font-weight:600;cursor:pointer;border-r
 @container(max-width:760px){.next{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{.acts,.agent{display:none}.hero{background:none;color:#000}.hero p{color:#000}}
 </style>
+<style id="self-serve-styles">
+/* Self-serve report. The host owns the toolbar and the conversation. */
+.ss-report{--accent:light-dark(#6635ec,#bda6ff);--pill:light-dark(#f2edff,#302545);--panel:light-dark(#f8f7fc,#1b1826);--edge:light-dark(#e3e0ec,#393446);--sub:light-dark(#555163,#c9c5d5);--bar:light-dark(#d4c8fa,#5d4c88);--tide:light-dark(#087754,#85e8c4);--wash:light-dark(#e1f7ef,#183b33);--amber:light-dark(#995305,#f5c381);--sand:light-dark(#fff5e6,#392b1d);--hair:light-dark(#efedf3,#302b3b);max-width:912px;margin:auto;padding:clamp(24px,3.4cqw,44px) clamp(18px,4.4cqw,46px) clamp(25px,5cqw,64px);overflow-wrap:anywhere;line-height:1.5;color:var(--ink);font-variant-numeric:tabular-nums}
+.ss-report *{box-sizing:border-box}
+.ss-report h1{font-size:clamp(31px,4.15cqw,44px);font-weight:740;letter-spacing:-.041em;line-height:1.065;margin:9px 0 16px;max-width:30ch;text-wrap:pretty}
+.ss-report h2,.ss-report h3{letter-spacing:-.02em}
+.ss-report p{max-width:none}
+.ss-top,.ss-line,.ss-question,.ss-footer,.ss-head,.ss-sources summary,.ss-source,.ss-space{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px 14px}
+.ss-top{font-size:14px;font-weight:520;color:var(--sub)}
+.ss-mode{color:var(--accent);font-weight:690;letter-spacing:-.01em}
+.ss-label{display:inline-flex;align-items:center;gap:7px;border-radius:20px;padding:3px 11px;font-size:14px;font-weight:640;background:var(--pill);color:var(--accent)}
+.ss-report .positive{color:var(--tide);background:var(--wash)}
+.ss-report .caution{color:var(--amber);background:var(--sand)}
+.ss-report .ss-summary{color:var(--sub);font-size:clamp(16px,1.74cqw,18px);line-height:1.55;text-wrap:pretty}
+.ss-graph,.ss-card,.ss-stat,.ss-mix{border-radius:16px;border:1px solid var(--edge);padding:clamp(14px,2.25cqw,23px)}
+.ss-graph,.ss-mix{background:var(--panel);margin:25px 0 0}
+.ss-head{font-size:14px;line-height:1.38}
+.ss-head>span{color:var(--sub);display:inline-flex;align-items:center;gap:7px}
+.ss-head>span:before{content:"";width:22px;border-top:2px dashed var(--accent);opacity:.55}
+.ss-bars{position:relative;display:flex;align-items:stretch;gap:clamp(2px,.48cqw,6px);height:clamp(88px,13cqw,141px);margin:43px 0 17px}
+.ss-bars .avg{position:absolute;left:0;right:0;bottom:var(--h);border-top:2px dashed var(--accent);opacity:.48}
+.ss-bar{position:relative;flex:1;display:flex;align-items:flex-end;justify-content:center;outline-offset:1px;border-radius:4px}
+.ss-bar i{width:100%;height:var(--h);background:var(--bar);border-radius:5px 5px 1px 1px;min-height:2px}
+.ss-bar.em i{background:var(--accent)}
+.ss-bar.missing i{height:100%;border:1px dashed var(--edge);background:repeating-linear-gradient(-55deg,transparent,transparent 5px,var(--edge) 5px,var(--edge) 7px)}
+.ss-bar.missing:after{content:"?";position:absolute;top:38%;font-weight:680;color:var(--sub)}
+.ss-bar small{position:absolute;top:100%;padding-top:5px;font-size:12px;color:var(--sub);white-space:nowrap}
+.ss-bar.em small{color:var(--accent);font-weight:720}
+.ss-bar b{position:absolute;bottom:calc(var(--h) + 7px);padding:2px 8px;border-radius:6px;background:var(--btn);color:#fff;font-size:13px;white-space:nowrap;z-index:1;max-width:185px;overflow:hidden;text-overflow:ellipsis;display:none}
+.ss-bar.em b,.ss-bar:is(:hover,:focus) b{display:block}
+.ss-bar:is(:hover,:focus) b{z-index:3;background:var(--ink);color:var(--page)}
+.ss-bars:has(.ss-bar:is(:hover,:focus)) .em:not(:hover,:focus) b{display:none}
+.ss-bar.left b{left:0}.ss-bar.right b{right:0}
+.ss-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(207px,100%),1fr));gap:14px;margin-top:23px}
+.ss-stat{display:flex;flex-direction:column;gap:8px}
+.ss-stat strong{font-size:15px;color:var(--sub);font-weight:570}
+.ss-stat>b{font-size:clamp(24px,3.18cqw,34px);line-height:1.12;letter-spacing:-.04em;margin-bottom:12px}
+.ss-stat .ss-meter:first-of-type{margin-top:auto}
+.ss-stat:last-child:nth-child(3){background:var(--sand);border-color:color-mix(in srgb,var(--amber) 20%,var(--edge));color:var(--amber)}
+.ss-meter{display:grid;grid-template-columns:minmax(55px,auto) minmax(30px,1fr) auto;align-items:center;gap:8px;font-size:13px}
+.ss-meter span{color:var(--sub)}
+.ss-meter i{display:block;border-radius:4px;height:9px;background:var(--accent);width:var(--w)}
+.ss-meter:first-of-type i{opacity:.34}
+.ss-stat:nth-child(3) i{background:var(--amber)}.ss-meter i.absent{background:none;border:1px dashed var(--sub)}
+.ss-mix .ss-meter{grid-template-columns:minmax(94px,23%) 1fr minmax(80px,auto) minmax(40px,auto);padding-top:16px;gap:14px;font-size:14px}
+.ss-mix .ss-meter i{height:13px;opacity:1}.ss-mix .ss-meter~.ss-meter i{background:color-mix(in srgb,var(--accent) 65%,var(--bar))}
+.ss-mix small{color:var(--sub);text-align:right;font-weight:570}
+.ss-report .ss-note{margin-top:10px;color:var(--sub);font-size:13px}
+.ss-steps{margin-top:29px}
+.ss-steps>h2{font-size:14px;font-weight:680;color:var(--sub);letter-spacing:0;margin-bottom:10px}
+.ss-card{margin-top:12px;background:var(--page)}
+.ss-card h3,.ss-question strong{font-size:clamp(17px,2cqw,20px);line-height:1.32;letter-spacing:-.017em;font-weight:670}
+.ss-card .ss-meta,.ss-instruction{font-size:13px;color:var(--sub)}
+.ss-instruction{display:inline-flex;align-items:center;gap:6px}
+.ss-card .ss-why,.ss-state p{margin:8px 0 0;color:var(--sub);font-size:15px}
+.ss-card .ss-actions,.ss-choices,.ss-tabs,.ss-stack{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.ss-card .ss-actions,.ss-choices{margin-top:15px}
+.ss-report .btn{min-height:42px;padding:10px 16px;border-radius:9px;font-size:15px;font-weight:610}
+.ss-report .btn.alt,.ss-report .ss-option{border:1px solid var(--edge);color:var(--ink);background:var(--page)}
+.ss-report .btn.alt:hover,.ss-report .ss-option:is(:hover,[aria-pressed=true]){border-color:var(--accent);color:var(--accent);background:var(--pill)}
+.ss-card .ss-link,.ss-report .ss-toggle{border:0;background:none;color:var(--accent);padding:6px 2px;font-weight:560;font-size:14px}
+.ss-card details{padding-top:12px}
+.ss-card summary{color:var(--sub);font-size:14px;cursor:pointer}
+.ss-card .guide{font-size:14px;margin-top:10px}
+.ss-card .hint{min-height:0;margin:0;color:var(--accent);font-size:14px}
+.ss-card .hint:not(:empty){margin-top:12px}
+.ss-state{padding:16px 19px;background:var(--panel);border-radius:13px;margin-top:21px;border-left:3px solid var(--accent)}
+.ss-state b{display:flex;gap:8px;align-items:center;font-size:16px}
+.ss-sources,.ss-footer{border-top:1px solid var(--edge);padding-top:21px;margin-top:28px}
+.ss-sources h2{font-size:22px;margin:0}.ss-sources h3{margin-top:18px;font-size:15px}
+.ss-sources .ss-space>span,.ss-source small,.ss-footer{font-size:14px;color:var(--sub)}
+.ss-tabs{margin:15px 0 6px;gap:7px}
+.ss-tabs button{border:0;color:var(--sub);background:var(--panel);padding:7px 12px;border-radius:9px;font-size:14px;font-weight:560}
+.ss-tabs button[aria-pressed=true]{color:var(--accent);background:var(--pill)}
+.ss-source{padding:13px 0;border-bottom:1px solid var(--hair);font-size:15px}
+.ss-source b{font-weight:600}.ss-source small{display:block;margin-top:3px}.ss-source>span:first-child{flex:1 1 215px}
+.ss-source a,.ss-footer a{color:var(--accent);font-weight:600}
+.ss-source:last-child{border:0}.ss-stack{gap:10px 16px;font-size:14px;color:var(--sub)}
+.ss-token{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:560}
+.ss-token .i{color:var(--tide);width:17px;height:17px}
+.ss-token.warn .i{color:var(--amber)}.ss-token.quiet .i{color:var(--sub)}
+.ss-source .ss-token{font-size:14px}
+.ss-footer{justify-content:flex-start;gap:12px 22px}
+.ss-report .ss-empty{margin:14px 0;color:var(--sub);font-size:15px}
+.ss-report .ss-step-links{padding:12px 0 0}
+@container (max-width:660px){
+.ss-report{padding-top:23px}
+.ss-report h1{max-width:none;font-size:clamp(28px,6.5cqw,36px)}
+.ss-stat-grid{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ss-stat:last-child:nth-child(odd){grid-column:1/-1}
+.ss-mix .ss-meter{grid-template-columns:1fr auto auto;gap:6px 12px}
+.ss-mix .ss-meter i{grid-column:1/-1;grid-row:2;height:7px}
+.ss-bars{margin-top:39px}.ss-bars small{font-size:11px}
+.ss-bar b{font-size:12px;padding:2px 5px}
+.ss-bar i{border-radius:3px 3px 1px 1px}
+.ss-bar:nth-last-child(n+5):nth-child(-n+4) b{left:0}.ss-bar:nth-last-child(-n+4) b{right:0;left:auto}
+.ss-top{font-size:13px;gap:7px 9px}
+.ss-choices .btn{font-size:14px;min-height:44px}
+}
+@container (max-width:480px){
+.ss-report .ss-stat-grid{grid-template-columns:1fr}
+.ss-choices{align-items:stretch;flex-direction:column}
+.ss-choices .btn{justify-content:flex-start;text-align:left}
+.ss-bar:nth-child(even):not(.em,:last-child) small{display:none}
+.ss-graph .ss-head{font-size:13px}
+.ss-bar b{max-width:118px}
+.ss-report .btn{min-height:44px}
+.ss-tabs button{font-size:13px;padding:9px 10px}
+}
+.ss-report .ss-context{font-size:16px;margin:20px 0 0;line-height:1.55;color:var(--sub)}
+.ss-report .hold{margin-top:20px}.ss-report .band{padding:20px;margin-top:24px;border-radius:14px}
+.ss-report .ss-card:target{outline:2px solid var(--accent);outline-offset:3px}
+.ss-report .ss-actions .btn.txt{font-size:14px;padding:4px 1px;min-height:32px}
+.ss-report .ss-choices+.ss-actions{margin-top:5px}
+.ss-report .ss-graph{margin-left:0;margin-right:0}
+/* Keep equal units on equal tracks even when labels or currency lengths differ. */
+.ss-stat{display:grid;grid-template-columns:minmax(0,1fr) minmax(35px,1fr) minmax(0,1.18fr);grid-template-rows:auto 1fr auto auto;gap:9px}
+.ss-stat>strong,.ss-stat>b,.ss-stat .ss-meter{grid-column:1/-1}
+.ss-stat .ss-meter{grid-template-columns:subgrid;font-size:12px}
+.ss-stat .ss-meter b{text-align:right}
+.ss-stat .ss-meter:first-of-type{margin-top:0}
+.ss-report h1{text-wrap:balance}
+.ss-graph .ss-bars .ss-bar b{font-variant-numeric:tabular-nums}
+@container (max-width:480px){.ss-report .ss-meter{font-size:13px}.ss-report .ss-mix .ss-meter{grid-template-columns:1fr auto}.ss-mix .ss-meter small:empty{display:none}}
+</style>
 </head>
 <body class="customer">
 <div id="page"><header class="band hero"><div class="in"><h1>This page is being updated</h1><p>Please check back in a few minutes.</p></div></header></div>
@@ -252,7 +377,7 @@ const col=(cls,title,sub,list,none='Nothing right now.')=>`<div>${tone(cls,title
 return `<section class="band tint"><div class="in"><h2>Measurement readiness</h2><div class="three">${col('good','Ready to measure','We have the data for this.',s.ready,'Nothing yet.')}${col('us','Waiting on WorkMagic','No action needed from you.',us)}${col('warn','Waiting on you',"What's still open on your side.",you)}</div></div></section>`};
 const timeView=s=>`<section class="band"><div class="in"><h2>What happens next</h2><ol class="next">${[['Test design','We check the data, design the test and send it to you to approve.'],[`${Number(s.live_days)} days live`,'The test runs in the selected areas.'],[`${Number(s.cooldown_days)}-day cooldown`,'We count sales that arrive after the test ends.'],['Results','We analyze the data and walk you through the findings.']].map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ol></div></section>`;
 const sourceView=m=>{const c=one(m.page,'contact');return `<section class="band"><div class="in">${m.rows.length?`<h2>Data sources status</h2>${m.page.checked?'<p class="lead">Dates and connections were checked when you opened this page.</p>':''}<ul class="src">${m.rows.map(r=>`<li><b>${esc(r.name)}</b>${tone(r.st,r.label)}<p>${esc(r.note)}</p></li>`).join('')}</ul>`:''}${c?`<p class="foot">Questions? Post them in ${esc(c.where)}, or contact ${esc(c.name)}.</p>`:''}</div></section>`};
-const view=p=>{const m=model(p),hold=one(p,'hold'),time=one(p,'timeline');
+const view=p=>{if(p.selfServe?.layout==='self_serve_v2')return selfServeView(p);const m=model(p),hold=one(p,'hold'),time=one(p,'timeline');
 return `${heroView(m)}<main><div class="band"><div class="in">${agentView(m)}${hold?holdView(hold):''}${asksView(m)}</div></div>${readyView(m)}${sourceView(m)}${time?timeView(time):''}</main>`};
 // Show the page only when its data is complete, its buttons lead to WorkMagic and its query fields are plain.
 const canon=v=>Array.isArray(v)?`[${v.map(canon).join(',')}]`:v&&typeof v==='object'?`{${Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canon(v[k])).join(',')}}`:JSON.stringify(v);
@@ -321,6 +446,128 @@ if(b.dataset.act)return ACT[b.dataset.act](b);
 if(!names.has(b))names.set(b,b.innerHTML);
 b.textContent=await put(b.dataset.copy)?'Copied':'Copy blocked by browser';setTimeout(()=>{b.innerHTML=names.get(b)},2200)});
 $('page').addEventListener('toggle',ev=>{const id=ev.target.dataset.id;if(id)ev.target.open?ui.shut.delete(id):ui.shut.add(id)},true);
+// Self-serve v2 uses the very same approved questions, files and connection flow.
+// Figures here are display values supplied by the trusted reporting job.
+const reportUI={group:'all',expanded:false,details:new Set()};
+const ssMeter=(row,mix=false)=>`<div class="ss-meter"><span>${esc(row.label==="14-day daily median"?"Median":row.label)}</span><i aria-hidden="true" class="${row.width===null?'absent':''}" style="--w:${row.width===null?100:percent(row.width)}%"></i><b>${esc(row.value)}</b>${mix?`<small>${esc(row.delta)}</small>`:''}</div>`;
+const percent=n=>Number.isFinite(n)?Math.max(0,Math.min(n,100)):0;
+function ssGraph(chart){
+  const cells=chart.points.map((p,i)=>{
+    const missing=p.height===null;
+    const hint=missing?'No record':p.value;
+    const edge=i<chart.points.length*.23?'left':i>=chart.points.length*.77?'right':'';
+    return `<div class="ss-bar ${edge}${missing?' missing':p.highlight?' em':''}" style="--h:${percent(p.height)}%" role="img" tabindex="0" aria-label="${esc(p.label)} · ${esc(hint)}"><i></i><b>${esc(hint)}</b><small>${esc(p.label)}</small></div>`;
+  }).join('');
+  return `<figure class="ss-graph"><figcaption class="ss-head"><strong>${esc(chart.label)}</strong>${chart.baseline?`<span>${esc(chart.baseline)}</span>`:''}</figcaption>
+  <div class="ss-bars">${chart.baseline?`<div class="avg" style="--h:${percent(chart.level)}%" aria-hidden="true"></div>`:''}${cells}</div></figure>`;
+}
+function ssVisual(v){
+  if(v.chart)return ssGraph(v.chart);
+  if(v.metrics?.length)return `<div class="ss-stat-grid">${v.metrics.map(metric=>`<div class="ss-stat"><strong>${esc(metric.label)}</strong><b>${esc(metric.value)}</b>${metric.rows.map(r=>ssMeter(r)).join('')}</div>`).join('')}</div>`;
+  if(v.mix?.length)return `<section class="ss-mix"><div class="ss-head"><strong>Ad spend by channel</strong></div>${v.mix.map(r=>ssMeter(r,true)).join('')}</section>`;
+  return '';
+}
+const ssMode={discovery:'What we noticed',gap:'Quick check',comparison:'New insight',stable:'Spending overview',issues:'Data check',guidance:'Your next comparison'};
+const ssStatus={ready:'Ready',connected:'Connected',attention:'Needs attention',recommended:'Suggested',unknown:'Not verified',paused:'Paused',syncing:'Syncing',not_used:'Not used'};
+const ssPhase={answered:['Answer received','We’ve recorded your selection. It doesn’t connect a source or supply orders.'],syncing:['Connection established','We’re waiting for records to sync before comparing the dates.'],checking:['Data received','We’re checking the records before updating the comparison.'],not_used:['Source excluded','We’ll leave this source out of the comparison.']};
+const ssKind=row=>row.status==='recommended'?'suggested':['ready','connected'].includes(row.status)?'ready':['attention','unknown'].includes(row.status)?'attention':'other';
+function ssToken(row,text){
+  const kind=ssKind(row),cls=kind==='attention'?'warn':kind==='ready'?'':'quiet';
+  return `<span class="ss-token ${cls}">${icon(kind==='ready'?'good':kind==='attention'?'warn':'off')}${esc(text)}</span>`;
+}
+function ssSources(rows,asks){
+  if(!rows.length)return '';
+  const groups=[['attention','Needs attention'],['ready','Available'],['suggested','Suggested'],['other','Other sources']];
+  const buckets=groups.map(([key,title])=>({key,title,items:rows.filter(r=>ssKind(r)===key)}));
+  if(rows.length<=3&&!buckets[0].items.length&&!rows.some(r=>r.detail||ssKind(r)==='other')){
+    return `<footer class="ss-footer">${buckets.filter(g=>g.items.length).map(g=>`<div class="ss-stack"><span>${g.title}</span>${g.items.map(r=>ssToken(r,r.name)).join('')}</div>`).join('')}</footer>`;
+  }
+  const attrs=(key,txt,n)=>`<button type="button" id="sources-${key}" data-ss-filter="${key}" aria-pressed="${reportUI.group===key}">${txt} ${n}</button>`;
+  const directoryRow=row=>{
+    const act=asks.find(a=>a.name.toLowerCase()===row.name.toLowerCase()&&a.state!=='ok');
+    const nav=act?`<a href="#ss-${act.key}">${act.type==='connect'?'Settings':act.type==='question'?'Answer':'Review'}</a>`:'';
+    return `<div class="ss-source"><span><b>${esc(row.name)}</b>${row.detail?`<small>${esc(row.detail)}</small>`:''}</span>${ssToken(row,ssStatus[row.status])}${nav}</div>`;
+  };
+  const tabs=rows.length>3?`<div class="ss-tabs" role="group" aria-label="Filter data sources">${attrs('all','All',rows.length)}${buckets.filter(g=>g.items.length).map(g=>attrs(g.key,g.title,g.items.length)).join('')}</div>`:'';
+  const lists=buckets.filter(g=>g.items.length&&(reportUI.group==='all'||reportUI.group===g.key)).map(g=>{
+    const more=g.key==='ready'&&g.items.length>3;
+    const show=more&&!reportUI.expanded?g.items.slice(0,3):g.items;
+    return `<section><h3>${g.title}</h3>${show.map(directoryRow).join('')}${more?`<button type="button" class="ss-toggle" id="ss-more" data-ss-more aria-expanded="${reportUI.expanded}">${reportUI.expanded?'Show fewer':'+ '+(g.items.length-3)+' more'}</button>`:''}</section>`;
+  }).join('');
+  return `<section class="ss-sources"><div class="ss-space"><h2>Data sources</h2><span>${plural(rows.filter(r=>ssKind(r)==='ready').length,'available source')}</span></div>${tabs}${lists}</section>`;
+}
+function ssCard(a,sources){
+  const key=a.key,choice=ui.pick[key],hint=ui.hint[key],question=a.type==='question';
+  const source=sources.find(r=>r.name.toLowerCase()===a.name.toLowerCase());
+  const reconnect=source?.cause==='disconnected';
+  const config=a.type==='connect'&&a.state!=='wait'?{...a,state:reconnect?'bad':'off'}:a;
+  const b=BODY[a.type](config);
+  const button=(label,i)=>`<button type="button" class="btn ss-option" id="opt-${key}-${i}" data-act="say" data-arg="${key}" data-hint="choice" data-pick="${esc(label)}" aria-pressed="${choice===label}" data-text="${esc(a.name+': '+a.question+'\nOur answer: '+label)}">${esc(label)}</button>`;
+  const choices=question&&a.options?.length?`<div class="ss-choices" role="group" aria-label="${esc(a.name)}">${a.options.map(button).join('')}</div>`:'';
+  const name=question?a.question:a.type==='connect'?`${reconnect?'Reconnect':'Connect'} ${a.name}`:a.name;
+  const header=`<div class="ss-question"><h3>${esc(name)}</h3><span class="ss-instruction">${a.optional?'Optional · ':''}${question?'Draft a reply in Ask Justin AI':esc(a.type==='connect'?(a.state==='wait'?'Connecting':reconnect?'Reconnect in Settings':'Account setup'):typeOf(a))}</span></div>`;
+  let guidance=b.guide;
+  if(question&&a.branches?.length&&choice){
+    const selected=a.branches.find(r=>r.if.toLowerCase()===choice.toLowerCase());
+    if(selected)guidance=`<p>${esc(selected.then)}</p>`;
+  }
+  const detail=guidance?`<details data-ss-detail="${key}" ${reportUI.details.has(key)?'open':''}><summary>${question?'What happens next':esc(b.name)}</summary><div class="guide">${guidance}</div></details>`:'';
+  const action=choices?say(a,'txt','Write my own answer',a.name+': '+a.question+'\nOur answer: ','answer')+(a.file?attach(a,'alt',esc(a.file)):''):b.acts;
+  return `<article class="ss-card" id="ss-${key}">${header}
+   ${a.why?`<p class="ss-why">${esc(a.why)}</p>`:''}${question?'':b.before||''}${choices}
+   <div class="ss-actions">${action}${a.optional?say(a,'txt','Skip for now',a.name+': skip for now.','choice','skip'):''}${a.forward?copy('txt','Copy note for a teammate',a.forward,'fwd-'+key):''}</div>
+   <p class="hint" role="status">${hint?HINT[hint]:''}</p>${detail}</article>`;
+}
+function selfServeView(p){
+  const v=p.selfServe,m=model(p),hold=one(p,'hold'),timeline=one(p,'timeline'),contact=one(p,'contact');
+  const sources=v.sources.map(r=>({...r}));
+  for(const a of m.todo.filter(a=>a.type==='connect')){
+    if(!sources.some(r=>r.name.toLowerCase()===a.name.toLowerCase()))sources.push({name:a.name,status:'recommended',detail:a.why});
+  }
+  for(const r of items(p,'received')){
+    const row=sources.find(s=>s.name.toLowerCase()===r.name.toLowerCase());
+    if(!row&&r.via==='file')sources.push({name:r.name,status:'unknown',detail:'File received. Coverage needs verification.'});
+  }
+  const connected=items(page,'ask').filter(a=>a.kind==='connect'&&a.connection&&now.on?.has(a.connection));
+  for(const a of connected){
+    let r=sources.find(s=>s.name.toLowerCase()===a.name.toLowerCase());
+    if(!r){r={name:a.name};sources.push(r)}
+    Object.assign(r,{status:'connected',detail:'Connection verified. Data coverage is checked separately.'});
+  }
+  const count=sources.filter(s=>!['recommended','not_used'].includes(s.status)).length;
+  const warnings=sources.filter(r=>ssKind(r)==='attention').length;
+  const badge=v.mode==='comparison'?'positive':v.mode==='gap'||v.mode==='issues'?'caution':'';
+  const tag=badge?`<span class="ss-label ${badge}">${icon(badge==='positive'?'good':'warn')}${ssMode[v.mode]} · ${esc(v.period)}</span>`:`<span class="ss-mode">${ssMode[v.mode]} · ${esc(v.period)}</span>`;
+  const phase=connected.length?['Connection verified','Data coverage is checked separately.']:ssPhase[v.phase];
+  const todos=m.todo,context=m.hero.goal?.trim();
+  const intro=phase&&v.mode==='guidance'?context:v.summary;
+  const extra=intro===context?'':context;
+  const statusLine=phase?`<section class="ss-state" role="status"><b>${icon('good')}${phase[0]}</b><p>${phase[1]}</p></section>`:'';
+  const contextLine=extra&&extra!==v.summary?`<p class="ss-context">${esc(extra)}</p>`:'';
+  return `<main class="ss-report">
+    <header><div class="ss-top">${tag}<span>${count?'Monitoring '+plural(count,'source'):esc(p.customer)}${warnings?' · '+warnings+' need'+(warnings===1?'s':'')+' attention':''}</span></div>
+    <h1>${esc(v.title)}</h1><p class="ss-summary">${esc(intro||v.summary)}</p></header>
+    ${ssVisual(v)}${v.note?`<p class="ss-note">${esc(v.note)}</p>`:''}
+    ${statusLine}${hold?holdView(hold):''}${contextLine}
+    ${todos.length?`<section class="ss-steps"><h2>${todos.length>1?'Your next steps':'Your next step'}</h2>${todos.map(a=>ssCard(a,sources)).join('')}</section>`:''}
+    ${readyView(m)}${timeline?timeView(timeline):''}
+    ${ssSources(sources,todos)}
+    ${contact?`<p class="ss-note">Questions? Ask in ${esc(contact.where)}, or contact ${esc(contact.name)}.</p>`:''}
+  </main>`;
+}
+$('page').addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-ss-filter],[data-ss-more]');
+  if(!b||!page?.selfServe)return;
+  if(b.dataset.ssFilter)reportUI.group=b.dataset.ssFilter;
+  else reportUI.expanded=!reportUI.expanded;
+  again();
+  $(b.id)?.focus({preventScroll:true});
+});
+$('page').addEventListener('toggle',ev=>{
+  const key=ev.target.dataset.ssDetail;
+  if(key)ev.target.open?reportUI.details.add(key):reportUI.details.delete(key);
+},true);
+
 if(page){draw();if(canAsk())refresh().catch(()=>{})}
 if(why)setTimeout(()=>{throw new Error(why)});
 }
