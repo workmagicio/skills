@@ -2,6 +2,12 @@
 
 Customer-facing changes to WorkMagic Public Skills, newest first.
 
+## 1.0.20261230140449 (2026-12-30)
+
+- When one required item is left, the data checklist page opens on it, and you can answer with one click.
+- Optional items are folded until you open them, and setup steps such as an API key update are no longer counted as data sources.
+- The page shows when it was last updated, and can carry extra steps, tables and notes for your team.
+
 ## 1.0.20261230122802 (2026-12-30)
 
 - The data checklist page no longer shows the MCP setup and copy-prompt options. Use Ask Justin AI on the page to reply or send files.
