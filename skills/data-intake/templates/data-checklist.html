@@ -55,7 +55,7 @@ p{margin:0;max-width:68ch}
 .setup{border-top:1px solid var(--line);margin-top:16px;padding-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;font-size:15px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
 .tabs button,.pick button{border:1px solid var(--line);background:none;border-radius:6px;padding:5px 13px;min-height:36px;font-size:14px}
-.tabs [aria-pressed=true],.pick [aria-pressed=true]{border-color:var(--violet);color:var(--violet);background:var(--tint);font-weight:500}
+.tabs [aria-pressed=true],.pick [aria-pressed=true]{border-color:var(--violet);color:var(--violet);background:var(--tint)}
 .code{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:8px;padding:6px 6px 6px 12px;margin-top:8px}
 code{font:13px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 
@@ -110,6 +110,7 @@ summary{padding:12px 18px;font-size:15px;font-weight:600;cursor:pointer;border-r
 .src li{grid-template-columns:minmax(0,1fr) auto}.src p{grid-column:1/3}}
 @container(max-width:520px){.card{padding:18px}.card .hd h3{width:100%}.card .hd .st{margin-left:0;width:100%}
 .acts .btn{flex:1 1 100%}.spec{grid-template-columns:minmax(0,1fr);gap:0}.spec dd{margin-bottom:8px}}
+@media(max-width:720px){.wide{display:none}}
 .hint{color:var(--good);font-size:14px;font-weight:500;margin-top:10px}.hint:empty{display:none}
 .hold{border:1.5px solid var(--warn);border-radius:12px;padding:20px 24px;margin-bottom:clamp(32px,4.5cqw,52px)}.hold h2{font-size:21px}.hold p+p{margin-top:8px}
 .next{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;color:var(--mute);font-size:15px}
@@ -207,7 +208,7 @@ const TOOLS={Claude:['Open Settings > Connectors, click Add custom connector, pa
 'Claude Code':['Run this in your terminal, then type /mcp in Claude Code to sign in.',`claude mcp add --transport http workmagic ${MCP}`],
 Codex:['Run this in your terminal, then sign in to WorkMagic.',`codex mcp add workmagic --url ${MCP}`]};
 const agentView=m=>{const p=prompt(m,m.todo);return `<section class="agent"><div class="bar"><div><b>Finish faster with your AI Agent</b><p>Connect WorkMagic MCP in Claude, Claude Code, or Codex, then paste our prompt. Your AI can walk you through each open item and help check your files before you send them.</p></div>
-<div><div class="go"><button type="button" class="btn" id="setup" data-act="setup" aria-expanded="${ui.setup}">Connect WorkMagic MCP</button>${copy('alt',icon('copy')+'Copy prompt',p,'prompt')}</div><span class="or">Or use Ask Justin AI on the right</span></div></div>
+<div><div class="go"><button type="button" class="btn" id="setup" data-act="setup" aria-expanded="${ui.setup}">Connect WorkMagic MCP</button>${copy('alt',icon('copy')+'Copy prompt',p,'prompt')}</div><span class="or">Or use Ask Justin AI<span class="wide"> on the right</span></span></div></div>
 ${ui.setup?`<div class="setup"><div><h4>Step 1. Add WorkMagic to your AI tool</h4><div class="tabs">${Object.keys(TOOLS).map(t=>`<button type="button" id="tool-${t.replace(' ','')}" data-act="tool" data-arg="${t}" aria-pressed="${t===ui.tool}">${t}</button>`).join('')}</div><p>${esc(TOOLS[ui.tool][0])}</p><div class="code"><code>${esc(TOOLS[ui.tool][1])}</code>${copy('txt','Copy',TOOLS[ui.tool][1],'copy-tool')}</div></div>
 <div><h4>Step 2. Paste the prompt</h4><p>Copy the prompt and paste it into a new chat. It already includes ${m.todo.length?`your ${plural(m.todo.length,'open item')}`:'your current status'} and your goal.</p><div class="acts">${copy('alt',icon('copy')+'Copy prompt',p,'prompt2')}</div></div></div>`:''}</section>`};
 
@@ -215,7 +216,8 @@ ${ui.setup?`<div class="setup"><div><h4>Step 1. Add WorkMagic to your AI tool</h
 const say=(a,cls,label,text,hint,id='say')=>`<button type="button" class="btn ${cls}" id="${id}-${a.key}" data-act="say" data-arg="${a.key}" data-text="${esc(text)}" data-hint="${hint}">${label}</button>`;
 const reply=(a,cls)=>say(a,cls,'Reply in Justin AI',`${a.name}: ${a.question||''}\nOur answer: `,'answer');
 const attach=(a,cls,label)=>say(a,cls,label,`${a.name}: here is our file.`,'file','file');
-const HINT={sentanswer:'Added to Ask Justin AI on the right. Add your answer and press send.',sentfile:'In Ask Justin AI on the right, check your file is attached, then press send.',sentchoice:'Added to Ask Justin AI on the right. Press send to confirm.',answer:'Copied. Paste it into Ask Justin AI on the right and add your answer.',file:'Copied a short note. In Ask Justin AI on the right, click +, attach your file and paste the note.',choice:'Copied. Paste it into Ask Justin AI on the right to tell us.',blocked:'Your browser blocked copying. Type your answer in Ask Justin AI on the right.'};
+// On a phone the chat covers the page, so it is not on the right.
+const HINT={sentanswer:'Added to Ask Justin AI<span class="wide"> on the right</span>. Add your answer and press send.',sentfile:'In Ask Justin AI<span class="wide"> on the right</span>, check your file is attached, then press send.',sentchoice:'Added to Ask Justin AI<span class="wide"> on the right</span>. Press send to confirm.',answer:'Copied. Paste it into Ask Justin AI<span class="wide"> on the right</span> and add your answer.',file:'Copied a short note. In Ask Justin AI<span class="wide"> on the right</span>, click +, attach your file and paste the note.',choice:'Copied. Paste it into Ask Justin AI<span class="wide"> on the right</span> to tell us.',blocked:'Your browser blocked copying. Type your answer in Ask Justin AI<span class="wide"> on the right</span>.'};
 const cells=list=>`<div class="cols">${list.map(([c,t])=>`<div><b>${c}</b>${t?`<small>Template column: <code>${t}</code></small>`:''}</div>`).join('')}</div>`;
 const reason=(a,m)=>a.why||(a.optional?`Nice to have. If we don't have it ${STAGE[m.hero.stage]||STAGE.design}, ${a.name} won't be in the results.`:{connect:'You need admin access to this account. This page updates once it is connected.',fix:'We need these changes before we can use your file.'}[a.type]||'');
 const BODY={
@@ -310,7 +312,7 @@ document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('cop
 const fill=async(text,attach,slot)=>{try{await window.agents.draft({text,attach,slot});return true}catch(e){return false}};
 const again=()=>{last='';draw()};
 const ACT={setup(){ui.setup=!ui.setup;again()},tool(b){ui.tool=b.dataset.arg;again()},
-async say(b){const {arg,text,hint,pick}=b.dataset;const ok=await fill(text,hint==='file',`${arg}:${hint}`)?'sent'+hint:await put(text)?hint:'blocked';ui.hint={[arg]:ok};if(pick)ui.pick[arg]=pick;if(!ok.startsWith('sent'))b.focus({preventScroll:true});again()}};
+async say(b){const {arg,text,hint,pick}=b.dataset;const ok=await fill(text,hint==='file',`${arg}:${hint}`)?'sent'+hint:await put(text)?hint:'blocked';ui.hint[arg]=ok;if(pick)ui.pick[arg]=pick;if(!ok.startsWith('sent'))b.focus({preventScroll:true});again()}};
 const names=new WeakMap();
 document.addEventListener('click',async ev=>{const b=ev.target.closest('button[data-copy],button[data-act]');if(!b||!page)return;
 if(b.dataset.act)return ACT[b.dataset.act](b);

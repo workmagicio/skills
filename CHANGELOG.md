@@ -2,6 +2,10 @@
 
 Customer-facing changes to WorkMagic Public Skills, newest first.
 
+## 1.0.20261230082453 (2026-12-30)
+
+- The checklist page no longer shifts when you answer a second item, and its hints read correctly on a phone.
+
 ## 1.0.20261230073121 (2026-12-30)
 
 - The data checklist page has a new layout: exact counts of ready, required and optional items, and one action card per open item with steps to finish it.
