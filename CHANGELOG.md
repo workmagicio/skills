@@ -2,6 +2,10 @@
 
 Customer-facing changes to WorkMagic Public Skills, newest first.
 
+## 1.0.20261230122802 (2026-12-30)
+
+- The data checklist page no longer shows the MCP setup and copy-prompt options. Use Ask Justin AI on the page to reply or send files.
+
 ## 1.0.20261230115310 (2026-12-30)
 
 - Self-serve data checklists can now show spend trends, differences in reporting coverage and next steps. You can draft a reply in Ask Justin AI and review it before sending.

@@ -46,17 +46,9 @@ p{margin:0;max-width:68ch}
 .btn .i{width:15px;height:15px}
 @media(pointer:coarse){.btn{min-height:44px}}
 
-.agent{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:clamp(32px,4.5cqw,52px)}
-.agent .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:center}
-.agent b{font-weight:600}.agent p{font-size:15px;color:var(--mute)}
-.agent .go{display:flex;flex-wrap:wrap;gap:8px}
-.agent .or{font-size:14px;color:var(--mute);display:block;margin-top:8px}
 .lnk{background:none;border:0;padding:0;color:var(--violet);text-decoration:underline;text-underline-offset:3px;font-size:inherit}
-.setup{border-top:1px solid var(--line);margin-top:16px;padding-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;font-size:15px}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
-.tabs button,.pick button{border:1px solid var(--line);background:none;border-radius:6px;padding:5px 13px;min-height:36px;font-size:14px}
-.tabs [aria-pressed=true],.pick [aria-pressed=true]{border-color:var(--violet);color:var(--violet);background:var(--tint)}
-.code{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:8px;padding:6px 6px 6px 12px;margin-top:8px}
+.pick button{border:1px solid var(--line);background:none;border-radius:6px;padding:5px 13px;min-height:36px;font-size:14px}
+.pick [aria-pressed=true]{border-color:var(--violet);color:var(--violet);background:var(--tint)}
 code{font:13px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 
 .card{border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:20px;scroll-margin-top:20px}
@@ -105,7 +97,7 @@ summary{padding:12px 18px;font-size:15px;font-weight:600;cursor:pointer;border-r
 .src b{font-weight:600}.src .st{align-self:start}.src .st .i{position:relative;top:1px}.src p{color:var(--mute);font-size:15px}
 .foot{max-width:none;font-size:15px;color:var(--mute);border-top:1px solid var(--line);padding:18px 0 40px}
 @container(max-width:760px){
-.agent .bar,.setup,.ifs,.three{grid-template-columns:minmax(0,1fr)}
+.ifs,.three{grid-template-columns:minmax(0,1fr)}
 .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
 .src li{grid-template-columns:minmax(0,1fr) auto}.src p{grid-column:1/3}}
 @container(max-width:520px){.card{padding:18px}.card .hd h3{width:100%}.card .hd .st{margin-left:0;width:100%}
@@ -116,7 +108,7 @@ summary{padding:12px 18px;font-size:15px;font-weight:600;cursor:pointer;border-r
 .next{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;color:var(--mute);font-size:15px}
 .next li{border-top:3px solid var(--btn);padding-top:12px}.next b{display:block;color:var(--ink)}
 @container(max-width:760px){.next{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media print{.acts,.agent{display:none}.hero{background:none;color:#000}.hero p{color:#000}}
+@media print{.acts{display:none}.hero{background:none;color:#000}.hero p{color:#000}}
 </style>
 <style id="self-serve-styles">
 /* Self-serve report. The host owns the toolbar and the conversation. */
@@ -258,7 +250,6 @@ const parts=v=>{const [y,m,d]=v.split('-').map(Number);return{y,m,d}};
 const en=(v,short)=>{const p=parts(v);return `${short?MONTHS[p.m-1].slice(0,3):MONTHS[p.m-1]} ${p.d}, ${p.y}`};
 const span=(a,b)=>`${parts(a).y===parts(b).y?en(a,1).split(',')[0]:en(a,1)} to ${en(b,1)}`;
 const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
-const MCP='https://mcp.workmagic.io/mcp';
 const GUIDE='https://help.workmagic.io/en/articles/15505916-imported-online-store-marketplace-retail-integration';
 const SHEET='https://docs.google.com/spreadsheets/d/1m2i6dJPYkxCtGfg_8UglrurXc_y1qqZYXrT2Wf_vDBA/copy';
 const CHECK='https://data-check.workmagic.io/';
@@ -306,38 +297,14 @@ const COLUMNS={website_sales:[['Date',''],['ZIP code','Shipping ZIP'],['Orders',
 store_sales:[['Date','date_code'],['ZIP code','geo_code'],['Sales revenue','sales'],['Channel','sales_platform']],
 ad_spend:[['Date',''],['Platform',''],['Campaign',''],['Spend','']]};
 const HEADERS={website_sales:'Date,ZIP code,Orders,Sales',store_sales:'date_type,date_code,geo_type,geo_code,sales_platform,sales_platform_type,country_code,orders,sales',ad_spend:'Date,Platform,Campaign ID,Campaign,Spend'};
-const brief=a=>({connect:()=>'Connect this account in WorkMagic, under Settings.',question:()=>a.question,
-upload:()=>`Send data for ${span(a.start,a.end)}. Columns: ${HEADERS[a.kind].replaceAll(',',', ')}.${a.kind==='store_sales'?` Template: ${SHEET}`:''}`,
-fix:()=>(a.problems||[]).join(' ')}[a.type]());
-const prompt=(m,list)=>`Help me finish the WorkMagic data checklist for ${m.page.customer}.
-
-Goal: ${m.hero.goal}
-Status as of ${en(m.page.as_of)}.
-
-${list.length?'Open items:\n'+list.map((a,i)=>`${i+1}. [${a.need}] ${a.name} (${typeOf(a)}). Status: ${status(a)}.\n   ${brief(a)}`).join('\n'):'There are no open items on our side.'}
-
-Use the WorkMagic MCP server (${MCP}):
-1. Check my WorkMagic account and tell me which items are still open.
-2. Guide me through them one at a time, required items first.
-3. Before I send a file, check its columns, dates and ZIP codes, and list anything to fix.
-Ask me before you upload or change anything. If you can't check something, say so.`;
-
 // What the viewer opened or picked. It survives a refresh of the data.
-const ui={setup:false,tool:'Claude',shut:new Set(),hint:{},pick:{}};
+const ui={shut:new Set(),hint:{},pick:{}};
 const STAGE={design:'before we design your test',results:'before we finish your results'};
 const heroView=m=>{const {hero,page,todo,must,nice,ready}=m,hold=one(page,'hold');
 const title=hero.stage==='goal'&&todo.length?'One quick question for now':must?`${plural(must,'action')} needed from you`:nice?`${plural(nice,'optional action')} for you`
 :hold&&hold.waiting_on==='you'?'Your part comes next':hero.asked_elsewhere?'Nothing needed for your data setup right now':'Nothing needed from you right now';
 const bar=[['ready',ready,'Ready'],['required',must,'Required'],['optional',nice,'Optional']].filter(x=>x[1]);
 return `<header class="band hero"><div class="in"><div class="who"><b>WorkMagic for ${esc(page.customer)}</b><span>Updated ${en(page.as_of)}</span></div><h1>${title}</h1><p>${esc(hero.goal)}</p>${bar.length?`<div class="prog" aria-hidden="true">${bar.map(([k,n])=>`<i class="${k}"></i>`.repeat(n)).join('')}</div><div class="key">${bar.map(([k,n,t])=>`<span class="${k}"><i></i>${n} ${t}</span>`).join('')}</div>`:''}</div></header>`};
-
-const TOOLS={Claude:['Open Settings > Connectors, click Add custom connector, paste this address, then sign in to WorkMagic.',MCP],
-'Claude Code':['Run this in your terminal, then type /mcp in Claude Code to sign in.',`claude mcp add --transport http workmagic ${MCP}`],
-Codex:['Run this in your terminal, then sign in to WorkMagic.',`codex mcp add workmagic --url ${MCP}`]};
-const agentView=m=>{const p=prompt(m,m.todo);return `<section class="agent"><div class="bar"><div><b>Finish faster with your AI Agent</b><p>Connect WorkMagic MCP in Claude, Claude Code, or Codex, then paste our prompt. Your AI can walk you through each open item and help check your files before you send them.</p></div>
-<div><div class="go"><button type="button" class="btn" id="setup" data-act="setup" aria-expanded="${ui.setup}">Connect WorkMagic MCP</button>${copy('alt',icon('copy')+'Copy prompt',p,'prompt')}</div><span class="or">Or use Ask Justin AI<span class="wide"> on the right</span></span></div></div>
-${ui.setup?`<div class="setup"><div><h4>Step 1. Add WorkMagic to your AI tool</h4><div class="tabs">${Object.keys(TOOLS).map(t=>`<button type="button" id="tool-${t.replace(' ','')}" data-act="tool" data-arg="${t}" aria-pressed="${t===ui.tool}">${t}</button>`).join('')}</div><p>${esc(TOOLS[ui.tool][0])}</p><div class="code"><code>${esc(TOOLS[ui.tool][1])}</code>${copy('txt','Copy',TOOLS[ui.tool][1],'copy-tool')}</div></div>
-<div><h4>Step 2. Paste the prompt</h4><p>Copy the prompt and paste it into a new chat. It already includes ${m.todo.length?`your ${plural(m.todo.length,'open item')}`:'your current status'} and your goal.</p><div class="acts">${copy('alt',icon('copy')+'Copy prompt',p,'prompt2')}</div></div></div>`:''}</section>`};
 
 // A button puts a note in the chat beside the page, for the customer to send. Where that chat takes no notes, it is copied instead.
 const say=(a,cls,label,text,hint,id='say')=>`<button type="button" class="btn ${cls}" id="${id}-${a.key}" data-act="say" data-arg="${a.key}" data-text="${esc(text)}" data-hint="${hint}">${label}</button>`;
@@ -365,7 +332,7 @@ const b=BODY[a.type](a),w=reason(a,m),on=ui.pick[a.key];
 const pick=a.options?`<div class="pick" role="group" aria-label="${esc(a.name)}">${[...a.options,...(a.optional?['Skip']:[])].map((o,i)=>`<button type="button" id="pick-${a.key}-${i}" data-act="say" data-arg="${a.key}" data-pick="${esc(o)}" data-text="${esc(`${a.name}: ${o==='Skip'?'skip it for this test.':o+'.'}`)}" data-hint="choice" aria-pressed="${on===o}">${esc(o)}</button>`).join('')}</div>`:'';
 return `<article class="card" id="card-${a.key}"><div class="hd"><h3>${esc(a.name)}</h3><span class="tag">${icon(a.type)}${typeOf(a)}</span><span class="tag ${a.optional?'':'req'}">${a.need}</span>${tone(a.type==='connect'&&a.state!=='bad'||a.type==='upload'?'off':'warn',status(a))}</div>
 ${w?`<p class="why">${esc(w)}</p>`:''}${b.before||''}${pick}${b.guide?`<details data-id="${a.key}" ${ui.shut.has(a.key)?'':'open'}><summary>${b.name}</summary><div class="guide">${b.guide}</div></details>`:''}
-<div class="acts">${b.acts}${a.optional&&!a.options?say(a,'txt','Skip for now',`${a.name}: skip it for this test.`,'choice','skip'):''}${copy('txt',icon('copy')+'Copy AI prompt',prompt(m,[a]),'prompt-'+a.key)}${a.forward?copy('txt','Copy note for a teammate',a.forward,'fwd-'+a.key):''}</div>
+<div class="acts">${b.acts}${a.optional&&!a.options?say(a,'txt','Skip for now',`${a.name}: skip it for this test.`,'choice','skip'):''}${a.forward?copy('txt','Copy note for a teammate',a.forward,'fwd-'+a.key):''}</div>
 <p class="hint" role="status">${ui.hint[a.key]?HINT[ui.hint[a.key]]:''}</p></article>`};
 const asksView=m=>`<section><h2>What we need from you</h2>${m.todo.length>1?`<p class="lead">${m.must&&m.nice?'Required items come first. ':''}You can do them in any order.</p>`:''}${m.asks.length?m.asks.map(a=>cardView(a,m)).join(''):`<div class="none">${icon('good')}<p>${m.hero.asked_elsewhere||one(m.page,'hold')?"Nothing to send here for now. We'll post here if that changes.":"We have what we need for now. We'll post here if that changes."}</p></div>`}</section>`;
 
@@ -378,7 +345,7 @@ return `<section class="band tint"><div class="in"><h2>Measurement readiness</h2
 const timeView=s=>`<section class="band"><div class="in"><h2>What happens next</h2><ol class="next">${[['Test design','We check the data, design the test and send it to you to approve.'],[`${Number(s.live_days)} days live`,'The test runs in the selected areas.'],[`${Number(s.cooldown_days)}-day cooldown`,'We count sales that arrive after the test ends.'],['Results','We analyze the data and walk you through the findings.']].map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ol></div></section>`;
 const sourceView=m=>{const c=one(m.page,'contact');return `<section class="band"><div class="in">${m.rows.length?`<h2>Data sources status</h2>${m.page.checked?'<p class="lead">Dates and connections were checked when you opened this page.</p>':''}<ul class="src">${m.rows.map(r=>`<li><b>${esc(r.name)}</b>${tone(r.st,r.label)}<p>${esc(r.note)}</p></li>`).join('')}</ul>`:''}${c?`<p class="foot">Questions? Post them in ${esc(c.where)}, or contact ${esc(c.name)}.</p>`:''}</div></section>`};
 const view=p=>{if(p.selfServe?.layout==='self_serve_v2')return selfServeView(p);const m=model(p),hold=one(p,'hold'),time=one(p,'timeline');
-return `${heroView(m)}<main><div class="band"><div class="in">${agentView(m)}${hold?holdView(hold):''}${asksView(m)}</div></div>${readyView(m)}${sourceView(m)}${time?timeView(time):''}</main>`};
+return `${heroView(m)}<main><div class="band"><div class="in">${hold?holdView(hold):''}${asksView(m)}</div></div>${readyView(m)}${sourceView(m)}${time?timeView(time):''}</main>`};
 // Show the page only when its data is complete, its buttons lead to WorkMagic and its query fields are plain.
 const canon=v=>Array.isArray(v)?`[${v.map(canon).join(',')}]`:v&&typeof v==='object'?`{${Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canon(v[k])).join(',')}}`:JSON.stringify(v);
 const crc=t=>{let c=-1;for(const b of new TextEncoder().encode(t)){c^=b;for(let i=0;i<8;i++)c=c>>>1^(c&1?0xEDB88320:0)}return((c^-1)>>>0).toString(16).padStart(8,'0')};
@@ -438,8 +405,7 @@ const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.css
 document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok};
 const fill=async(text,attach,slot)=>{try{await window.agents.draft({text,attach,slot});return true}catch(e){return false}};
 const again=()=>{last='';draw()};
-const ACT={setup(){ui.setup=!ui.setup;again()},tool(b){ui.tool=b.dataset.arg;again()},
-async say(b){const {arg,text,hint,pick}=b.dataset;const ok=await fill(text,hint==='file',`${arg}:${hint}`)?'sent'+hint:await put(text)?hint:'blocked';ui.hint[arg]=ok;if(pick)ui.pick[arg]=pick;if(!ok.startsWith('sent'))b.focus({preventScroll:true});again()}};
+const ACT={async say(b){const {arg,text,hint,pick}=b.dataset;const ok=await fill(text,hint==='file',`${arg}:${hint}`)?'sent'+hint:await put(text)?hint:'blocked';ui.hint[arg]=ok;if(pick)ui.pick[arg]=pick;if(!ok.startsWith('sent'))b.focus({preventScroll:true});again()}};
 const names=new WeakMap();
 document.addEventListener('click',async ev=>{const b=ev.target.closest('button[data-copy],button[data-act]');if(!b||!page)return;
 if(b.dataset.act)return ACT[b.dataset.act](b);
