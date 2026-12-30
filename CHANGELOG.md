@@ -2,6 +2,15 @@
 
 Customer-facing changes to WorkMagic Public Skills, newest first.
 
+## 1.0.20261230122823 (2026-12-30)
+
+- The data checklist page has a new layout: exact counts of ready, required and optional items, and one action card per open item with steps to finish it.
+- The page now shows the status of each data source, and what is ready to measure or still waiting.
+- You can copy a prompt with your open items and work through them in Claude, Claude Code or Codex with the WorkMagic MCP.
+- The checklist page no longer shifts when you answer a second item, and its hints read correctly on a phone.
+- Self-serve data checklists can now show spend trends, differences in reporting coverage and next steps. You can draft a reply in Ask Justin AI and review it before sending.
+- The data checklist page no longer shows the MCP setup and copy-prompt options. Use Ask Justin AI on the page to reply or send files.
+
 ## 1.0.20261230024119 (2026-12-30)
 
 - The data checklist page now checks the format of channel ids and dates before it looks up your latest data.

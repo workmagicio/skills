@@ -4,8 +4,8 @@ description: "Talk a team through getting their data into WorkMagic: confirm the
 category: onboarding
 requires: bt-artifact-list
 risk: R0
-version: 0.3.2
-last-updated: 2026-12-29
+version: 0.5.1
+last-updated: 2026-12-30
 
 references:
 - references/checklist-page.md
