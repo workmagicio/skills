@@ -4,7 +4,7 @@ description: "Load first, before checking any data, when a customer asks what yo
 category: onboarding
 requires: wm-data-checklist-get|bt-workitem-manage|bt-artifact-list
 risk: R0
-version: 0.2.0
+version: 0.2.1
 last-updated: 2026-12-31
 
 examples:
@@ -18,6 +18,7 @@ examples:
 - examples/example-H-wrong-detail.md
 - examples/example-I-answer-given-here.md
 - examples/example-J-walk-me-through-it.md
+- examples/example-K-how-to-only.md
 ---
 
 # Data needs check
@@ -160,6 +161,9 @@ shows it, say it's in and that the list will catch up.
 
 ## When there is no request and no page
 
+When they only ask how to connect an account or send a file, and not whether it's needed, look up the steps as
+in "Help them get it done" and give them. The rest of this section is for what is needed and what is enough.
+
 What is needed hasn't been decided yet, so there is nothing to call enough, missing or behind. Whether a
 request or a checklist exists is our own process; what matters to the customer is that our team still has to
 confirm the requirements. Leave out that you looked for either, and leave out how the data is broken down.
@@ -220,5 +224,6 @@ On hold:
 ## Handing it over
 
 The start date, the test design, update schedules nobody has set, and items we haven't asked for are our
-team's to confirm. Say so and offer to pass it on. On their yes, use `cs-task-create`. Say it has been
-passed on only after that call succeeds.
+team's to confirm. Say so and offer to pass it on. Show them the message first; on their yes, send it with
+`support-ticket-create`. Our support team replies to them by email. Say it has been passed on only after that
+call succeeds.

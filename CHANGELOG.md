@@ -2,6 +2,10 @@
 
 Customer-facing changes to WorkMagic Public Skills, newest first.
 
+## 1.0.20261231085413 (2026-12-31)
+
+- data-needs-check: questions it can't settle now go to WorkMagic support, who reply by email; a plain "how do I connect this" question gets the steps right away.
+
 ## 1.0.20261231062339 (2026-12-31)
 
 - data-needs-check: walks you through connecting an account, sending a file or answering a question one step at a time, with the steps for each platform taken from the Help Center.
