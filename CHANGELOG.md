@@ -2,6 +2,10 @@
 
 Customer-facing changes to WorkMagic Public Skills, newest first.
 
+## 1.0.20261231062339 (2026-12-31)
+
+- data-needs-check: walks you through connecting an account, sending a file or answering a question one step at a time, with the steps for each platform taken from the Help Center.
+
 ## 1.0.20261230140449 (2026-12-30)
 
 - When one required item is left, the data checklist page opens on it, and you can answer with one click.

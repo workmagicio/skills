@@ -2,10 +2,10 @@
 name: data-needs-check
 description: "Load first, before checking any data, when a customer asks what you still need, if their data is enough or ready, which dates, or asks or offers to send, connect or keep updating something (an ad account, a store file). Not for reading results."
 category: onboarding
-requires: bt-workitem-manage|bt-artifact-list
+requires: wm-data-checklist-get|bt-workitem-manage|bt-artifact-list
 risk: R0
-version: 0.1.1
-last-updated: 2026-12-24
+version: 0.2.0
+last-updated: 2026-12-31
 
 examples:
 - examples/example-A-enough.md
@@ -16,6 +16,8 @@ examples:
 - examples/example-F-on-hold.md
 - examples/example-G-two-requests.md
 - examples/example-H-wrong-detail.md
+- examples/example-I-answer-given-here.md
+- examples/example-J-walk-me-through-it.md
 ---
 
 # Data needs check
@@ -36,6 +38,21 @@ There is no need to run the check. This holds when a lift test skill is loaded t
 designing the test, and the request says what to ask this customer for.
 
 ## Find what was asked for
+
+Start with `data-checklist-get`. It returns the list WorkMagic sent this customer, with what they already
+answered taken out. Go by it alone when it answers, and read it like the page:
+
+| It returns | Read it as |
+|---|---|
+| `todo` | `ask`, below. `required: false` is optional. `format` and the dates say what a file has to hold |
+| `later`, `received`, `on_hold` | `later`, `received`, `hold` |
+| `ready`, `waiting` | `measure` |
+| `answered` | Done. Don't ask these again |
+| `asked_elsewhere: true` | Our team is also waiting for them in another conversation. Mention it in one sentence |
+
+It says there is no checklist: go to "When there is no request and no page". It fails: say you can't look it
+up right now, as that section says. The steps below are for Justin when that tool isn't there. If you have
+neither, don't work out a list of your own.
 
 1. **The open request.** `bt-workitem-manage`, `action: "list"`. Data requests have a title that starts with
    "Data intake". `read` each one. The question it is waiting on says what was asked for, and the latest
@@ -111,6 +128,36 @@ Find what they asked about and answer from the row that fits:
 - "Is our data enough?" about everything: it's enough for now when every item needed now that isn't optional
   is in the account. Otherwise name the ones that aren't.
 
+## Help them get it done
+
+When they want to do it now, take the required items first, one at a time, and wait for them before the next.
+
+For the steps on a platform, look them up with `product-article-search`, by the platform's name, and go by the
+article for exactly that platform: Amazon Seller Central and Amazon Vendor Central are connected separately,
+and so are TikTok Ads and TikTok Shop. Give the steps in a few words with the article's link. No article for
+it: give the item's `link`, say who has to open it, and offer to ask our team for the steps. Don't fill in the
+steps from memory.
+
+- **Connect an account.** Give the `link`. It has to be opened by someone with admin access to that account.
+  When that is a colleague, offer the `forward` text for them to send. After they say it's done, look at the
+  account's connections and say what you see.
+- **Send a file.** Say the dates and what each row needs. If they share the file with you, check it for those
+  dates and columns and say what is missing. Then they send it in the chat beside the checklist page. Don't
+  load it into their account with an upload tool: our team checks every file first.
+- **Answer a question.** Show the question and its options as they are written. `check` is where to look it
+  up, and `tip` is what to look for. Help them find the answer; don't pick it for them. To skip an optional
+  one they don't have to do anything.
+- **Fix a file.** Say what is wrong in plain words, from `problems`, and what the new file needs.
+
+Where the answer goes depends on where you are:
+
+- **In the chat beside the checklist page**: here. They answer and send files in this conversation.
+- **Anywhere else**: on the page, at `page_url`. Nothing they tell you reaches our team, so give the link and
+  say that is where to answer. Never say an answer or a file was passed on.
+
+Our team reviews the list before it changes. Something they just did can still show as open. When the account
+shows it, say it's in and that the list will catch up.
+
 ## When there is no request and no page
 
 What is needed hasn't been decided yet, so there is nothing to call enough, missing or behind. Whether a
@@ -141,6 +188,7 @@ the rest for when they ask:
 | One or two channels, files or platforms | One or two sentences on each of those, then one next step if there is one. Up to 60 words |
 | Everything ("what do you still need?", "is our data enough?") | One line per required item still needed, with dates; one line naming the optional ones; the link to the page if there is one; one next step. Up to 120 words |
 | The start date or the test design | Our team confirms it; then the required data still missing, if any; an offer to ask them. Up to 60 words |
+| How to do one of the items | The steps for that one item. Up to 80 words |
 | Anything, while data is paused | Nothing to send for now, what is being waited on, and that we'll pick it up after; then a required question, if there is one. Up to 50 words |
 
 Start with the answer. Write for a marketer: channel names and dates in plain words, with no field names, tool
