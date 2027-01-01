@@ -2,6 +2,10 @@
 
 Customer-facing changes to WorkMagic Public Skills, newest first.
 
+## 1.0.20270101051226 (2027-01-01)
+
+- data-intake: the data checklist page now shows how to connect WorkMagic to Claude, ChatGPT, Claude Code or Codex, with a prompt to copy.
+
 ## 1.0.20261231085413 (2026-12-31)
 
 - data-needs-check: questions it can't settle now go to WorkMagic support, who reply by email; a plain "how do I connect this" question gets the steps right away.

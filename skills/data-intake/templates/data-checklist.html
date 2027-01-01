@@ -289,8 +289,8 @@ const parts=v=>{const [y,m,d]=v.split('-').map(Number);return{y,m,d}};
 const en=(v,short)=>{const p=parts(v);return `${short?MONTHS[p.m-1].slice(0,3):MONTHS[p.m-1]} ${p.d}, ${p.y}`};
 const span=(a,b)=>`${parts(a).y===parts(b).y?en(a,1).split(',')[0]:en(a,1)} to ${en(b,1)}`;
 const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
-// The MCP tools for this checklist are not ready yet. Set to true to show the MCP banner and the copy-prompt buttons.
-const AGENT=false;
+// Shows the MCP banner and the copy-prompt buttons. The reader's AI gets this list with data-checklist-get.
+const AGENT=true;
 const MCP='https://mcp.workmagic.io/mcp';
 const GUIDE='https://help.workmagic.io/en/articles/15505916-imported-online-store-marketplace-retail-integration';
 const SHEET='https://docs.google.com/spreadsheets/d/1m2i6dJPYkxCtGfg_8UglrurXc_y1qqZYXrT2Wf_vDBA/copy';
@@ -374,9 +374,10 @@ const bar=[['ready',ready,'Ready'],['required',must,'Required'],['optional',nice
 return `<header class="band hero${(page.design?.hero?page.design.hero==='slim':solo)?' slim':''}"><div class="in"><div class="who"><b>WorkMagic for ${esc(page.customer)}</b><span>${updated(page)}</span></div><h1>${esc(page.design?.title||title)}</h1><p>${esc(restOf(m)?goalOf(hero.goal)[0]:hero.goal)}</p>${bar.length?`<div class="prog" aria-hidden="true">${bar.map(([k,n])=>`<i class="${k}"></i>`.repeat(n)).join('')}</div><div class="key">${bar.map(([k,n,t])=>`<span class="${k}"><i></i>${n} ${t}</span>`).join('')}</div>`:''}</div></header>`};
 
 const TOOLS={Claude:['Open Settings > Connectors, click Add custom connector, paste this address, then sign in to WorkMagic.',MCP],
+ChatGPT:['Open Settings > Plugins, add a custom MCP server, paste this address, turn off OIDC, then sign in to WorkMagic. Back in Plugins, check that your WorkMagic account shows as connected.',MCP],
 'Claude Code':['Run this in your terminal, then type /mcp in Claude Code to sign in.',`claude mcp add --transport http workmagic ${MCP}`],
 Codex:['Run this in your terminal, then sign in to WorkMagic.',`codex mcp add workmagic --url ${MCP}`]};
-const agentView=m=>{const p=prompt(m,m.todo);return `<section class="agent"><div class="bar"><div><b>Finish faster with your AI Agent</b><p>Connect WorkMagic MCP in Claude, Claude Code, or Codex, then paste our prompt. Your AI can walk you through each open item and help check your files before you send them.</p></div>
+const agentView=m=>{const p=prompt(m,m.todo);return `<section class="agent"><div class="bar"><div><b>Finish faster with your AI Agent</b><p>Connect WorkMagic MCP in Claude, ChatGPT, Claude Code, or Codex, then paste our prompt. Your AI can walk you through each open item and help check your files before you send them.</p></div>
 <div><div class="go"><button type="button" class="btn" id="setup" data-act="setup" aria-expanded="${ui.setup}">Connect WorkMagic MCP</button>${copy('alt',icon('copy')+'Copy prompt',p,'prompt')}</div><span class="or">Or use Ask Justin AI<span class="wide"> on the right</span></span></div></div>
 ${ui.setup?`<div class="setup"><div><h4>Step 1. Add WorkMagic to your AI tool</h4><div class="tabs">${Object.keys(TOOLS).map(t=>`<button type="button" id="tool-${t.replace(' ','')}" data-act="tool" data-arg="${t}" aria-pressed="${t===ui.tool}">${t}</button>`).join('')}</div><p>${esc(TOOLS[ui.tool][0])}</p><div class="code"><code>${esc(TOOLS[ui.tool][1])}</code>${copy('txt','Copy',TOOLS[ui.tool][1],'copy-tool')}</div></div>
 <div><h4>Step 2. Paste the prompt</h4><p>Copy the prompt and paste it into a new chat. It already includes ${m.todo.length?`your ${plural(m.todo.length,'open item')}`:'your current status'} and your goal.</p><div class="acts">${copy('alt',icon('copy')+'Copy prompt',p,'prompt2')}</div></div></div>`:''}</section>`};
@@ -465,7 +466,7 @@ const shown=order.map(k=>{const own=Object.hasOwn(blocks,k),html=own?blockView(b
 const name=own?blocks[k].title:{readiness:'Measurement readiness',sources:'Data sources status',timeline:'What happens next'}[k];
 const body=folded.has(k)&&name?`<details class="fold part" data-fold="part-${esc(k)}" ${ui.open.has('part-'+k)?'open':''}><summary><b>${esc(name)}</b></summary><div>${html}</div></details>`:html;
 return `<div class="band part${k==='readiness'&&!folded.has(k)||own&&blocks[k].shade?' tint':''}"><div class="in">${body}</div></div>`}).join('');
-return `${heroView(m)}<main class="own">${shown}${c?`<div class="band part"><div class="in"><p class="foot">Questions? Post them in ${esc(c.where)}, or contact ${esc(c.name)}.</p></div></div>`:''}</main>`};
+return `${heroView(m)}<main class="own">${AGENT?`<div class="band part"><div class="in">${agentView(m)}</div></div>`:''}${shown}${c?`<div class="band part"><div class="in"><p class="foot">Questions? Post them in ${esc(c.where)}, or contact ${esc(c.name)}.</p></div></div>`:''}</main>`};
 const view=p=>{if(p.selfServe?.layout==='self_serve_v2')return selfServeView(p);const m=model(p),hold=one(p,'hold'),time=one(p,'timeline');
 if(p.design?.layout?.length)return layoutView(m);
 return `${heroView(m)}<main><div class="band"><div class="in">${AGENT?agentView(m):''}${hold?holdView(hold):''}${asksView(m)}</div></div>${readyView(m)}${sourceView(m)}${time?timeView(time):''}</main>`};
